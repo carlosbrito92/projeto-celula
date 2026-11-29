@@ -1,0 +1,680 @@
+{
+  "metadados": {
+    "serie": "Maranata",
+    "capitulo": "Capítulo 4",
+    "tema": "Primeiro a Salvação, Depois a Recompensa Do Reino",
+    "data": "29 de novembro de 2026",
+    "pregador": "Pastor Pedro Estrella",
+    "texto_base": "Efésios 2.8-10",
+    "modo_origem": "A"
+  },
+  "banner_intro": {
+    "contextualizacao": "Quarta mensagem da série Maranata, sobre a volta de Jesus. Depois de ver os dois momentos da volta e os três julgamentos, o pastor continua o ensino sobre o galardão e a recompensa, uma dúvida comum entre os crentes: salvação é dom gratuito, e a recompensa é para quem vive como vencedor.",
+    "componente_tema": {
+      "variante": "label_box",
+      "dados": {
+        "titulo": "Salvação e Recompensa",
+        "campos": [
+          {
+            "campo": "Salvação",
+            "valor": "Dom gratuito, só pela graça, mediante a fé"
+          },
+          {
+            "campo": "Herança",
+            "valor": "Para todo filho, por ser filho"
+          },
+          {
+            "campo": "Recompensa",
+            "valor": "Para o filho que vive como vencedor"
+          },
+          {
+            "campo": "Alvo do salvo",
+            "valor": "Receber o galardão"
+          }
+        ]
+      }
+    },
+    "versiculo_ancora": {
+      "referencia": "Efésios 2.10",
+      "texto": "Pois somos feitura dele, criados em Cristo Jesus para boas obras, as quais Deus de antemão preparou para que andássemos nelas."
+    },
+    "aviso_proxima_serie": {
+      "texto": "A série Maranata continua nos próximos domingos."
+    },
+    "frase_sintese": "Primeiro a salvação, depois a recompensa do reino: antes de ser salvo, o alvo é a salvação; depois de salvo, é o galardão."
+  },
+  "mapa_pontos": [
+    {
+      "id": "bloco-1",
+      "numero": "1",
+      "titulo": "Recapitulando: Dois Momentos, Três Julgamentos"
+    },
+    {
+      "id": "bloco-2",
+      "numero": "2",
+      "titulo": "As Sete Cartas e a Promessa ao Vencedor"
+    },
+    {
+      "id": "bloco-3",
+      "numero": "3",
+      "titulo": "Todo Crente É Vencedor"
+    },
+    {
+      "id": "bloco-4",
+      "numero": "4",
+      "titulo": "Herança e Recompensa"
+    },
+    {
+      "id": "bloco-5",
+      "numero": "5",
+      "titulo": "Salvos Pela Graça, Para as Boas Obras"
+    },
+    {
+      "id": "bloco-6",
+      "numero": "6",
+      "titulo": "Obras Que Recebem Galardão"
+    },
+    {
+      "id": "bloco-7",
+      "numero": "7",
+      "titulo": "Correr Para Vencer"
+    }
+  ],
+  "secoes": [
+    {
+      "id": "bloco-1",
+      "numero": "1",
+      "titulo": "Recapitulando: Dois Momentos, Três Julgamentos",
+      "sec_eyebrow": "Recapitulação",
+      "referencias": "Mateus 25.31-46 · Apocalipse 20.11-15",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Temos meditado sobre a **volta de Jesus**, e aprendemos que ela acontece em **dois momentos**. O primeiro é invisível: o **arrebatamento**. O segundo é visível: Jesus volta nos ares, pisa no monte das Oliveiras e estabelece o seu reino na terra."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Entre os dois momentos há um período chamado **grande tribulação**, que dura **três anos e meio** — a Bíblia também o descreve como “um tempo, dois tempos e metade de um tempo”. Mas existe uma promessa de **escapar** desse dia terrível: ser arrebatado."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "As condições que vimos para o arrebatamento são: **vigiar e orar**; **estar apercebido**, sem deixar pendências nem questões mal resolvidas; ter **azeite**, como as virgens sábias, cheios do Espírito; **amar a vinda do Senhor**; e **guardar a palavra da perseverança**."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "No último domingo vimos que, por ocasião da volta de Jesus, a Bíblia mostra **três julgamentos**, e não um único “juízo final” universal."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Deus não mistura o público."
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "timeline",
+          "dados": {
+            "itens": [
+              {
+                "icon": "1",
+                "titulo": "O tribunal de Cristo",
+                "desc": "As nossas **obras** são avaliadas pelo fogo, e das mãos de Cristo recebemos o **galardão**."
+              },
+              {
+                "icon": "2",
+                "titulo": "O julgamento das nações",
+                "desc": "Em Mateus 25, as nações que **abençoaram os pequeninos irmãos** de Jesus — crentes e judeus na grande tribulação — são recompensadas."
+              },
+              {
+                "icon": "3",
+                "titulo": "O grande trono branco",
+                "desc": "Em Apocalipse 20, depois do reino de **mil anos**, os que não creram em Cristo são julgados e condenados."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "callout",
+          "texto": "Hoje nós estamos vivendo no tempo da graça."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Nossa mensagem é de **reconciliação**, e por isso somos incansáveis em testemunhar o evangelho. Essa é uma das razões pelas quais Jesus ainda não voltou: ele é **longânimo**, paciente, e quer que mais pessoas o conheçam. Como igreja, podemos **acelerar a sua vinda** proclamando e testemunhando de Cristo ao maior número de pessoas possível, porque quando o evangelho do reino for pregado em toda a terra, então virá o fim."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Hoje vamos continuar a ensinar sobre o princípio do **galardão e da recompensa**, uma dúvida muito comum entre os crentes."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-2",
+      "numero": "2",
+      "titulo": "As Sete Cartas e a Promessa ao Vencedor",
+      "sec_eyebrow": "Apocalipse 2 e 3",
+      "referencias": "Apocalipse 2.7 · Apocalipse 2.11",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Em Apocalipse 2 e 3, Jesus ditou **sete cartas para sete igrejas**, e o apóstolo João as escreveu: Éfeso, Esmirna, Pérgamo, Tiatira, Sardes, Filadélfia e Laodiceia. Todas seguem o mesmo esboço. Jesus começa **se apresentando**, e a cada igreja de uma forma diferente:"
+        },
+        {
+          "tipo": "lista",
+          "itens": [
+            "**Éfeso:** aquele que anda entre os sete candeeiros de ouro — as sete igrejas. Jesus voltará, mas hoje já anda no meio de nós;",
+            "**Esmirna:** o primeiro e o último, aquele que esteve morto e tornou a viver;",
+            "**Pérgamo:** aquele que tem a espada afiada de dois gumes;",
+            "**Tiatira:** o Filho de Deus, de olhos como chama de fogo e pés semelhantes ao bronze polido;",
+            "**Sardes:** aquele que tem os sete espíritos de Deus;",
+            "**Filadélfia:** o santo, o verdadeiro, o que tem a chave de Davi — abre portas que ninguém fecha e fecha portas que ninguém abre, com a última palavra em toda circunstância;",
+            "**Laodiceia:** o Amém, a testemunha fiel e verdadeira."
+          ]
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Por que ele se apresenta de um jeito para cada igreja? Porque cada igreja tem uma **necessidade diferente**. Depois da apresentação vem a mensagem: para umas, elogio; para outras, correção e repreensão. Algumas foram só corrigidas, outras só elogiadas."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Mas no final de todas as cartas há uma **promessa específica àqueles que Jesus chama de vencedores**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Apocalipse 2.7",
+          "texto": "Aquele que tem ouvidos, ouça o que o Espírito diz às igrejas: Ao vencedor, dar-lhe-ei que se alimente da árvore da vida, que se encontra no paraíso de Deus."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Apocalipse 2.11",
+          "texto": "Aquele que tem ouvidos, ouça o que o Espírito diz às igrejas: O vencedor de nenhum modo sofrerá dano da segunda morte."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Em todas as sete cartas há sempre uma promessa ao vencedor."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Existe uma distinção clara entre aqueles que receberão a recompensa e aqueles que não receberão."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A promessa é feita ao **crente**, e isso mostra que existem crentes salvos e vencedores, e crentes salvos que não vivem como vencedores."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-3",
+      "numero": "3",
+      "titulo": "Todo Crente É Vencedor",
+      "sec_eyebrow": "Distinção",
+      "referencias": "Romanos 8.37",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Existem crentes que são **salvos**, nascidos de novo, filhos de Deus, que receberão a vida eterna — mas que **não vivem como vencedores**."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Todo crente é vencedor em Cristo, mas nem todo crente vive uma vida de vitória."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Romanos 8.37",
+          "texto": "Em todas estas coisas, porém, somos mais que vencedores, por meio daquele que nos amou."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Aqui não estamos falando de quem é apenas membro de igreja, nem de um falso crente. Estamos falando de **gente salva**, que teve um encontro verdadeiro com Cristo. Todo crente é filho e faz parte da família de Deus — mas há filho que **vive como escravo**, e filho que **vive como derrotado**."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Antes de ser salvo, o alvo precisa ser **receber a salvação, a vida eterna**. Mas depois que você é salvo, a história não acabou: agora você vive para o **cumprimento de um propósito**. Você também é um escolhido, e a mão de Deus está sobre você. Quando você cumpre o propósito pelo qual foi criado e **permanece fiel até o fim**, será visto como vencedor."
+        },
+        {
+          "tipo": "pergunta",
+          "texto": "Esse ensino da recompensa não contradiz a graça total, que diz que não é pelo nosso merecimento, mas pelos méritos de Cristo?"
+        },
+        {
+          "tipo": "resposta",
+          "texto": "Haverá recompensa, sim — mas ela **não envolve merecimento**. O Senhor liberou algo da parte dele na sua vida, e você realizou algo para ele, não confiado na sua própria força, na sua capacidade ou na sua empolgação, mas confiado na **graça de Deus**. Não há merecimento seu, e mesmo assim haverá recompensa e galardão."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-4",
+      "numero": "4",
+      "titulo": "Herança e Recompensa",
+      "sec_eyebrow": "Dois Princípios",
+      "referencias": "Romanos 8.16-17 · Gálatas 4.1",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Para entender esse ensino de uma vez por todas, precisamos distinguir **dois princípios: herança e recompensa**."
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "duplice_grid",
+          "dados": {
+            "itens": [
+              {
+                "num": "01",
+                "nome": "Herança",
+                "texto": "Você a recebe **simplesmente por ser filho**. Não há mérito: basta fazer parte da família. O bom filho recebe a herança, e o mau filho também, porque ela é para todos os filhos — faz parte da redenção. A única qualificação é ser filho."
+              },
+              {
+                "num": "02",
+                "nome": "Recompensa",
+                "texto": "É para o filho que **desfruta da herança** e vive como justo: quem cumpre determinadas condições e é recompensado pelo trabalho, pelo esforço, pelo empenho, pela dedicação e pelo compromisso."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Romanos 8.16-17",
+          "texto": "O próprio Espírito testifica com o nosso espírito que somos filhos de Deus; e, se filhos, também herdeiros: herdeiros de Deus e coerdeiros com Cristo, se com ele sofremos, também com ele seremos glorificados."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Todo filho recebe a herança. Mas **desfrutar** dela exige ser um filho **amadurecido**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Gálatas 4.1",
+          "texto": "Digo, pois, que, enquanto o herdeiro é menor, em nada difere de escravo, posto que é senhor de tudo;"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Um menor de idade pode ter uma conta bancária milionária e carros caríssimos na garagem, e até a babá manda mais na casa do que ele. Enquanto não alcança a maioridade, ele não desfruta plenamente da herança. Para **receber** a herança, basta ser filho; para **desfrutar** dela, é preciso ser um filho crescido."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "E quem recebe a recompensa? É o filho que **vive como o que já é**. Tem filho que é perdoado, mas vive como se não fosse; que é livre, mas vive como escravo; que é próspero, mas vive como se não fosse; que é curado, mas vive como se não fosse; que é justo em Cristo, mas vive sem desfrutar disso. Essa é uma vida de derrota. O **crente vencedor** é aquele que se apropria da herança e a usufrui."
+        },
+        {
+          "tipo": "callout",
+          "texto": "A herança é para todos os filhos, mas a recompensa é apenas para alguns."
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "analogia",
+          "dados": {
+            "label": "Ilustração — Dois Chefs, Uma Receita",
+            "corpo": [
+              "Uma mesma receita pode ser feita por **chefs diferentes**. Um se preocupa só com a apresentação. O outro faz questão de **escolher os ingredientes**, estuda, treina, se aperfeiçoa, pesquisa e faz testes.",
+              "É claro que o segundo receberá recompensa: poderá ganhar prêmios e até colocar o preço que quiser no prato, porque há dedicação por trás dele."
+            ],
+            "conclusao": "Isso não muda nada na salvação, que é dom gratuito. Mas muda a recompensa."
+          }
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Jesus falou várias vezes da **recompensa do reino**. Paulo ensinou sobre ela em todas as suas cartas, e o Apocalipse também fala dela. Há uma diferença entre crente e crente: há os que serão galardoados no dia de Cristo, chamados **vencedores**, e há os que não receberão recompensa alguma."
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "analogia",
+          "dados": {
+            "label": "Ilustração — O Dono da Empresa e os Dez Filhos",
+            "corpo": [
+              "Imagine que você é dono de uma empresa que fatura milhões e tem **dez filhos**. Todo dia, um deles acorda rápido para ir à escola, porque gosta de estudar. Quando você chega em casa e pergunta quem quer passear com o pai, os outros respondem que vão ficar assistindo TV, jogando videogame, no WhatsApp. Esse mesmo filho sempre quer **estar com você**, desfrutar da sua companhia.",
+              "Um dia você diz: “Vocês estão crescendo. Esta empresa é de vocês. Quero que comecem a trabalhar comigo e entendam como ela funciona.” Ninguém quer ir — só aquele que gosta de estudar e de passar tempo com você.",
+              "Os anos passam e chega a hora de **passar o bastão**. Você vai fazer uma eleição entre os dez filhos? Vai escolher o que gosta de estudar, porque será mais capaz; o que passa mais tempo com você, porque conhece o seu coração e a cultura da empresa; o que gosta de trabalhar, porque já tem o reconhecimento dos colaboradores."
+            ],
+            "conclusao": "Todos os filhos recebem a herança — a parte do lucro. Mas a posição de glória e de honra é só para quem foi recompensado."
+          }
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-5",
+      "numero": "5",
+      "titulo": "Salvos Pela Graça, Para as Boas Obras",
+      "sec_eyebrow": "Efésios 2",
+      "referencias": "Efésios 2.8-10 · Romanos 10.9-10 · Hebreus 12.14",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Voltemos ao texto do começo do culto: Efésios 2.8-10."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Efésios 2.8-9",
+          "texto": "Porque pela graça sois salvos, mediante a fé; e isto não vem de vós; é dom de Deus; não de obras, para que ninguém se glorie."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O que se requer para ser salvo? **Apenas crer**. A salvação é de graça — e por isso, para muitos, a pregação do evangelho parece loucura. Alguns nos acusam de dizer que é fácil demais. Mas não fomos nós que escolhemos: **o Salvador escolheu salvar dessa forma**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Romanos 10.9-10",
+          "texto": "se, com a tua boca, confessares Jesus como Senhor e, em teu coração, creres que Deus o ressuscitou dentre os mortos, serás salvo. Porque com o coração se crê para justiça e com a boca se confessa a respeito da salvação."
+        },
+        {
+          "tipo": "pergunta",
+          "texto": "Mas a Bíblia não diz que sem santidade ninguém verá o Senhor?"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Hebreus 12.14",
+          "texto": "Segui a paz com todos e a santificação, sem a qual ninguém verá o Senhor;"
+        },
+        {
+          "tipo": "resposta",
+          "texto": "Para alguns, a equação é “creia e seja santo, para então ser salvo”. Mas o ensino bíblico é que **nos tornamos santos depois de salvos**. Na cabeça de muitos, santidade é uma espécie de perfeição, mas a palavra “santo” significa **separado**: aquele que foi separado do uso comum e do mundo, e consagrado a Deus. É como uma esposa, que é separada para o marido: ninguém mais toca nela, porque ela é dele. Da mesma forma, você foi separado para o uso exclusivo de Deus."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Salvação é só pela graça: **não é graça mais santidade, nem graça mais libertação de maldição, nem graça mais largar de fumar**. É apenas crer nele. Venha do jeito que você está: se está sujo, ele lava; se está caído, ele levanta; se a vida está uma bagunça, ele arruma e endireita os seus caminhos."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Mas o ponto de hoje está no versículo seguinte."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Efésios 2.10",
+          "texto": "Pois somos feitura dele, criados em Cristo Jesus para boas obras, as quais Deus de antemão preparou para que andássemos nelas."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Eu fui salvo não pelas obras — eu fui salvo para as obras."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Que obras são essas? **Tudo aquilo que o Espírito de Deus colocar no seu coração e mover em você.** As obras são múltiplas porque as necessidades são múltiplas. E receberá galardão aquele que recebeu uma medida da graça de Cristo e **não a deixou tornar-se vã**, infrutífera, desperdiçada."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-6",
+      "numero": "6",
+      "titulo": "Obras Que Recebem Galardão",
+      "sec_eyebrow": "Aplicação",
+      "referencias": "1 Coríntios 15.10 · Mateus 6.6 · Lucas 6.35-36 · 1 Coríntios 3.10-15 · Hebreus 12.1",
+      "corpo": [
+        {
+          "tipo": "versiculo",
+          "referencia": "1 Coríntios 15.10",
+          "texto": "Mas, pela graça de Deus, sou o que sou; e a sua graça, que me foi concedida, não se tornou vã; antes, trabalhei muito mais do que todos eles; todavia, não eu, mas a graça de Deus comigo."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Esta é uma igreja **operosa**, uma igreja de gente que quer se envolver e cooperar. Aqui o trabalho é nobre em qualquer nível: como pastor, discipulador, líder de célula, anfitrião, líder de treinamento ou voluntário, é **glorioso**."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Mas não é só fazer coisas na vida da igreja. Há recompensa em outros lugares:"
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Há recompensa para quem ora em secreto"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Mateus 6.6",
+          "texto": "Tu, porém, quando orares, entra no teu aposento e, fechada a porta, ora a teu Pai, que está em secreto; e teu Pai, que vê em secreto, te recompensará."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Você orou porque tinha uma necessidade, uma aflição na alma, uma crise. Mesmo assim, **só por ter orado, você sai dali com recompensa**."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Há recompensa para quem perdoa e age com misericórdia"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Lucas 6.35-36",
+          "texto": "Amai, porém, os vossos inimigos, fazei o bem e emprestai, sem esperar nenhuma paga; será grande o vosso galardão, e sereis filhos do Altíssimo; porque ele é benigno até para com os ingratos e maus. Sede misericordiosos, como também é misericordioso vosso Pai."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Há recompensa para as mães"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Se você cria os seus filhos para Deus, acredite: há uma recompensa reservada para você. É sempre lembrada a história de **Susana Wesley**, mãe de John Wesley, que teve **dezenove filhos**. Ela não tinha um lugar para se fechar e orar, mas criou uma maneira: colocava o **avental sobre a cabeça**, e os filhos, ao verem aquele avental, sabiam que a mamãe estava orando. Com dezenove filhos, ela ainda lia **vinte capítulos da Bíblia por dia**. John Wesley foi marcado por esse testemunho da mãe."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Quando você busca a Deus, será recompensado. Quando você obedece, será recompensado."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "O fundamento e o fogo"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "1 Coríntios 3.10-11",
+          "texto": "Segundo a graça de Deus que me foi dada, eu, como prudente construtor, lancei o fundamento, e outro edifica sobre ele. Porém cada um veja como edifica. Porque ninguém pode lançar outro fundamento, além do que foi posto, o qual é Jesus Cristo."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Qual é o fundamento? **Jesus Cristo.** Tudo precisa ser feito sobre ele e em nome dele. Não basta fazer coisas: toda obra tem que ser feita sobre essa base."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "1 Coríntios 3.12-13",
+          "texto": "Contudo, se sobre este fundamento alguém edificar ouro, prata, pedras preciosas, madeira, feno, palha, manifesta se tornará a obra de cada um; pois o Dia a demonstrará, porque está sendo revelada pelo fogo; e qual seja a obra de cada um o próprio fogo o provará."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "1 Coríntios 3.14-15",
+          "texto": "Se permanecer a obra de alguém que sobre ele edificou, esse receberá galardão. Se a obra de alguém se queimar, sofrerá ele dano; mas esse será salvo, todavia como por fogo."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Todos nós recebemos **dons** da parte de Deus. Há quem tenha o dom da **hospitalidade**; quem tenha o de **cuidar dos enfermos**; quem toque **instrumentos**, **cante**, **ensine** ou **evangelize**; quem tenha o dom da **misericórdia**, sempre pronto a estender a mão ao necessitado; e quem tenha o dom de **ofertar e contribuir**. Muita gente pensa que esse dom é de quem é rico, mas não necessariamente. Deus levanta até um tímido para ser evangelista, porque ele escolhe os que o mundo considera fracos."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Mas toda essa obra, para ser contada por Deus, precisa estar **fundamentada em Cristo**. Há muitos misericordiosos lá fora, mas as obras deles não estão fundamentadas em Cristo — e, segundo o pastor, essas não são contadas por Deus para o galardão. Se você oferta em nome do Senhor, para a glória dele, por amor a ele e ao evangelho, a sua obra é contada: tudo o que você semeia, você colhe, e você está **juntando tesouros no céu**."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Não importa o que você faça: faça para Cristo."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Há quem renuncie"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Existe quem tenha dedicado a vida inteira a Cristo: quem renuncia a um relacionamento, a um namoro, a uma posição ou a um emprego para se manter fiel ao Senhor. Podemos ter discordâncias com outros, mas é preciso reconhecer que há **algo grande** em quem renuncia por amor ao Senhor — e Deus também respeita isso."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Hebreus 12.1",
+          "texto": "Portanto, também nós, visto que temos a rodear-nos tão grande nuvem de testemunhas, desembaraçando-nos de todo peso e do pecado que tenazmente nos assedia, corramos, com perseverança, a carreira que nos está proposta,"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Há **pesos** que não são necessariamente pecado: coisas, mágoas, ofensas, pensamentos que tornam o nosso caminhar mais lento e vagaroso. Que a nossa oração seja: *que eu seja agradável ao Senhor; que a obra que estou edificando seja agradável a ele; que eu não seja encontrado desqualificado.* Talvez não seja uma obra grande ou volumosa, mas que seja **valiosa e preciosa** para ele."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-7",
+      "numero": "7",
+      "titulo": "Correr Para Vencer",
+      "sec_eyebrow": "Conclusão",
+      "referencias": "1 Coríntios 9.24-27",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Já vimos a primeira ilustração: o **fogo** que prova as nossas obras. A segunda é a da **corrida**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "1 Coríntios 9.24",
+          "texto": "Não sabeis vós que os que correm no estádio, todos, na verdade, correm, mas um só leva o prêmio? Correi de tal maneira que o alcanceis."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Paulo não está falando só de atletas: ele está falando de **você**."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Quando você era ímpio, o seu alvo era alcançar a salvação; agora que você é filho, o seu alvo é receber o galardão."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "1 Coríntios 9.25",
+          "texto": "Todo atleta em tudo se domina; aqueles, para alcançar uma coroa corruptível; nós, porém, a incorruptível."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A vida de um atleta envolve **restrição e disciplina**, porque ele mira uma medalha, um troféu, uma posição de glória. A coroa dele é corruptível; a nossa é **incorruptível**, e é para quem em tudo se domina."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "1 Coríntios 9.26-27",
+          "texto": "Assim corro eu, não sem meta; assim luto, não como batendo no ar. Mas esmurro o meu corpo e o reduzo à escravidão, para que, depois de pregar a outros, não venha eu mesmo a ser desqualificado."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "No final da corrida, **você receberá o prêmio e o galardão**. Que possamos andar entre vencedores, caminhar com vencedores, edificar uma **igreja de vencedores** e liderar **células de vencedores** — e alcançar uma coroa incorruptível."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Que seja a nossa declaração: *eu sou grandemente abençoado, altamente favorecido, profundamente amado, eternamente salvo — eu sou vencedor.*"
+        }
+      ],
+      "anotacoes": []
+    }
+  ],
+  "resumo_final": [
+    {
+      "ponto": "Jesus volta em dois momentos e há três julgamentos; hoje vivemos no tempo da graça, porque ele é longânimo.",
+      "versiculo_ancora": "Mateus 25.31-46 · Apocalipse 20.11-15"
+    },
+    {
+      "ponto": "Nas sete cartas há sempre uma promessa ao vencedor: existe distinção entre quem será recompensado e quem não será.",
+      "versiculo_ancora": "Apocalipse 2.7 · Apocalipse 2.11"
+    },
+    {
+      "ponto": "Todo crente é vencedor em Cristo, mas nem todo vive uma vida de vitória; a recompensa não envolve merecimento.",
+      "versiculo_ancora": "Romanos 8.37"
+    },
+    {
+      "ponto": "Herança é para todo filho; recompensa é para o filho que desfruta da herança e vive como o que já é.",
+      "versiculo_ancora": "Romanos 8.16-17 · Gálatas 4.1"
+    },
+    {
+      "ponto": "Somos salvos só pela graça, para as boas obras que Deus preparou.",
+      "versiculo_ancora": "Efésios 2.8-10"
+    },
+    {
+      "ponto": "Há recompensa em tudo o que é feito para Cristo, sobre o fundamento certo, provado pelo fogo.",
+      "versiculo_ancora": "1 Coríntios 3.14-15"
+    },
+    {
+      "ponto": "Antes o alvo era a salvação; agora é o galardão: correr de tal maneira que o alcancemos.",
+      "versiculo_ancora": "1 Coríntios 9.24-27"
+    }
+  ],
+  "resumo_curto": {
+    "frase_tema": "Primeiro a salvação, depois a recompensa do reino. Antes de ser salvo, o alvo é receber a salvação; depois, é receber o galardão.",
+    "pontos": [
+      "Jesus volta em dois momentos e há três julgamentos. Hoje vivemos no tempo da graça: a mensagem é de reconciliação, e Jesus ainda não voltou porque é paciente e quer alcançar mais pessoas.",
+      "Nas sete cartas do Apocalipse, a promessa é sempre ao vencedor. Todo crente é vencedor em Cristo, mas nem todo vive uma vida de vitória. A recompensa não envolve merecimento: é fruto do que se faz confiado na graça.",
+      "Herança e recompensa são distintas. A herança é de todo filho, por ser filho; a recompensa é do filho amadurecido que desfruta da herança e vive como o que já é. A salvação é dom gratuito, só pela graça, mediante a fé.",
+      "Fomos salvos para as boas obras. Tudo o que é feito para Cristo, sobre o fundamento certo, será provado pelo fogo e recompensado. A vida cristã é uma corrida: o alvo agora é o galardão, a coroa incorruptível."
+    ],
+    "versiculo_chave": {
+      "referencia": "Efésios 2.10",
+      "texto": "Pois somos feitura dele, criados em Cristo Jesus para boas obras, as quais Deus de antemão preparou para que andássemos nelas."
+    }
+  },
+  "nota_lacuna": [
+    {
+      "secao_id": "geral",
+      "texto": "Transcrição automática com muito ruído (ex.: 'arrepatamento' por 'arrebatamento', 'galadão' por 'galardão', 'julgamentos' em trechos truncados, 'Pécamo/espina/missira/mina' por Pérgamo/Esmirna). Os subtítulos das seções foram inferidos pelo conteúdo (o único título mantido é o do capítulo, informado por Carlos). Texto-base assumido: Efésios 2.8-10, lido no começo do culto. Referências corrigidas pelo contexto: 'fez os capítulo 2 versus 8 ao 10' → Efésios 2.8-10; 'romanos capítulo 8 verso 16' → Romanos 8.16 (v. 17 acrescentado); 'caratas capítulo 4 verso um' → Gálatas 4.1; 'Bateus capítulos 6 versus 7' → Mateus 6.6 (o texto lido é o v. 6); 'primeira Corinthians capítulo 15 verso 10' → 1 Coríntios 15.10. Os versículos foram completados em ARA a partir da referência, pois o pastor leu com a congregação com muito ruído."
+    },
+    {
+      "secao_id": "bloco-1",
+      "texto": "A recapitulação foi condensada. A lista de condições (vigiar e orar, apercebido, azeite, amar a vinda, guardar a palavra da perseverança) foi mantida na ordem em que o pastor a recita. 'Fim' em 'então virá o fim' foi completado por Mateus 24.14 (a transcrição termina em 'então virá o')."
+    },
+    {
+      "secao_id": "bloco-2",
+      "texto": "A ordem das cartas foi corrigida (o pastor a recita de forma confusa); as apresentações de Jesus a Éfeso, Esmirna, Pérgamo, Tiatira, Sardes, Filadélfia e Laodiceia foram mantidas como ditas. Apocalipse 2.7 e 2.11 foram completados em ARA."
+    },
+    {
+      "secao_id": "bloco-3",
+      "texto": "Romanos 8.37 ('somos mais do que vencedores') foi citado de forma solta pelo pastor, sem referência; foi identificado pelo contexto. A frase sobre 'crianças escolhidas' refere-se a um momento do culto (provável apresentação de crianças) e foi omitida."
+    },
+    {
+      "secao_id": "bloco-4",
+      "texto": "A ilustração dos dez filhos teve citações pessoais ('igual o Caio') omitidas. A ilustração do chef foi mantida. O trecho 'quem é que recebe a recompensa' veio truncado; foi reconstituído a partir da sequência de frases ('perdoado mas vive como se não fosse', etc.). O pastor repete aqui a ilustração do dono da empresa já contada no capítulo 3."
+    },
+    {
+      "secao_id": "bloco-5",
+      "texto": "O trecho sobre santidade vem truncado ('o ensino píblico é que nós nos tornamos santos depois...'); foi reconstituído como 'nos tornamos santos depois de salvos', no sentido do argumento. A ilustração do pastor sobre a própria esposa foi trocada por uma versão genérica. Hebreus 12.14 foi inferido ('sem santidade ninguém verá o Senhor')."
+    },
+    {
+      "secao_id": "bloco-6",
+      "texto": "Trecho sobre dons: 'dom de corém fermos' foi interpretado como cuidar dos enfermos; o dom de ofertar (Romanos 12.8) e o de levantar o tímido (1 Coríntios 1.27) foram inferidos. As histórias do bilionário inglês que doou três bilhões de dólares e do ditador que expulsou as freiras foram omitidas: ficou só a ideia do respeito a quem renuncia por amor ao Senhor. A frase 'essas obras não são contadas por Deus' é afirmação do pastor, não está no texto bíblico. Hebreus 12.1 foi inferido ('pesos que embaraçam'). A oração pessoal do pastor foi adaptada para a primeira pessoa do plural/leitura em grupo."
+    },
+    {
+      "secao_id": "bloco-7",
+      "texto": "A bênção final (pedido para levantar as mãos, declaração de vitória) foi omitida, exceto a declaração 'eu sou vencedor'. A ordem dos versículos 24-27 segue a leitura em grupo."
+    }
+  ],
+  "resumo_lider": {
+    "frase_tema": "Primeiro a salvação, depois a recompensa do reino: a salvação é dom gratuito, só pela graça; a recompensa é para o filho que vive como vencedor e faz, sobre o fundamento de Cristo, as boas obras que Deus preparou.",
+    "pontos": [
+      {
+        "numero": 1,
+        "titulo": "Recapitulando: Dois Momentos, Três Julgamentos",
+        "resumo": "Jesus volta em dois momentos, com a grande tribulação entre eles, e há três julgamentos distintos: o tribunal de Cristo, o das nações e o grande trono branco. Hoje vivemos no tempo da graça, e a nossa mensagem é de reconciliação — Jesus ainda não voltou porque é longânimo e quer alcançar mais pessoas.",
+        "frase_chave": "Hoje nós estamos vivendo no tempo da graça."
+      },
+      {
+        "numero": 2,
+        "titulo": "As Sete Cartas e a Promessa ao Vencedor",
+        "resumo": "Nas sete cartas de Apocalipse 2 e 3, Jesus se apresenta de forma diferente a cada igreja porque cada uma tem uma necessidade diferente, e em todas faz uma promessa ao vencedor. Isso mostra que há distinção entre quem receberá recompensa e quem não receberá.",
+        "frase_chave": "Existe uma distinção clara entre aqueles que receberão a recompensa e aqueles que não receberão."
+      },
+      {
+        "numero": 3,
+        "titulo": "Todo Crente É Vencedor",
+        "resumo": "Todo crente é filho e vencedor em Cristo, mas nem todo crente vive uma vida de vitória. Depois de salvo, o crente vive para cumprir um propósito e permanecer fiel até o fim. A recompensa não envolve merecimento: é fruto do que se faz confiado na graça.",
+        "frase_chave": "Todo crente é vencedor em Cristo, mas nem todo crente vive uma vida de vitória."
+      },
+      {
+        "numero": 4,
+        "titulo": "Herança e Recompensa",
+        "resumo": "Herança e recompensa são princípios distintos: a herança é de todo filho, pelo simples fato de ser filho; a recompensa é só para quem desfruta da herança e vive como o que já é. Para desfrutar da herança, é preciso ser um filho amadurecido (Gálatas 4.1).",
+        "frase_chave": "A herança é para todos os filhos, mas a recompensa é apenas para alguns."
+      },
+      {
+        "numero": 5,
+        "titulo": "Salvos Pela Graça, Para as Boas Obras",
+        "resumo": "A salvação é só pela graça, mediante a fé, sem acrescentar santidade ou obras como condição. Mas fomos salvos para as boas obras que Deus preparou: tudo o que o Espírito colocar no coração, sem deixar a graça se tornar vã (Efésios 2.8-10).",
+        "frase_chave": "Eu fui salvo não pelas obras — eu fui salvo para as obras."
+      },
+      {
+        "numero": 6,
+        "titulo": "Obras Que Recebem Galardão",
+        "resumo": "Há recompensa em tudo o que é feito por amor a Cristo: servir, orar em secreto, perdoar, criar filhos para Deus, usar os dons, ofertar, renunciar. Para ser contada, a obra precisa estar sobre o fundamento, Cristo, e será provada pelo fogo (1 Coríntios 3.10-15).",
+        "frase_chave": "Não importa o que você faça: faça para Cristo."
+      },
+      {
+        "numero": 7,
+        "titulo": "Correr Para Vencer",
+        "resumo": "A vida cristã é como uma corrida: antes, o alvo era a salvação; agora, é o galardão. Como o atleta, o crente se domina em tudo para alcançar uma coroa incorruptível e não ser desqualificado (1 Coríntios 9.24-27).",
+        "frase_chave": "Quando você era ímpio, o seu alvo era alcançar a salvação; agora que você é filho, o seu alvo é receber o galardão."
+      }
+    ],
+    "versiculo_chave": {
+      "referencia": "Efésios 2.10",
+      "texto": "Pois somos feitura dele, criados em Cristo Jesus para boas obras, as quais Deus de antemão preparou para que andássemos nelas."
+    }
+  }
+}
