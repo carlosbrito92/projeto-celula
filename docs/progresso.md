@@ -178,7 +178,8 @@ Pedido de Carlos em 2026-11-25, a partir de feedback real: trocar as anotações
 - [x] Texto corrido com `max-width: 65ch` e entrelinha 1,6 na Leitura.
 - [ ] Skeleton nos carregamentos da Biblioteca e dos catálogos (hoje só o texto "Carregando…").
 - [ ] Decidir sobre a faixa colorida lateral (`border-left`, 20 usos): manter só no versículo?
-- [ ] Ícones da barra de abas (hoje quadrado, círculo e losango em CSS) trocados por Lucide.
+- [x] Ícones da barra de abas em Lucide, com faixa no item ativo e sem o sublinhado (2026-12-02).
+- [x] "Aa" também escala o texto dentro das caixas de tema, o contexto do banner e as referências, com teste que impede regressão (2026-12-02).
 - [ ] `prefers-reduced-motion` na animação infinita do Spicy (`deslizar`).
 - [ ] Texto de 10 a 12px (84 declarações) e foco visível no painel editorial.
 - [ ] Página curta de privacidade (agora há medição anônima de uso).

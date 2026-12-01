@@ -16,7 +16,7 @@
 
 .texto {
   margin: 0;
-  font-size: 14px;
+  font-size: calc(14px * var(--leitura-escala, 1));
   line-height: 1.75;
   color: var(--text);
 }

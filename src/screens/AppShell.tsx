@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { Link, useRouter } from '../router/Router';
+import { Icon } from '../icons/Icon';
 import styles from './AppShell.module.css';
 
 const TABS = [
-  { to: '/', label: 'Pregações', shape: 'square' },
-  { to: '/quebra-gelos', label: 'Quebra-gelos', shape: 'circle' },
-  { to: '/utilitarios', label: 'Utilitários', shape: 'diamond' },
+  { to: '/', label: 'Pregações', icone: 'book-open' },
+  { to: '/quebra-gelos', label: 'Quebra-gelos', icone: 'messages-square' },
+  { to: '/utilitarios', label: 'Utilitários', icone: 'dices' },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -14,7 +15,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className={styles.shell}>
       {children}
-      <nav className={styles.tabBar}>
+      <nav className={styles.tabBar} aria-label="Seções do app">
         {TABS.map((tab) => {
           const active = tab.to === '/' ? path === '/' : path.startsWith(tab.to);
           return (
@@ -22,8 +23,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               key={tab.to}
               to={tab.to}
               className={`${styles.tab} ${active ? styles.tabActive : ''}`}
+              aria-current={active ? 'page' : undefined}
             >
-              <span className={`${styles.icon} ${styles[tab.shape]}`} aria-hidden="true" />
+              <Icon name={tab.icone} className={styles.icon} />
               <span>{tab.label}</span>
             </Link>
           );

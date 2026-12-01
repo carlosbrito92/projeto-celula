@@ -138,13 +138,13 @@
 
 .glossarioTermo {
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: calc(16px * var(--leitura-escala, 1));
   font-weight: 600;
   color: var(--accent1);
 }
 
 .glossarioEtimologia {
-  font-size: 13px;
+  font-size: calc(13px * var(--leitura-escala, 1));
   font-style: italic;
   line-height: 1.5;
   color: var(--muted);
@@ -159,7 +159,7 @@
 .glossarioUsoIndevido {
   border-top: 1px solid var(--border);
   padding-top: 8px;
-  font-size: 13px;
+  font-size: calc(13px * var(--leitura-escala, 1));
   line-height: 1.6;
   color: var(--muted);
 }
