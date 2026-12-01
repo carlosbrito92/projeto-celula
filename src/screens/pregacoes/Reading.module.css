@@ -31,34 +31,40 @@
 
 /* Dicas de uso (src/onboarding/Dica): penduradas abaixo do header sticky,
    alinhadas por CSS ao botão alvo. A seta é a distância da borda direita do
-   balão até o centro do botão: 24px de padding do header + botões de 36px
-   com gap de 8px (o Aa tem ~42px de largura). */
+   balão até o centro do botão. Barra: 16px de padding à direita, botões de
+   44px com gap de 8px, na ordem [Aa][⋯]: centro do ⋯ a 38px da borda, do Aa a
+   90px; menos os 12px do balão, 26px e 78px. Se mudar o tamanho ou a ordem
+   dos botões, recalcular. */
 .dicaAa {
   --dica-direita: 12px;
-  --dica-seta: 165px;
+  --dica-seta: 78px;
 }
 
 .dicaAnotacoes {
   --dica-direita: 12px;
-  --dica-seta: 118px;
+  --dica-seta: 26px;
 }
 
+/* Barra compacta de uma linha: voltar, título (some enquanto o título grande
+   do corpo está visível), Aa e menu. */
 .header {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 20px 24px 18px;
+  gap: 8px;
+  padding: 6px 16px;
+  min-height: 56px;
 }
 
 .botaoFonte {
   flex-shrink: 0;
+  width: 44px;
+  height: 44px;
   background: var(--surface2);
   border: 1px solid var(--border);
   color: var(--text);
   font-family: var(--font-corpo);
   font-size: 13px;
   font-weight: 600;
-  padding: 8px 12px;
   cursor: pointer;
 }
 
@@ -66,75 +72,6 @@
   display: flex;
   gap: 8px;
   flex-shrink: 0;
-}
-
-.botaoIcone {
-  flex-shrink: 0;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  color: var(--text);
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.botaoIconeAtivo {
-  background: var(--accent1);
-  color: var(--surface);
-  border-color: var(--accent1);
-}
-
-.botaoIcone:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.trilha {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 0 24px 12px;
-}
-
-.chip {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  font: inherit;
-  padding: 6px 12px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.chipPendente {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.chipAtivo {
-  border-color: var(--accent1);
-  color: var(--text);
-}
-
-.chipNumero {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--accent1);
-}
-
-.chipTitulo {
-  font-size: 12px;
-  max-width: 160px;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .progressoBarra {
@@ -149,19 +86,46 @@
 }
 
 .voltar {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--accent1);
-  font-size: 16px;
+  font-size: 18px;
   text-decoration: none;
 }
 
-.headerInfo {
+.barraTitulo {
   flex: 1;
   min-width: 0;
+  font-family: var(--font-h1);
+  font-size: 16px;
+  font-weight: var(--font-h1-weight);
+  text-transform: var(--font-display-transform, none);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barraEspaco {
+  flex: 1;
+}
+
+/* Título grande e metadados no corpo: rolam com a página (antes ficavam no
+   header sticky, onde ocupavam um terço da tela durante toda a leitura). */
+.tituloCorpo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .headerTitulo {
+  margin: 0;
   font-family: var(--font-h1);
-  font-size: 22px;
+  font-size: calc(26px * var(--leitura-escala, 1));
+  line-height: 1.15;
   font-weight: var(--font-h1-weight);
   text-transform: var(--font-display-transform, none);
 }
@@ -330,17 +294,6 @@
   }
 }
 
-.chipResumo {
-  border-color: var(--accent1);
-  background: color-mix(in srgb, var(--accent1) 9%, var(--surface));
-  flex-shrink: 0;
-}
-
-.chipResumoIcone {
-  color: var(--accent1);
-  font-size: 14px;
-}
-
 .indiceLabel {
   font-family: var(--font-mono);
   font-size: 10px;
@@ -397,7 +350,7 @@
 }
 
 .secao {
-  scroll-margin-top: 136px;
+  scroll-margin-top: 112px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -462,7 +415,7 @@
 }
 
 .resumo {
-  scroll-margin-top: 136px;
+  scroll-margin-top: 112px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -561,7 +514,6 @@
 
 /* Estilo #6: --seal/--seal-soft só decorativo (borda, fundo, progresso) —
    nunca cor de fonte, mesmo achado de contraste acima (docs/estilos-pregacao.md). */
-[data-tema="estilo-6-uma-vez-salvo"] .chipNumero,
 [data-tema="estilo-6-uma-vez-salvo"] .indiceNumero,
 [data-tema="estilo-6-uma-vez-salvo"] .secaoNumero,
 [data-tema="estilo-6-uma-vez-salvo"] .resumoAncora {
@@ -570,7 +522,6 @@
 
 [data-tema="estilo-6-uma-vez-salvo"] .voltar,
 [data-tema="estilo-6-uma-vez-salvo"] .avisoProximaSerieIcone,
-[data-tema="estilo-6-uma-vez-salvo"] .chipResumoIcone,
 [data-tema="estilo-6-uma-vez-salvo"] .resumoCurtoCtaTitulo,
 [data-tema="estilo-6-uma-vez-salvo"] .navBotao {
   color: var(--text);

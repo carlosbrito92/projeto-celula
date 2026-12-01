@@ -39,10 +39,10 @@ export const CARDS_COMO_USAR: readonly CardComoUsar[] = [
     icone: 'pen-line',
     titulo: 'Grifar e anotar',
     passos: [
-      'Toque na caneta no alto da leitura para ligar o modo de anotação.',
+      'Toque em "⋯" no alto da leitura e escolha "Anotar no texto" para ligar o modo de anotação.',
       'Selecione um trecho com o dedo e toque em "Grifar". A nota é opcional.',
-      'Toque no caderno para ver, editar ou apagar seus grifos e notas.',
-      'Para guardar a mensagem com seus grifos, toque na seta para baixo e salve em PDF.',
+      'No mesmo menu, "Minhas anotações" mostra, edita e apaga seus grifos e notas.',
+      'Para guardar a mensagem com seus grifos, escolha "Exportar como PDF" no mesmo menu.',
     ],
   },
   {

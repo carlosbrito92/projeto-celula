@@ -32,7 +32,10 @@ export type IconName =
   | 'a-large-small'
   | 'smartphone'
   | 'shield-check'
-  | 'image';
+  | 'image'
+  | 'ellipsis'
+  | 'chevron-down'
+  | 'x';
 
 interface IconProps {
   name: string;

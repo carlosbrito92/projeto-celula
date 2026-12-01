@@ -2,14 +2,15 @@ import { useState } from 'react';
 import { carregarDicasVistas } from './dicasStorage';
 
 export const DICA_AA = 'leitura-aa-v1';
-export const DICA_ANOTACOES = 'leitura-anotacoes-v1';
+// v2: a caneta saiu da barra e foi para o menu ⋯ (2026-12-02); quem viu o texto antigo vê este uma vez.
+export const DICA_ANOTACOES = 'leitura-anotacoes-v2';
 
 /** Ordem em que as dicas da Leitura aparecem, uma por abertura de pregação. */
 const ORDEM = [DICA_AA, DICA_ANOTACOES] as const;
 
 export const TEXTO_DICA: Record<(typeof ORDEM)[number], string> = {
   [DICA_AA]: 'Toque em Aa para aumentar a letra. Depois do maior tamanho, ela volta ao normal.',
-  [DICA_ANOTACOES]: 'Toque na caneta para grifar trechos e escrever notas. Elas ficam só neste aparelho.',
+  [DICA_ANOTACOES]: 'Toque em ⋯ e escolha "Anotar no texto" para grifar trechos e escrever notas. Elas ficam só neste aparelho.',
 };
 
 export function escolherDicaLeitura(vistas: readonly string[]): (typeof ORDEM)[number] | null {

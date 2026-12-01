@@ -171,6 +171,9 @@ Pedido de Carlos em 2026-11-25, a partir de feedback real: trocar as anotações
 
 ## Revisão de design (design-skill, 2026-12-01)
 
+- [x] Barra de leitura compacta (2026-12-02): header sticky de 306px para 105px; título no corpo; anotações e PDF no menu "⋯"; seletor "n de total" com lista que sobe do rodapé no lugar da trilha de chips.
+- [ ] Teste manual em aparelho da barra nova: celular de 360px, "Aa" no maior tamanho, título longo, teclado de notas, WebView do Capacitor, safe-area, modo claro e Estilo #6.
+
 - [x] Contraste de `--muted` ≥ 4,5:1 nos 7 temas escuros afetados, com teste de regressão.
 - [x] Texto corrido com `max-width: 65ch` e entrelinha 1,6 na Leitura.
 - [ ] Skeleton nos carregamentos da Biblioteca e dos catálogos (hoje só o texto "Carregando…").

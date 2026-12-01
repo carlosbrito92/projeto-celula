@@ -5,8 +5,7 @@ import { resolveTema } from '../../themes/registry';
 import { usePregacao } from '../../content/usePregacoes';
 import { formatDataPtBr } from '../../content/parseData';
 import { consumirRetomar, lerUltimaLeitura, PROGRESSO_MINIMO, salvarUltimaLeitura } from '../../content/ultimaLeitura';
-import { Icon } from '../../icons/Icon';
-import { scrollToId, useScrollProgress, useSecaoAtiva } from './useLeituraNav';
+import { scrollToId, useRolouAlem, useScrollProgress, useSecaoAtiva } from './useLeituraNav';
 import { ResumoCurtoOverlay } from './ResumoCurtoOverlay';
 import { ConteudoLeitura, RESUMO_ID } from './ConteudoLeitura';
 import { minutosDeLeitura } from './minutosDeLeitura';
@@ -14,6 +13,8 @@ import { useAnotacoes } from './anotacoes/useAnotacoes';
 import { AnotacaoContext, type SelecaoNova } from './anotacoes/AnotacaoContext';
 import { AnotacaoPopover, type PopoverEstado } from './anotacoes/AnotacaoPopover';
 import { ListaAnotacoes } from './anotacoes/ListaAnotacoes';
+import { MenuLeitura } from './MenuLeitura';
+import { BotaoSeletorSecoes, FolhaSecoes, type ItemSeletor } from './SeletorSecoes';
 import { exportarPdf } from './anotacoes/exportarPdf';
 import { StoryContext } from './story/StoryContext';
 import { StoryOverlay } from './story/StoryOverlay';
@@ -28,6 +29,9 @@ import styles from './Reading.module.css';
 
 const ESCALAS_FONTE = [1, 1.15, 1.3];
 
+/** Rolagem (px) a partir da qual o título aparece na barra: o título grande do corpo já saiu da tela. */
+const TITULO_NA_BARRA_APOS = 140;
+
 const CLASSE_DICA = {
   [DICA_AA]: styles.dicaAa,
   [DICA_ANOTACOES]: styles.dicaAnotacoes,
@@ -40,6 +44,7 @@ export function Reading({ id }: { id: string }) {
   const [popoverEstado, setPopoverEstado] = useState<PopoverEstado | null>(null);
   const [listaAnotacoesAberta, setListaAnotacoesAberta] = useState(false);
   const [exportando, setExportando] = useState(false);
+  const [seletorAberto, setSeletorAberto] = useState(false);
   const [trechoStory, setTrechoStory] = useState<{ texto: string; referencia?: string } | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const headerStickyRef = useRef<HTMLDivElement>(null);
@@ -63,6 +68,7 @@ export function Reading({ id }: { id: string }) {
   const idsNavegaveis = useMemo(() => pontosNavegaveis.map((p) => p.id), [pontosNavegaveis]);
   const ativoIndex = useSecaoAtiva(idsNavegaveis, resumoCurtoAberto);
   const progresso = useScrollProgress();
+  const tituloNaBarra = useRolouAlem(TITULO_NA_BARRA_APOS);
 
   // Dica de uso: uma por abertura, só com o conteúdo carregado. A escolha fica
   // aqui (o Reading não desmonta com o resumo aberto); a visibilidade vem do
@@ -105,6 +111,10 @@ export function Reading({ id }: { id: string }) {
   const dataExibicao = formatDataPtBr(pregacao.data) ?? conteudo.metadados.data;
 
   const candidatosStory = trechosDisponiveis(secoes);
+  const itensSeletor: ItemSeletor[] = [
+    ...conteudo.mapa_pontos.map((p) => ({ id: p.id, numero: p.numero, titulo: p.titulo, pendente: p.pendente })),
+    ...(temResumo ? [{ id: RESUMO_ID, numero: '↓', titulo: 'Resumo final' }] : []),
+  ];
   const anterior = pontosNavegaveis[ativoIndex - 1] ?? null;
   const proximo = pontosNavegaveis[ativoIndex + 1] ?? null;
 
@@ -159,18 +169,16 @@ export function Reading({ id }: { id: string }) {
       >
         <div ref={headerStickyRef} className={styles.headerSticky}>
           <div className={styles.header}>
-            <Link to="/" className={styles.voltar}>
+            <Link to="/" className={styles.voltar} aria-label="Voltar para a Biblioteca">
               ←
             </Link>
-            <div className={styles.headerInfo}>
-              <div className={styles.headerTitulo}>{pregacao.tema}</div>
-              <div className={styles.headerMeta}>
-                {pregacao.pregador && <span>{pregacao.pregador}</span>}
-                {pregacao.pregador && dataExibicao && <span>·</span>}
-                {dataExibicao && <span>{dataExibicao}</span>}
-                {pregacao.texto_base && <span>· {pregacao.texto_base}</span>}
-              </div>
-            </div>
+            {/* O título grande está no corpo; a barra só o repete depois que ele
+                saiu da tela (e fica sem duplicata no DOM antes disso). */}
+            {tituloNaBarra ? (
+              <div className={styles.barraTitulo}>{pregacao.tema}</div>
+            ) : (
+              <div className={styles.barraEspaco} />
+            )}
             <div className={styles.headerAcoes}>
               <button
                 type="button"
@@ -183,34 +191,15 @@ export function Reading({ id }: { id: string }) {
               >
                 Aa
               </button>
-              <button
-                type="button"
-                className={`${styles.botaoIcone} ${anotacoes.modoAnotacao ? styles.botaoIconeAtivo : ''}`}
-                aria-label={
-                  anotacoes.modoAnotacao ? 'Desativar modo de anotação' : 'Ativar modo de anotação'
-                }
-                aria-pressed={anotacoes.modoAnotacao}
-                onClick={() => {
+              <MenuLeitura
+                modoAnotacao={anotacoes.modoAnotacao}
+                exportando={exportando}
+                aoAlternarModo={() => {
                   anotacoes.alternarModoAnotacao();
                   marcarDicaVista(DICA_ANOTACOES);
                 }}
-              >
-                <Icon name="pen-line" />
-              </button>
-              <button
-                type="button"
-                className={styles.botaoIcone}
-                aria-label="Ver minhas anotações"
-                onClick={() => setListaAnotacoesAberta(true)}
-              >
-                <Icon name="notebook-pen" />
-              </button>
-              <button
-                type="button"
-                className={styles.botaoIcone}
-                aria-label="Exportar pregação como PDF"
-                disabled={exportando}
-                onClick={async () => {
+                aoAbrirAnotacoes={() => setListaAnotacoesAberta(true)}
+                aoExportar={async () => {
                   if (!wrapperRef.current) return;
                   setExportando(true);
                   try {
@@ -223,57 +212,18 @@ export function Reading({ id }: { id: string }) {
                     setExportando(false);
                   }
                 }}
-              >
-                <Icon name="file-down" />
-              </button>
+              />
             </div>
           </div>
 
           {conteudo.mapa_pontos.length > 0 && (
-            <nav className={styles.trilha} aria-label="Trilha de tópicos">
-              {resumoParaExibir && (
-                <button
-                  type="button"
-                  className={`${styles.chip} ${styles.chipResumo}`}
-                  onClick={() => setResumoCurtoAberto(true)}
-                >
-                  <Icon name="book-open" className={styles.chipResumoIcone} />
-                  <span className={styles.chipTitulo}>Resumo</span>
-                </button>
-              )}
-              {conteudo.mapa_pontos.map((ponto) => {
-                const indexNav = idsNavegaveis.indexOf(ponto.id);
-                const ativo = indexNav !== -1 && indexNav === ativoIndex;
-                return ponto.pendente ? (
-                  <div key={ponto.id} className={`${styles.chip} ${styles.chipPendente}`}>
-                    <span className={styles.chipNumero}>{ponto.numero}</span>
-                    <span className={styles.chipTitulo}>{ponto.titulo}</span>
-                  </div>
-                ) : (
-                  <button
-                    key={ponto.id}
-                    type="button"
-                    className={`${styles.chip} ${ativo ? styles.chipAtivo : ''}`}
-                    onClick={() => scrollToId(ponto.id)}
-                  >
-                    <span className={styles.chipNumero}>{ponto.numero}</span>
-                    <span className={styles.chipTitulo}>{ponto.titulo}</span>
-                  </button>
-                );
-              })}
-              {temResumo && (
-                <button
-                  type="button"
-                  className={`${styles.chip} ${
-                    ativoIndex === idsNavegaveis.length - 1 ? styles.chipAtivo : ''
-                  }`}
-                  onClick={() => scrollToId(RESUMO_ID)}
-                >
-                  <span className={styles.chipNumero}>↓</span>
-                  <span className={styles.chipTitulo}>Resumo final</span>
-                </button>
-              )}
-            </nav>
+            <BotaoSeletorSecoes
+              pontosNavegaveis={pontosNavegaveis}
+              ativoIndex={ativoIndex}
+              idResumoFinal={RESUMO_ID}
+              aberto={seletorAberto}
+              aoAbrir={() => setSeletorAberto(true)}
+            />
           )}
 
           <div className={styles.progressoBarra}>
@@ -294,10 +244,20 @@ export function Reading({ id }: { id: string }) {
 
         {anotacoes.modoAnotacao && (
           <div className={styles.hintAnotacao}>
-            Modo de anotação ativo — selecione um trecho de texto pra grifar. Toque na caneta de
-            novo pra sair.
+            Modo de anotação ativo — selecione um trecho de texto pra grifar. Para sair, abra o
+            menu ⋯ e escolha "Sair do modo de anotação".
           </div>
         )}
+
+        <div className={styles.tituloCorpo}>
+          <h1 className={styles.headerTitulo}>{pregacao.tema}</h1>
+          <div className={styles.headerMeta}>
+            {pregacao.pregador && <span>{pregacao.pregador}</span>}
+            {pregacao.pregador && dataExibicao && <span>·</span>}
+            {dataExibicao && <span>{dataExibicao}</span>}
+            {pregacao.texto_base && <span>· {pregacao.texto_base}</span>}
+          </div>
+        </div>
 
         <ConteudoLeitura
           serie={pregacao.serie}
@@ -350,6 +310,25 @@ export function Reading({ id }: { id: string }) {
         />
       )}
       </AnotacaoContext.Provider>
+      {seletorAberto && (
+        <FolhaSecoes
+          itens={itensSeletor}
+          ativoId={idsNavegaveis[ativoIndex] ?? null}
+          aoAbrirResumo={
+            resumoParaExibir
+              ? () => {
+                  setSeletorAberto(false);
+                  setResumoCurtoAberto(true);
+                }
+              : undefined
+          }
+          aoEscolher={(id) => {
+            setSeletorAberto(false);
+            requestAnimationFrame(() => scrollToId(id));
+          }}
+          aoFechar={() => setSeletorAberto(false)}
+        />
+      )}
       {trechoStory && (
         <StoryOverlay
           candidatos={candidatosStory}
