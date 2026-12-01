@@ -35,6 +35,6 @@
 }
 
 .itemDescricao {
-  font-size: 14px;
+  font-size: calc(14px * var(--leitura-escala, 1));
   color: var(--muted);
 }

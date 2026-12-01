@@ -171,11 +171,15 @@ Pedido de Carlos em 2026-11-25, a partir de feedback real: trocar as anotações
 
 ## Revisão de design (design-skill, 2026-12-01)
 
+- [x] Barra de leitura compacta (2026-12-02): header sticky de 306px para 105px; título no corpo; anotações e PDF no menu "⋯"; seletor "n de total" com lista que sobe do rodapé no lugar da trilha de chips.
+- [ ] Teste manual em aparelho da barra nova: celular de 360px, "Aa" no maior tamanho, título longo, teclado de notas, WebView do Capacitor, safe-area, modo claro e Estilo #6.
+
 - [x] Contraste de `--muted` ≥ 4,5:1 nos 7 temas escuros afetados, com teste de regressão.
 - [x] Texto corrido com `max-width: 65ch` e entrelinha 1,6 na Leitura.
 - [ ] Skeleton nos carregamentos da Biblioteca e dos catálogos (hoje só o texto "Carregando…").
 - [ ] Decidir sobre a faixa colorida lateral (`border-left`, 20 usos): manter só no versículo?
-- [ ] Ícones da barra de abas (hoje quadrado, círculo e losango em CSS) trocados por Lucide.
+- [x] Ícones da barra de abas em Lucide, com faixa no item ativo e sem o sublinhado (2026-12-02).
+- [x] "Aa" também escala o texto dentro das caixas de tema, o contexto do banner e as referências, com teste que impede regressão (2026-12-02).
 - [ ] `prefers-reduced-motion` na animação infinita do Spicy (`deslizar`).
 - [ ] Texto de 10 a 12px (84 declarações) e foco visível no painel editorial.
 - [ ] Página curta de privacidade (agora há medição anônima de uso).

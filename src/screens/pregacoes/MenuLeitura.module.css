@@ -1,0 +1,77 @@
+.raiz {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.botao {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.botaoAtivo {
+  border-color: var(--accent1);
+}
+
+/* Lembra que o modo de anotação está ligado, já que o botão da caneta saiu da barra. */
+.ponto {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent1);
+}
+
+.painel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 2;
+  min-width: 232px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.item {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.item[aria-pressed='true'] {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent1);
+}

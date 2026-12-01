@@ -112,3 +112,20 @@ export function useScrollProgress(): number {
 
   return progresso;
 }
+
+/**
+ * `true` quando a página rolou mais que `limitePx`. Só muda o estado ao cruzar
+ * o limite (setState com o mesmo booleano não re-renderiza), então não pesa na
+ * rolagem. Usado para repetir o título na barra só depois que o título grande
+ * do corpo saiu da tela.
+ */
+export function useRolouAlem(limitePx: number): boolean {
+  const [alem, setAlem] = useState(false);
+  useEffect(() => {
+    const checar = () => setAlem(window.scrollY > limitePx);
+    checar();
+    window.addEventListener('scroll', checar, { passive: true });
+    return () => window.removeEventListener('scroll', checar);
+  }, [limitePx]);
+  return alem;
+}

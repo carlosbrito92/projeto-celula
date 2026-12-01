@@ -115,10 +115,12 @@ interface LinkProps {
   className?: string;
   /** Roda antes da navegação (ex: "Continuar lendo" marca a retomada). */
   onClick?: () => void;
+  'aria-current'?: 'page' | undefined;
+  'aria-label'?: string;
 }
 
 /** Sempre intercepta o clique — nunca confia na navegação default do <a>. */
-export function Link({ to, children, className, onClick }: LinkProps) {
+export function Link({ to, children, className, onClick, 'aria-current': ariaCurrent, 'aria-label': ariaLabel }: LinkProps) {
   const { navigate } = useRouter();
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -126,7 +128,7 @@ export function Link({ to, children, className, onClick }: LinkProps) {
     navigate(to);
   };
   return (
-    <a href={to} className={className} onClick={handleClick}>
+    <a href={to} className={className} onClick={handleClick} aria-current={ariaCurrent} aria-label={ariaLabel}>
       {children}
     </a>
   );

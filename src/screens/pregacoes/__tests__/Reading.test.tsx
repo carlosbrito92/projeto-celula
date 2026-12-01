@@ -148,22 +148,23 @@ describe('Reading', () => {
     );
   });
 
-  it('ponto pendente (mapa_pontos[].pendente): sem botão nem no índice nem na trilha', async () => {
+  it('ponto pendente (mapa_pontos[].pendente): sem botão no índice e desabilitado na lista de tópicos', async () => {
     render(<Reading id="sermon-1" />);
     await screen.findByText('A Graça Não É o Que Você Pensa');
 
-    const ocorrencias = screen.getAllByText('Ponto Não Desenvolvido');
-    expect(ocorrencias.length).toBe(2); // trilha + índice grid
-    ocorrencias.forEach((el) => {
-      expect(el.closest('button')).toBeNull();
-    });
+    // fechada, a lista não existe: só o índice em grade mostra o ponto, sem botão
+    const noIndice = screen.getAllByText('Ponto Não Desenvolvido');
+    expect(noIndice.length).toBe(1);
+    expect(noIndice[0].closest('button')).toBeNull();
 
-    const chamadasAntes = (Element.prototype.scrollIntoView as ReturnType<typeof vi.fn>).mock.calls
-      .length;
-    fireEvent.click(ocorrencias[0].closest('div')!);
-    expect(
-      (Element.prototype.scrollIntoView as ReturnType<typeof vi.fn>).mock.calls.length,
-    ).toBe(chamadasAntes);
+    fireEvent.click(within(screen.getByRole('navigation', { name: 'Tópicos' })).getByRole('button'));
+    const dialogo = screen.getByRole('dialog', { name: 'Tópicos da mensagem' });
+    const item = within(dialogo).getByText('Ponto Não Desenvolvido').closest('button')!;
+    expect(item).toBeDisabled();
+
+    const chamadasAntes = (Element.prototype.scrollIntoView as ReturnType<typeof vi.fn>).mock.calls.length;
+    fireEvent.click(item);
+    expect((Element.prototype.scrollIntoView as ReturnType<typeof vi.fn>).mock.calls.length).toBe(chamadasAntes);
   });
 
   it('renderiza título, badge de série e conteúdo das seções', async () => {
@@ -223,24 +224,69 @@ describe('Reading', () => {
     vi.unstubAllGlobals();
   });
 
-  it('trilha de tópicos: chip ativo muda quando a seção com maior interseção muda', async () => {
+  it('seletor de tópicos: mostra a seção ativa e muda quando a seção com maior interseção muda', async () => {
     vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
     render(<Reading id="sermon-1" />);
     await screen.findByText('A Graça Não É o Que Você Pensa');
     await waitFor(() => expect(FakeIntersectionObserver.instancias.length).toBeGreaterThan(0));
 
-    const trilha = screen.getByRole('navigation', { name: 'Trilha de tópicos' });
-    const chipBloco1 = within(trilha).getByText('A Lei Foi Feita Para Quem?').closest('button')!;
-    expect(chipBloco1.getAttribute('aria-hidden')).toBeNull();
-    expect(chipBloco1.className).not.toMatch(/chipAtivo/);
+    const seletor = within(screen.getByRole('navigation', { name: 'Tópicos' })).getByRole('button');
+    expect(seletor).toHaveTextContent('1 de 2');
+    expect(seletor).toHaveTextContent('Quem É a Graça?');
 
     act(() => {
       FakeIntersectionObserver.instancias[0].emitir('bloco-1', true, 0.8);
     });
 
-    expect(chipBloco1.className).toMatch(/chipAtivo/);
+    expect(seletor).toHaveTextContent('2 de 2');
+    expect(seletor).toHaveTextContent('A Lei Foi Feita Para Quem?');
 
     vi.unstubAllGlobals();
+  });
+
+  it('lista de tópicos: sobe com todos os títulos, marca o atual, navega e fecha', async () => {
+    vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
+    render(<Reading id="sermon-1" />);
+    await screen.findByText('A Graça Não É o Que Você Pensa');
+    await waitFor(() => expect(FakeIntersectionObserver.instancias.length).toBeGreaterThan(0));
+    act(() => {
+      FakeIntersectionObserver.instancias[0].emitir('bloco-1', true, 0.8);
+    });
+
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(within(screen.getByRole('navigation', { name: 'Tópicos' })).getByRole('button'));
+
+    const dialogo = screen.getByRole('dialog', { name: 'Tópicos da mensagem' });
+    expect(within(dialogo).getByText('Quem É a Graça?')).toBeInTheDocument();
+    expect(within(dialogo).getByText('Resumo final')).toBeInTheDocument();
+    expect(within(dialogo).getByText('Versão resumida')).toBeInTheDocument();
+    const atual = within(dialogo).getByText('A Lei Foi Feita Para Quem?').closest('button')!;
+    expect(atual).toHaveAttribute('aria-current', 'true');
+
+    fireEvent.click(within(dialogo).getByText('Quem É a Graça?'));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await waitFor(() => {
+      const instancias = (Element.prototype.scrollIntoView as ReturnType<typeof vi.fn>).mock.instances as HTMLElement[];
+      expect(instancias.some((el) => el.id === 'bloco-0')).toBe(true);
+    });
+
+    vi.unstubAllGlobals();
+  });
+
+  it('lista de tópicos: Esc fecha e "Versão resumida" abre o resumo', async () => {
+    render(<Reading id="sermon-1" />);
+    await screen.findByText('A Graça Não É o Que Você Pensa');
+    const abrir = () =>
+      fireEvent.click(within(screen.getByRole('navigation', { name: 'Tópicos' })).getByRole('button'));
+
+    abrir();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    abrir();
+    fireEvent.click(within(screen.getByRole('dialog')).getByText('Versão resumida'));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByText('A graça é maior que a Lei.')).toBeInTheDocument();
   });
 
   it('nav inferior: avança/retrocede entre tópicos navegáveis e desabilita nas pontas', async () => {
@@ -291,7 +337,7 @@ describe('Reading', () => {
     expect(screen.queryByText('A graça é maior que a Lei.')).not.toBeInTheDocument();
   });
 
-  it('trilha/nav inferior voltam a reagir ao scroll depois de fechar o resumo_curto (regressão)', async () => {
+  it('seletor/nav inferior voltam a reagir ao scroll depois de fechar o resumo_curto (regressão)', async () => {
     vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
     render(<Reading id="sermon-1" />);
     await screen.findByText('A Graça Não É o Que Você Pensa');
@@ -311,15 +357,14 @@ describe('Reading', () => {
       FakeIntersectionObserver.instancias[FakeIntersectionObserver.instancias.length - 1];
     expect(instanciaAtual.observados.some((el) => el.id === 'bloco-1')).toBe(true);
 
-    const trilha = screen.getByRole('navigation', { name: 'Trilha de tópicos' });
-    const chipBloco1 = within(trilha).getByText('A Lei Foi Feita Para Quem?').closest('button')!;
-    expect(chipBloco1.className).not.toMatch(/chipAtivo/);
+    const seletor = within(screen.getByRole('navigation', { name: 'Tópicos' })).getByRole('button');
+    expect(seletor).toHaveTextContent('Quem É a Graça?');
 
     act(() => {
       instanciaAtual.emitir('bloco-1', true, 0.8);
     });
 
-    expect(chipBloco1.className).toMatch(/chipAtivo/);
+    expect(seletor).toHaveTextContent('A Lei Foi Feita Para Quem?');
 
     vi.unstubAllGlobals();
   });
@@ -377,7 +422,7 @@ describe('Reading', () => {
 
 describe('Reading — dicas de uso', () => {
   const DICA_AA = 'leitura-aa-v1';
-  const DICA_ANOTACOES = 'leitura-anotacoes-v1';
+  const DICA_ANOTACOES = 'leitura-anotacoes-v2';
   const vistas = () => JSON.parse(localStorage.getItem('celula:dicas-vistas') ?? '[]');
   const abrir = async () => {
     const r = render(<Reading id="sermon-1" />);
@@ -408,7 +453,7 @@ describe('Reading — dicas de uso', () => {
   it('segunda abertura: dica das anotações; terceira: nenhuma', async () => {
     localStorage.setItem('celula:dicas-vistas', JSON.stringify([DICA_AA]));
     const r = await abrir();
-    expect(screen.getByRole('status')).toHaveTextContent(/caneta/);
+    expect(screen.getByRole('status')).toHaveTextContent(/⋯/);
     fireEvent.click(screen.getByRole('button', { name: 'Entendi' }));
     r.unmount();
     await abrir();
@@ -422,10 +467,11 @@ describe('Reading — dicas de uso', () => {
     expect(vistas()).toEqual([DICA_AA]);
   });
 
-  it('ligar o modo de anotação some com a dica da caneta', async () => {
+  it('ligar o modo de anotação (pelo menu ⋯) some com a dica das anotações', async () => {
     localStorage.setItem('celula:dicas-vistas', JSON.stringify([DICA_AA]));
     await abrir();
-    fireEvent.click(screen.getByRole('button', { name: 'Ativar modo de anotação' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mais opções' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Anotar no texto' }));
     expect(screen.queryByRole('status')).toBeNull();
     expect(vistas()).toContain(DICA_ANOTACOES);
   });
@@ -446,11 +492,59 @@ describe('Reading — dicas de uso', () => {
   it('fica dentro do header que o export de PDF oculta, fora do conteúdo anotável', async () => {
     await abrir();
     const dica = screen.getByRole('status');
-    fireEvent.click(screen.getByRole('button', { name: 'Exportar pregação como PDF' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mais opções' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Exportar como PDF' }));
     await waitFor(() => expect(exportarPdfMock).toHaveBeenCalled());
     const ocultar = exportarPdfMock.mock.calls[0][2];
     expect(ocultar.some((el) => el.contains(dica))).toBe(true);
     const paragrafo = screen.getByText(/revela o pecado/);
     expect(ocultar.some((el) => el.contains(paragrafo))).toBe(false);
+  });
+});
+
+describe('Reading — barra de leitura compacta', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {});
+  });
+
+  it('menu ⋯: anotações e PDF ficam dentro dele, não na barra', async () => {
+    render(<Reading id="sermon-1" />);
+    await screen.findByText('A Graça Não É o Que Você Pensa');
+    expect(screen.queryByRole('button', { name: 'Anotar no texto' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Minhas anotações' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mais opções' }));
+    expect(screen.getByRole('button', { name: 'Anotar no texto' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Minhas anotações' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Exportar como PDF' })).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('button', { name: 'Minhas anotações' })).toBeNull();
+  });
+
+  it('modo de anotação ligado: o botão ⋯ avisa e o item vira "Sair do modo de anotação"', async () => {
+    render(<Reading id="sermon-1" />);
+    await screen.findByText('A Graça Não É o Que Você Pensa');
+    fireEvent.click(screen.getByRole('button', { name: 'Mais opções' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Anotar no texto' }));
+
+    const botao = screen.getByRole('button', { name: 'Mais opções (modo de anotação ligado)' });
+    fireEvent.click(botao);
+    expect(screen.getByRole('button', { name: 'Sair do modo de anotação' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('título grande no corpo; a barra só o repete depois de rolar', async () => {
+    render(<Reading id="sermon-1" />);
+    const h1 = await screen.findByRole('heading', { level: 1, name: 'A Graça Não É o Que Você Pensa' });
+    expect(h1).toBeInTheDocument();
+    expect(screen.getAllByText('A Graça Não É o Que Você Pensa')).toHaveLength(1);
+
+    act(() => {
+      Object.defineProperty(window, 'scrollY', { value: 400, configurable: true });
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(screen.getAllByText('A Graça Não É o Que Você Pensa')).toHaveLength(2);
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
   });
 });
