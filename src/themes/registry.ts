@@ -14,7 +14,7 @@ export const PADRAO_MINC: Theme = {
     surface2: '#1a1610',
     border: '#2a2318',
     text: '#e8e0d4',
-    muted: '#6b5f50',
+    muted: '#8f7f6b', // era #6b5f50 (contraste < 4,5:1)
     accent1: '#e8720c',
     accent2: '#f4b06a',
     'accent-alert': '#f4b06a',
@@ -39,7 +39,7 @@ export const ESTILO_1_MAIO_SALVACAO: Theme = {
     surface2: '#1e1026',
     border: '#2e1a3a',
     text: '#f0eaf8',
-    muted: '#8a7299',
+    muted: '#8f789d', // era #8a7299 (contraste < 4,5:1)
     accent1: '#b8e86e',
     accent2: '#8ba7f5',
     'accent-alert': '#e8507a',
@@ -63,7 +63,7 @@ export const ESTILO_2_RENOVO26: Theme = {
     surface2: '#141420',
     border: '#1e1e30',
     text: '#f4f2ff',
-    muted: '#6a6888',
+    muted: '#7f7d9c', // era #6a6888 (contraste < 4,5:1)
     accent1: '#3dd68c',
     accent2: '#f03e8a',
     'accent-alert': '#f5743a',
@@ -87,7 +87,7 @@ export const ESTILO_3_CELULA: Theme = {
     surface2: '#18151a',
     border: '#241e28',
     text: '#f0eaf5',
-    muted: '#6a5e72',
+    muted: '#8a7c93', // era #6a5e72 (contraste < 4,5:1)
     accent1: '#f0b84a',
     accent2: '#e8d09a',
     'accent-alert': '#c09ae0',
@@ -111,7 +111,7 @@ export const ESTILO_4_IGREJAR: Theme = {
     surface2: '#161616',
     border: '#242424',
     text: '#f0f0f0',
-    muted: '#5a5a5a',
+    muted: '#818181', // era #5a5a5a (contraste < 4,5:1)
     accent1: '#e84c1e',
     accent2: '#f5825a',
     'accent-alert': '#f5825a',
@@ -137,7 +137,7 @@ export const ESTILO_5B_RELIGIAO_TOXICA: Theme = {
     surface2: '#0f160f',
     border: '#1c2a1c',
     text: '#e8f5ea',
-    muted: '#566356',
+    muted: '#728472', // era #566356 (contraste < 4,5:1)
     accent1: '#39e87a',
     accent2: '#8ff5b4',
     'accent-alert': '#e84fa8',
@@ -160,7 +160,7 @@ export const ESTILO_6_UMA_VEZ_SALVO: Theme = {
     surface2: '#2c2014',
     border: '#3d2e1c',
     text: '#f0e4d0',
-    muted: '#8a7358',
+    muted: '#a08769', // era #8a7358 (contraste < 4,5:1)
     accent1: '#9c1c1c', // --seal — só decorativo (borda/fundo), nunca cor de fonte neste tema
     accent2: '#d4544a', // --seal-soft — mesma regra do accent1
     'accent-alert': '#d4544a', // sem cor de alerta própria documentada — reusa seal-soft

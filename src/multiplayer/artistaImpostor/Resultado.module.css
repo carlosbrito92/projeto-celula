@@ -22,7 +22,7 @@
 }
 
 .palavra {
-  color: var(--muted, #6b5f50);
+  color: var(--muted, #8f7f6b);
   font-size: 14px;
 }
 
@@ -43,7 +43,7 @@
 }
 
 .contagemValor {
-  color: var(--muted, #6b5f50);
+  color: var(--muted, #8f7f6b);
 }
 
 .ctaNovaRodada {

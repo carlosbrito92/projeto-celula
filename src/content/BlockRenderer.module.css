@@ -1,11 +1,13 @@
 .paragrafo {
+  max-width: 65ch;
   font-size: calc(15px * var(--leitura-escala, 1));
-  line-height: 1.8;
+  line-height: 1.6;
   color: var(--text);
   opacity: 0.9;
 }
 
 .versiculo {
+  max-width: 65ch;
   background: var(--surface2);
   border: 1px solid var(--border);
   padding: 18px;
@@ -38,6 +40,7 @@
 }
 
 .callout {
+  max-width: 65ch;
   background: var(--surface2);
   border-left: 3px solid var(--accent1);
   padding: 16px 18px;
@@ -48,6 +51,7 @@
 }
 
 .fraseChave {
+  max-width: 65ch;
   text-align: center;
   font-family: var(--font-display);
   font-size: calc(22px * var(--leitura-escala, 1));
@@ -57,6 +61,7 @@
 }
 
 .lista {
+  max-width: 65ch;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -69,7 +74,7 @@
   position: relative;
   padding-left: 18px;
   font-size: calc(15px * var(--leitura-escala, 1));
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--text);
 }
 
@@ -94,6 +99,7 @@
 }
 
 .citacao {
+  max-width: 65ch;
   background: var(--surface2);
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent2);
@@ -121,6 +127,7 @@
 }
 
 .glossario {
+  max-width: 65ch;
   background: var(--surface2);
   border: 1px solid var(--border);
   padding: 16px 18px;
@@ -145,7 +152,7 @@
 
 .glossarioSignificado {
   font-size: calc(15px * var(--leitura-escala, 1));
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--text);
 }
 
@@ -168,6 +175,7 @@
 }
 
 .pergunta {
+  max-width: 65ch;
   font-family: var(--font-display);
   font-size: calc(16px * var(--leitura-escala, 1));
   font-weight: 600;
@@ -176,8 +184,9 @@
 }
 
 .resposta {
+  max-width: 65ch;
   font-size: calc(15px * var(--leitura-escala, 1));
-  line-height: 1.8;
+  line-height: 1.6;
   color: var(--text);
   opacity: 0.9;
   padding-left: 14px;

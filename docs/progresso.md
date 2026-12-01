@@ -169,6 +169,20 @@ Pedido de Carlos em 2026-11-25, a partir de feedback real: trocar as anotações
 
 ---
 
+## Revisão de design (design-skill, 2026-12-01)
+
+- [x] Contraste de `--muted` ≥ 4,5:1 nos 7 temas escuros afetados, com teste de regressão.
+- [x] Texto corrido com `max-width: 65ch` e entrelinha 1,6 na Leitura.
+- [ ] Skeleton nos carregamentos da Biblioteca e dos catálogos (hoje só o texto "Carregando…").
+- [ ] Decidir sobre a faixa colorida lateral (`border-left`, 20 usos): manter só no versículo?
+- [ ] Ícones da barra de abas (hoje quadrado, círculo e losango em CSS) trocados por Lucide.
+- [ ] `prefers-reduced-motion` na animação infinita do Spicy (`deslizar`).
+- [ ] Texto de 10 a 12px (84 declarações) e foco visível no painel editorial.
+- [ ] Página curta de privacidade (agora há medição anônima de uso).
+- [ ] Tokens de espaçamento e escala tipográfica (só se houver refatoração maior).
+
+---
+
 ## Pendências futuras (sem data)
 
 - [ ] **Modal de apoio ao projeto (voluntários e fundos), a cada 15 dias.** Pedido de Carlos em 2026-11-26. **Bloqueado**: só depois da reunião com a liderança da igreja sobre o app e da oficialização do domínio e do nome (o texto e os links dependem disso). Desenho já conversado:
