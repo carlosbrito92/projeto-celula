@@ -50,6 +50,11 @@ describe('Como usar', () => {
     expect(screen.getByRole('link', { name: 'Voltar' })).toHaveAttribute('href', '/');
   });
 
+  it('leva à política de privacidade', () => {
+    render(<ComoUsar />);
+    expect(screen.getByRole('link', { name: 'Política de privacidade' })).toHaveAttribute('href', '/privacidade');
+  });
+
   it('"Rever as dicas" limpa as dicas vistas e confirma', () => {
     marcarDicaVista('leitura-aa-v1');
     render(<ComoUsar />);

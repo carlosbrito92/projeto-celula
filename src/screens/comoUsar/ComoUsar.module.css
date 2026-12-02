@@ -116,3 +116,11 @@
   font-size: 14px;
   color: var(--text, #e8e0d4);
 }
+
+.politica {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent1, #e8720c);
+  font-size: 15px;
+}
