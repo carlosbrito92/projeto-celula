@@ -1,5 +1,5 @@
 import { useCallback, useRef } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '@clerk/react';
 import type { Acesso } from './api';
 
 // Ponte entre o Clerk e o resto do painel: o painel só conhece `acesso()`
