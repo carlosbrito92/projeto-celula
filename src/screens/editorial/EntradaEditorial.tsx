@@ -2,9 +2,8 @@ import { SignIn } from '@clerk/react';
 import styles from './Painel.module.css';
 
 // Login só para quem edita conteúdo. Entrada por e-mail + código enviado por
-// e-mail (sem senha). O cadastro é fechado no Clerk e a permissão de editar
-// (`editor: true` no publicMetadata da conta) é conferida no servidor: conta
-// sem ela não passa.
+// e-mail (sem senha). O cadastro é fechado no Clerk: só entra quem foi convidado
+// ou criado lá pelo Carlos, e o servidor confere o token em toda ação.
 export function EntradaEditorial({ mensagem }: { mensagem?: string | null }) {
   return (
     <div className={styles.entrada}>
@@ -14,7 +13,7 @@ export function EntradaEditorial({ mensagem }: { mensagem?: string | null }) {
         </div>
       )}
       <SignIn routing="hash" forceRedirectUrl="/editorial" fallbackRedirectUrl="/editorial" />
-      <p className={styles.ajuda}>Só contas liberadas pelo Carlos entram. Para ler as pregações não precisa de login.</p>
+      <p className={styles.ajuda}>Só entra quem o Carlos convidou. Para ler as pregações não precisa de login.</p>
     </div>
   );
 }

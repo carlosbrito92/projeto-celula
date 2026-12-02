@@ -2,7 +2,7 @@ import { API_BASE_URL } from '../lib/api';
 
 // Cliente das rotas do Painel Editorial (api/editorial/*). O token de sessão do
 // Clerk vai no header Authorization: Bearer e o servidor verifica em toda
-// request (token + conta marcada como editor no Clerk). Nada aqui é barreira de
+// request (token + conta do Clerk, de cadastro fechado). Nada aqui é barreira de
 // segurança — só transporte e tradução de erro.
 
 /**
@@ -34,7 +34,7 @@ export class ErroEditorial extends Error {
 /** Mensagem para o líder, por status. 403 = regra de rate limit do Vercel Firewall. */
 export function mensagemDeErro(status: number, doServidor?: string): string {
   if (status === 401) return doServidor ?? 'Sua sessão expirou. Entre de novo.';
-  // 403 com texto do servidor = conta sem permissão de editor; sem texto = regra de rate limit do Vercel Firewall.
+  // 403 com texto do servidor = conta que o servidor não conseguiu identificar; sem texto = regra de rate limit do Vercel Firewall.
   if (status === 403 && doServidor) return doServidor;
   if (status === 403 || status === 429) return 'Muitas tentativas seguidas. Espere um minuto e tente de novo.';
   if (status === 0) return 'Sem conexão com o servidor. Confira a internet.';

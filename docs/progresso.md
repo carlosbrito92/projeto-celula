@@ -195,10 +195,11 @@ Pedido de Carlos em 2026-11-25, a partir de feedback real: trocar as anotações
 Pedido de Carlos: o app continua sem login para quem lê; só quem edita conteúdo entra, pelo ícone de lápis na Biblioteca. Decisões no CLAUDE.md, em "Decisões de arquitetura (Painel Editorial)".
 
 - [x] App `projeto-celula` criado no Clerk (instância de desenvolvimento): cadastro restrito, só código por e-mail, sem senha e sem Google.
-- [x] Servidor: `api/_lib/editorialAuth.ts` (permissão em `publicMetadata.editor` no Clerk) e `api/_lib/clerkAuth.ts` (token + perfil). Publicar e rascunhos usam `Authorization: Bearer`. Códigos e `npm run editorial:codigo` removidos.
+- [x] Servidor: `api/_lib/editorialAuth.ts` (a trava é o cadastro fechado do Clerk) e `api/_lib/clerkAuth.ts` (token + nome). Publicar e rascunhos usam `Authorization: Bearer`. Códigos e `npm run editorial:codigo` removidos.
 - [x] Client: `RaizEditorial` (ClerkProvider, só no chunk do painel), `EntradaEditorial` (SignIn), `useAcessoEditorial`.
 - [x] Página de privacidade e card "Privacidade" do Como usar atualizados.
-- [ ] **Carlos, antes do deploy:** (1) `CLERK_SECRET_KEY` na Vercel (feito); (2) criar cada líder no Clerk (Users → Create user) com `publicMetadata` `{ "editor": true, "nome": "Fulano" }` (use os mesmos nomes dos códigos antigos para manter os rascunhos); (3) Redeploy; (4) remover `EDITORIAL_CODIGOS` e, se existir, `EDITORIAL_LIDERES`.
+- [x] Decisão de Carlos (2026-12-02): sem metadado de permissão. Convidar ou criar o usuário no Clerk já dá acesso ao painel (funciona pelo celular). O metadado `nome` é opcional e só serve para manter o nome dos rascunhos de quem usava códigos. A única trava é o cadastro fechado (`sign_up_mode: restricted`): não abrir.
+- [ ] Convidar os líderes no Clerk e remover `EDITORIAL_CODIGOS` da Vercel.
 - [ ] Teste manual: entrar com e-mail autorizado, entrar com e-mail de conta sem permissão (esperado 403 com mensagem), sair, publicar, e abrir o painel no app nativo (WebView) — o Clerk no Capacitor não foi testado.
 - [ ] Domínio próprio: instância de **produção** do Clerk exige domínio (não aceita `vercel.app`). Até lá o painel usa a instância de desenvolvimento (faixa "Development mode", limite de usuários). Trocar `CLERK_PUBLISHABLE_KEY` e `CLERK_SECRET_KEY` ao ter o domínio.
 

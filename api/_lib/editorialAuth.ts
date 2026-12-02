@@ -1,29 +1,27 @@
 // Autenticação do Painel Editorial: login pelo Clerk (e-mail + código por
-// e-mail) e permissão guardada no PRÓPRIO Clerk, no `publicMetadata` do
-// usuário (só o painel do Clerk ou a API com a CLERK_SECRET_KEY escrevem nele;
-// o usuário não consegue alterar, diferente do `unsafeMetadata`):
+// e-mail) e o servidor confere o token em toda request. Quem tem conta no app
+// "projeto-celula" do Clerk é editor: o cadastro é FECHADO no Clerk
+// (`sign_up_mode: restricted`), então só existe conta de quem o Carlos convidou
+// ou criou lá (Dashboard → Users → Invite/Create user, inclusive pelo celular).
+// Revogar = apagar o usuário no Clerk (vale em até 1 min, cache do perfil).
 //
-//   { "editor": true, "nome": "Fulano de Tal" }
+// Opcional, no `publicMetadata` da conta: { "nome": "Fulano de Tal" }. O nome é
+// o que vai para commit/PR/rascunho e é a chave do isolamento dos rascunhos.
+// Sem ele, usa o nome da conta e, por último, a parte do e-mail antes do @.
+// Quem já tinha rascunhos por código mantém os rascunhos se o nome for o mesmo.
 //
-// - `editor: true` → pode editar. Qualquer outra coisa → 403.
-// - `nome` → o que vai para commit/PR/rascunho e é a chave do isolamento dos
-//   rascunhos. Sem `nome`, usa o nome da conta e, por último, a parte do
-//   e-mail antes do @. Quem já tinha rascunhos por código mantém o mesmo nome.
-//
-// A checagem é sempre no servidor: o Clerk prova QUEM é a pessoa (token de
-// sessão verificado com a CLERK_SECRET_KEY) e o metadado decide SE ela edita.
-// Cadastro fechado no Clerk + metadado = duas travas: conta criada sem
-// `editor: true` não passa.
+// ATENÇÃO: como não há mais metadado de permissão, a ÚNICA trava de quem entra
+// é o cadastro fechado. Nunca abrir o cadastro (`public`), ligar login social
+// com criação de conta nem usar este app do Clerk para outra coisa.
 
 export interface PerfilEditor {
-  editor: boolean;
   nome: string | null;
 }
 
 export interface DepsAuth {
   /** Verifica o token de sessão do Clerk; devolve o id do usuário ou null se inválido/expirado. */
   verificar(token: string): Promise<string | null>;
-  /** Permissão e nome do usuário, lidos do Clerk. */
+  /** Nome do usuário, lido do Clerk. */
   perfilDe(usuarioId: string): Promise<PerfilEditor>;
 }
 
@@ -31,7 +29,7 @@ export type ResultadoAuth = { ok: true; lider: string } | { ok: false; status: 4
 
 const NOME_MAXIMO = 120;
 
-/** Lê `publicMetadata` e dados da conta e devolve o perfil. Pura, para testar sem o SDK. */
+/** Nome do editor: metadado `nome` > nome da conta > parte do e-mail antes do @. Pura, para testar sem o SDK. */
 export function perfilDeUsuario(u: {
   publicMetadata?: Record<string, unknown> | null;
   fullName?: string | null;
@@ -42,10 +40,10 @@ export function perfilDeUsuario(u: {
   const daConta = (u.fullName ?? '').trim();
   const doEmail = (u.email ?? '').split('@')[0].trim();
   const nome = (doMeta || daConta || doEmail).slice(0, NOME_MAXIMO);
-  return { editor: meta.editor === true, nome: nome || null };
+  return { nome: nome || null };
 }
 
-/** Header `Authorization: Bearer <token de sessão>` → líder autorizado ou erro pronto para responder. */
+/** Header `Authorization: Bearer <token de sessão>` → editor ou erro pronto para responder. */
 export async function autenticarLider(authorization: unknown, deps: DepsAuth): Promise<ResultadoAuth> {
   const m = typeof authorization === 'string' ? authorization.match(/^Bearer\s+(\S+)$/i) : null;
   if (!m) return { ok: false, status: 401, erro: 'Entre com a sua conta para continuar.' };
@@ -62,6 +60,7 @@ export async function autenticarLider(authorization: unknown, deps: DepsAuth): P
   } catch {
     return { ok: false, status: 401, erro: 'Não foi possível confirmar a sua conta. Tente de novo.' };
   }
-  if (!perfil.editor || !perfil.nome) return { ok: false, status: 403, erro: 'Esta conta não tem permissão para editar.' };
+  // Sem nome nenhum (conta sem nome e sem e-mail) não há chave para os rascunhos: recusa em vez de gravar com chave vazia.
+  if (!perfil.nome) return { ok: false, status: 403, erro: 'Não foi possível identificar esta conta. Peça ajuda ao Carlos.' };
   return { ok: true, lider: perfil.nome };
 }
