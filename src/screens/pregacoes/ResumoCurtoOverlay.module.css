@@ -87,7 +87,7 @@
 
 .versiculoChave {
   background: var(--surface2);
-  border-left: 3px solid var(--accent1);
+  border: 1px solid color-mix(in srgb, var(--accent1) 45%, var(--border));
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -172,7 +172,7 @@
   margin: 0;
   padding: 12px 14px;
   background: var(--surface2);
-  border-left: 3px solid var(--accent2);
+  border: 1px solid var(--border);
   font-family: var(--font-corpo);
   font-style: italic;
   font-size: calc(14px * var(--leitura-escala, 1));
@@ -196,10 +196,6 @@
 [data-tema="estilo-6-uma-vez-salvo"] .pontoNumero {
   color: var(--muted);
   border-color: var(--muted);
-}
-
-[data-tema="estilo-6-uma-vez-salvo"] .fraseChave {
-  border-left-color: var(--kraft);
 }
 
 [data-tema="estilo-6-uma-vez-salvo"] .iconeAspas {

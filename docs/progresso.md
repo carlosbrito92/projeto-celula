@@ -151,7 +151,7 @@ Pedido de Carlos em 2026-11-13: ajudar membros novos a achar os recursos sem tou
 - [ ] Teste manual em aparelho (checklist no PR): 360px, header sticky, WebView do Capacitor, safe-area, PDF sem a dica, seleção de texto, "Rever as dicas".
 - [x] Página "Privacidade" (`/privacidade`, 2026-12-02): o que fica no aparelho, o que sai, medição anônima, como apagar. Texto em `src/screens/privacidade/privacidade.ts`. Link no rodapé de "Como usar". Revisão de design, item 5.
 - [x] Contato da página: e-mail de projetos, com WhatsApp para resposta rápida (decisão de Carlos, 2026-12-02).
-- [ ] Conferir o texto da medição na página de privacidade quando o Web Analytics estiver ativo.
+- [ ] Ativar o Web Analytics na Vercel (em 2026-12-02 a API ainda respondia `web_analytics_not_enabled`) e conferir o texto da medição na página de privacidade.
 
 ---
 
@@ -180,12 +180,12 @@ Pedido de Carlos em 2026-11-25, a partir de feedback real: trocar as anotações
 - [x] Contraste de `--muted` ≥ 4,5:1 nos 7 temas escuros afetados, com teste de regressão.
 - [x] Texto corrido com `max-width: 65ch` e entrelinha 1,6 na Leitura.
 - [ ] Skeleton nos carregamentos da Biblioteca e dos catálogos (hoje só o texto "Carregando…").
-- [ ] Decidir sobre a faixa colorida lateral (`border-left`, 20 usos): manter só no versículo?
+- [x] Faixa colorida lateral (`border-left`): decidido por Carlos em 2026-12-02. Saiu de `callout`, `citacao`, banner da Leitura, `versiculoChave` e `fraseChave` do resumo (agora borda inteira de 1px, tingida de `accent1` no callout, banner e versículo-chave). Fica em diagnóstico, antídoto, analogia, `labelBox`, `stage`, avisos, `CelulaBox`, `AnnotationBox`, `pontoItem`, dica do quebra-gelo, editor e nos marcadores de estado do menu e do seletor.
 - [x] Ícones da barra de abas em Lucide, com faixa no item ativo e sem o sublinhado (2026-12-02).
 - [x] "Aa" também escala o texto dentro das caixas de tema, o contexto do banner e as referências, com teste que impede regressão (2026-12-02).
-- [ ] `prefers-reduced-motion` na animação infinita do Spicy (`deslizar`).
+- [x] `prefers-reduced-motion` na animação infinita do Spicy (`deslizar`), com teste (2026-12-02).
 - [ ] Texto de 10 a 12px (84 declarações) e foco visível no painel editorial.
-- [ ] Página curta de privacidade (agora há medição anônima de uso).
+- [x] Página curta de privacidade (2026-12-02).
 - [ ] Tokens de espaçamento e escala tipográfica (só se houver refatoração maior).
 
 ---
