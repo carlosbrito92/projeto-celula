@@ -6,6 +6,7 @@ import { Icon } from '../../icons/Icon';
 import { CatalogCard } from '../CatalogCard';
 import { filtrarPorTipo, sortearQuebraGelo, type FiltroTipo } from './catalogoFiltro';
 import { formatarDuracao, formatarIdade, formatarJogadores } from './metaFormat';
+import { EsqueletoCatalogo } from '../esqueleto/Esqueleto';
 import styles from './Catalogo.module.css';
 
 const PILLS: { valor: FiltroTipo; rotulo: string }[] = [
@@ -60,7 +61,7 @@ export function Catalogo() {
       )}
 
       {erro && <div className={styles.vazio}>Não foi possível carregar os quebra-gelos.</div>}
-      {!erro && jogos === null && <div className={styles.vazio}>Carregando…</div>}
+      {!erro && jogos === null && <EsqueletoCatalogo rotulo="Carregando quebra-gelos" />}
       {!erro && jogos !== null && jogos.length === 0 && (
         <div className={styles.vazio}>Nenhum quebra-gelo cadastrado ainda.</div>
       )}

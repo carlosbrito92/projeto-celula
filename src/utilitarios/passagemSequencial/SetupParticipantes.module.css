@@ -16,9 +16,13 @@
   font-size: 15px;
   padding: 12px 16px;
   font-family: var(--font-corpo);
-  outline: none;
   width: 100%;
   max-width: 280px;
+}
+
+.campoTexto:focus-visible {
+  outline: 2px solid var(--accent1, #e8720c);
+  outline-offset: 2px;
 }
 
 .campoTexto::placeholder {

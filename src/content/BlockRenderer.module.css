@@ -42,7 +42,7 @@
 .callout {
   max-width: 65ch;
   background: var(--surface2);
-  border-left: 3px solid var(--accent1);
+  border: 1px solid color-mix(in srgb, var(--accent1) 45%, var(--border));
   padding: 16px 18px;
   font-family: var(--font-display);
   font-size: calc(18px * var(--leitura-escala, 1));
@@ -102,7 +102,6 @@
   max-width: 65ch;
   background: var(--surface2);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent2);
   padding: 16px 18px;
   margin: 0;
   display: flex;
@@ -167,7 +166,7 @@
 .glossarioUsoIndevidoLabel {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-alert);

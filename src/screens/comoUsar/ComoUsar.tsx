@@ -49,6 +49,9 @@ export function ComoUsar() {
         >
           Rever as dicas
         </button>
+        <Link to="/privacidade" className={styles.politica}>
+          Política de privacidade
+        </Link>
         <p className={styles.confirmacao} role="status">
           {dicasLimpas ? 'Pronto. As dicas aparecem de novo na próxima pregação que você abrir.' : ''}
         </p>

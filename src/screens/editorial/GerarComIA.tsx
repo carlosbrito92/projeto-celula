@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent } from 'react';
 import { useRouter } from '../../router/Router';
-import { criarRascunho, ErroEditorial, mensagemDeErro } from '../../editorial/api';
+import { criarRascunho, ErroEditorial, mensagemDeErro, type Acesso } from '../../editorial/api';
 import { baixarTexto, copiarTexto } from '../../editorial/arquivos';
 import { extrairJson } from '../../editorial/importar';
 import { normalizar } from '../../editorial/modelo';
@@ -17,7 +17,7 @@ async function carregarPrompt(): Promise<string> {
   return montarPrompt(doc, SERIES_COM_TEMA);
 }
 
-export function GerarComIA({ codigo }: { codigo: string }) {
+export function GerarComIA({ acesso }: { acesso: Acesso }) {
   const { navigate } = useRouter();
   const [aviso, setAviso] = useState<{ passo: number; texto: string } | null>(null);
   const [colado, setColado] = useState('');
@@ -66,7 +66,7 @@ export function GerarComIA({ codigo }: { codigo: string }) {
     setErro(null);
     setImportando(true);
     try {
-      const criado = await criarRascunho(codigo, normalizar(r.conteudo));
+      const criado = await criarRascunho(acesso, normalizar(r.conteudo));
       navigate(`/editorial/${criado.id}`);
     } catch (e) {
       setErro(e instanceof ErroEditorial ? e.message : mensagemDeErro(-1));

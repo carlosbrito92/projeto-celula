@@ -1,6 +1,5 @@
 import { neon } from '@neondatabase/serverless';
 import { ARQUIVO_REGEX } from './github.js';
-import { identificarLider, type Lider } from './editorialAuth.js';
 
 // Rascunhos do Painel Editorial (docs/painel-editorial.md §5).
 //
@@ -151,7 +150,8 @@ const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 export interface PedidoRascunho {
   metodo: string | undefined;
   id?: unknown;
-  codigo: unknown;
+  /** Nome do líder já autenticado (api/_lib/clerkAuth.ts), nunca vindo do body. */
+  lider: string;
   body: unknown;
 }
 
@@ -184,10 +184,9 @@ function lerDados(body: Record<string, unknown>): Leitura {
 
 export async function tratarRascunhos(
   pedido: PedidoRascunho,
-  deps: { lideres: Lider[]; repo: RepositorioRascunhos },
+  deps: { repo: RepositorioRascunhos },
 ): Promise<Resposta> {
-  const lider = identificarLider(pedido.codigo, deps.lideres);
-  if (!lider) return { status: 401, corpo: { erro: 'Código editorial inválido.' } };
+  const { lider } = pedido;
 
   const { repo } = deps;
   const body = ehObj(pedido.body) ? pedido.body : {};

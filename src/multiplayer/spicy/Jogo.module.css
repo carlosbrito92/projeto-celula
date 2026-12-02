@@ -87,7 +87,7 @@
 
 .placarContagem {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   color: #8c8479;
 }
 
@@ -105,7 +105,7 @@
 
 .pilhaLabel {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: #8c8479;
 }
@@ -172,7 +172,7 @@
 
 .declaradoLabel {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: #8c8479;
 }
@@ -232,7 +232,7 @@
 
 .blocoLabel {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: #8c8479;
 }
@@ -426,7 +426,7 @@
   background: rgba(14, 138, 79, 0.14);
   border: 1px solid #0e8a4f;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: #3ed089;
 }

@@ -1,0 +1,62 @@
+/* Fora do ThemeScope em alguns usos: toda var tem fallback (Padrão MINC). */
+.raiz {
+  /* só aparece depois de 300ms; carga rápida não mostra nada */
+  opacity: 0;
+  animation: surgir 0.15s ease-out 0.3s forwards;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.bloco {
+  background: var(--surface2, #1a1610);
+  border: 1px solid var(--border, #2a2318);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card {
+  min-height: 132px;
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.destaque {
+  min-height: 180px;
+}
+
+.linha {
+  min-height: 64px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bloco {
+    animation: pulsar 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes surgir {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulsar {
+  50% {
+    opacity: 0.55;
+  }
+}

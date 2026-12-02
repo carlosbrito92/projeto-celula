@@ -10,6 +10,7 @@ import { UtilitarioScreen } from './screens/utilitarios/UtilitarioScreen';
 import { Catalogo as QuebraGeloCatalogo } from './screens/quebraGelos/Catalogo';
 import { Detalhe as QuebraGeloDetalhe } from './screens/quebraGelos/Detalhe';
 import { ComoUsar } from './screens/comoUsar/ComoUsar';
+import { Privacidade } from './screens/privacidade/Privacidade';
 
 // Lazy: playroomkit sozinho adiciona ~800kB ao bundle — ninguém que usa a V1
 // deve baixar isso sem nunca visitar /v2. Code-split mantém o chunk principal
@@ -25,6 +26,8 @@ const SpicyLobby = lazy(() => import('./multiplayer/spicy/Lobby').then((m) => ({
 // editor (§7.2) — membros que só leem nunca baixam esse código.
 const PainelEditorial = lazy(() => import('./screens/editorial/Painel').then((m) => ({ default: m.Painel })));
 const EditorPregacao = lazy(() => import('./screens/editorial/Editor').then((m) => ({ default: m.Editor })));
+// Login (Clerk) só no painel: o provider e o SDK ficam no chunk editorial.
+const RaizEditorial = lazy(() => import('./screens/editorial/RaizEditorial').then((m) => ({ default: m.RaizEditorial })));
 
 function Screens() {
   const { path } = useRouter();
@@ -41,19 +44,24 @@ function Screens() {
   if (path === '/utilitarios') return <UtilitarioCatalogo />;
 
   if (path === '/como-usar') return <ComoUsar />;
+  if (path === '/privacidade') return <Privacidade />;
 
   const editorialParams = matchPath('/editorial/:id', path);
   if (editorialParams) {
     return (
       <Suspense fallback={<div style={{ padding: 24 }}>Carregando…</div>}>
-        <EditorPregacao key={editorialParams.id} id={editorialParams.id} />
+        <RaizEditorial>
+          <EditorPregacao key={editorialParams.id} id={editorialParams.id} />
+        </RaizEditorial>
       </Suspense>
     );
   }
   if (path === '/editorial') {
     return (
       <Suspense fallback={<div style={{ padding: 24 }}>Carregando…</div>}>
-        <PainelEditorial />
+        <RaizEditorial>
+          <PainelEditorial />
+        </RaizEditorial>
       </Suspense>
     );
   }

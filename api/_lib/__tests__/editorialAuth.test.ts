@@ -1,59 +1,65 @@
-import { describe, expect, it, vi } from 'vitest';
-import { identificarLider, parseCodigos } from '../editorialAuth.js';
+import { describe, expect, it } from 'vitest';
+import { autenticarLider, perfilDeUsuario, type DepsAuth } from '../editorialAuth.js';
 
-const A = 'k7q2-m9xv-p4tz-w8hc';
-const B = 'z3n8-b6rd-q1fy-t5ka';
-
-describe('parseCodigos', () => {
-  it('lê lista nome:codigo separada por ;', () => {
-    expect(parseCodigos(`Fulano:${A}; Ciclano de Tal:${B};`)).toEqual([
-      { nome: 'Fulano', codigo: A },
-      { nome: 'Ciclano de Tal', codigo: B },
-    ]);
+describe('perfilDeUsuario', () => {
+  it('editor só com editor === true (booleano), nunca string ou truthy', () => {
+    expect(perfilDeUsuario({ publicMetadata: { editor: true, nome: 'Fulano' } }).editor).toBe(true);
+    for (const v of ['true', 1, 'sim', null, undefined, false]) {
+      expect(perfilDeUsuario({ publicMetadata: { editor: v, nome: 'Fulano' } }).editor).toBe(false);
+    }
+    expect(perfilDeUsuario({ publicMetadata: {} }).editor).toBe(false);
+    expect(perfilDeUsuario({ publicMetadata: null }).editor).toBe(false);
   });
 
-  it('usa o último ":" como separador (nome pode conter ":")', () => {
-    expect(parseCodigos(`Célula: Centro:${A}`)).toEqual([{ nome: 'Célula: Centro', codigo: A }]);
+  it('nome: metadado > nome da conta > parte do e-mail', () => {
+    expect(perfilDeUsuario({ publicMetadata: { editor: true, nome: ' Fulano de Tal ' }, fullName: 'Outro', email: 'x@y.co' }).nome).toBe('Fulano de Tal');
+    expect(perfilDeUsuario({ publicMetadata: { editor: true }, fullName: 'Maria Silva', email: 'x@y.co' }).nome).toBe('Maria Silva');
+    expect(perfilDeUsuario({ publicMetadata: { editor: true }, fullName: '', email: 'ciclano@y.co' }).nome).toBe('ciclano');
+    expect(perfilDeUsuario({ publicMetadata: { editor: true } }).nome).toBeNull();
   });
 
-  it('tolera aspas e quebras de linha coladas no painel da Vercel', () => {
-    expect(parseCodigos(`"Fulano:${A};Ciclano:${B}"\n`)).toEqual([
-      { nome: 'Fulano', codigo: A },
-      { nome: 'Ciclano', codigo: B },
-    ]);
-    expect(parseCodigos(`'Fulano:${A}'\r\n"Ciclano:${B}"`)).toEqual([
-      { nome: 'Fulano', codigo: A },
-      { nome: 'Ciclano', codigo: B },
-    ]);
-  });
-
-  it('ignora código curto demais ou entrada sem nome, sem logar o código', () => {
-    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect(parseCodigos(`Fraco:1234;:${A};SemCodigo`)).toEqual([]);
-    expect(spy.mock.calls.flat().join(' ')).not.toContain('1234');
-    spy.mockRestore();
-  });
-
-  it('env ausente = nenhum líder (endpoint fica fechado)', () => {
-    expect(parseCodigos(undefined)).toEqual([]);
+  it('nome que não é texto é ignorado e nome enorme é cortado', () => {
+    expect(perfilDeUsuario({ publicMetadata: { editor: true, nome: 42 }, email: 'a@b.co' }).nome).toBe('a');
+    expect(perfilDeUsuario({ publicMetadata: { editor: true, nome: 'x'.repeat(500) } }).nome).toHaveLength(120);
   });
 });
 
-describe('identificarLider', () => {
-  const lideres = parseCodigos(`Fulano:${A};Ciclano:${B}`);
-
-  it('retorna o nome do dono do código', () => {
-    expect(identificarLider(B, lideres)).toBe('Ciclano');
+describe('autenticarLider', () => {
+  const deps = (sobre: Partial<DepsAuth> = {}): DepsAuth => ({
+    verificar: async (t) => (t === 'token-bom' ? 'user_1' : null),
+    perfilDe: async () => ({ editor: true, nome: 'Fulano' }),
+    ...sobre,
   });
 
-  it('rejeita código errado, vazio ou de tipo inválido', () => {
-    expect(identificarLider('k7q2-m9xv-p4tz-w8hX', lideres)).toBeNull();
-    expect(identificarLider('', lideres)).toBeNull();
-    expect(identificarLider(undefined, lideres)).toBeNull();
-    expect(identificarLider([A], lideres)).toBeNull();
+  it('token válido e conta marcada como editor: devolve o nome do líder', async () => {
+    expect(await autenticarLider('Bearer token-bom', deps())).toEqual({ ok: true, lider: 'Fulano' });
   });
 
-  it('código revogado (removido da lista) deixa de valer', () => {
-    expect(identificarLider(A, parseCodigos(`Ciclano:${B}`))).toBeNull();
+  it('sem header ou formato errado: 401', async () => {
+    for (const h of [undefined, '', 'token-bom', 'Basic abc', 'Bearer']) {
+      expect(await autenticarLider(h, deps())).toMatchObject({ ok: false, status: 401 });
+    }
+  });
+
+  it('token inválido, expirado ou que faz o verificador lançar: 401', async () => {
+    expect(await autenticarLider('Bearer ruim', deps())).toMatchObject({ ok: false, status: 401 });
+    const lanca = deps({ verificar: async () => { throw new Error('jwt expirado'); } });
+    expect(await autenticarLider('Bearer token-bom', lanca)).toMatchObject({ ok: false, status: 401 });
+  });
+
+  it('conta válida no Clerk mas sem editor: 403', async () => {
+    const r = await autenticarLider('Bearer token-bom', deps({ perfilDe: async () => ({ editor: false, nome: 'Fulano' }) }));
+    expect(r).toMatchObject({ ok: false, status: 403 });
+  });
+
+  it('editor sem nome nenhum: 403, nunca grava rascunho com chave vazia', async () => {
+    const r = await autenticarLider('Bearer token-bom', deps({ perfilDe: async () => ({ editor: true, nome: null }) }));
+    expect(r).toMatchObject({ ok: false, status: 403 });
+  });
+
+  it('falha ao consultar o Clerk: 401, sem vazar o erro', async () => {
+    const r = await autenticarLider('Bearer token-bom', deps({ perfilDe: async () => { throw new Error('segredo-interno'); } }));
+    expect(r).toMatchObject({ ok: false, status: 401 });
+    expect(JSON.stringify(r)).not.toContain('segredo-interno');
   });
 });

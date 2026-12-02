@@ -1,61 +1,67 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
-
-// Autenticação do Painel Editorial: um código por líder, lista na env var
-// EDITORIAL_CODIGOS da Vercel (nunca no bundle do client). Formato:
+// Autenticação do Painel Editorial: login pelo Clerk (e-mail + código por
+// e-mail) e permissão guardada no PRÓPRIO Clerk, no `publicMetadata` do
+// usuário (só o painel do Clerk ou a API com a CLERK_SECRET_KEY escrevem nele;
+// o usuário não consegue alterar, diferente do `unsafeMetadata`):
 //
-//   EDITORIAL_CODIGOS="Fulano de Tal:k7q2-m9xv-p4tz-w8hc;Ciclano:..."
+//   { "editor": true, "nome": "Fulano de Tal" }
 //
-// Separador entre líderes `;` ou quebra de linha, entre nome e código o ÚLTIMO
-// `:` (nome pode ter `:`, código não). Aspas em volta do valor ou de uma
-// entrada são ignoradas (erro comum ao colar no painel da Vercel). Revogar um
-// líder = remover a entrada dele e redeployar — não afeta os demais. A Vercel
-// só aplica a variável alterada em deploys novos.
+// - `editor: true` → pode editar. Qualquer outra coisa → 403.
+// - `nome` → o que vai para commit/PR/rascunho e é a chave do isolamento dos
+//   rascunhos. Sem `nome`, usa o nome da conta e, por último, a parte do
+//   e-mail antes do @. Quem já tinha rascunhos por código mantém o mesmo nome.
 //
-// Gerar código: `npm run editorial:codigo -- "Nome"` (scripts/gerar-codigo-editorial.mjs),
-// no terminal do Carlos — nunca colar o resultado em chat.
+// A checagem é sempre no servidor: o Clerk prova QUEM é a pessoa (token de
+// sessão verificado com a CLERK_SECRET_KEY) e o metadado decide SE ela edita.
+// Cadastro fechado no Clerk + metadado = duas travas: conta criada sem
+// `editor: true` não passa.
 
-/** Mínimo de caracteres por código: com o alfabeto do gerador (32 símbolos) dá ≥80 bits, inviável por força bruta mesmo sem rate limit. */
-export const TAMANHO_MINIMO_CODIGO = 16;
-
-export interface Lider {
-  nome: string;
-  codigo: string;
+export interface PerfilEditor {
+  editor: boolean;
+  nome: string | null;
 }
 
-const semAspas = (s: string) => s.trim().replace(/^(["'])(.*)\1$/s, '$2').trim();
-
-export function parseCodigos(env: string | undefined): Lider[] {
-  if (!env) return [];
-  const lideres: Lider[] = [];
-  for (const entrada of semAspas(env).split(/[;\r\n]/)) {
-    const limpa = semAspas(entrada);
-    if (!limpa) continue;
-    const sep = limpa.lastIndexOf(':');
-    const nome = sep > 0 ? limpa.slice(0, sep).trim() : '';
-    const codigo = sep > 0 ? limpa.slice(sep + 1).trim() : '';
-    if (!nome || codigo.length < TAMANHO_MINIMO_CODIGO) {
-      // Nunca loga o código em si — só o nome (ou posição) da entrada ruim.
-      console.error(`EDITORIAL_CODIGOS: entrada ignorada (${nome || 'sem nome'}) — código ausente ou com menos de ${TAMANHO_MINIMO_CODIGO} caracteres`);
-      continue;
-    }
-    lideres.push({ nome, codigo });
-  }
-  return lideres;
+export interface DepsAuth {
+  /** Verifica o token de sessão do Clerk; devolve o id do usuário ou null se inválido/expirado. */
+  verificar(token: string): Promise<string | null>;
+  /** Permissão e nome do usuário, lidos do Clerk. */
+  perfilDe(usuarioId: string): Promise<PerfilEditor>;
 }
 
-const hash = (s: string) => createHash('sha256').update(s, 'utf8').digest();
+export type ResultadoAuth = { ok: true; lider: string } | { ok: false; status: 401 | 403; erro: string };
 
-/**
- * Retorna o nome do líder dono do código, ou null. Compara hashes de tamanho
- * fixo com timingSafeEqual e percorre a lista inteira sempre (sem early
- * return) — tempo de resposta não revela prefixo certo nem posição na lista.
- */
-export function identificarLider(codigo: unknown, lideres: Lider[]): string | null {
-  if (typeof codigo !== 'string' || codigo.length === 0) return null;
-  const alvo = hash(codigo);
-  let encontrado: string | null = null;
-  for (const lider of lideres) {
-    if (timingSafeEqual(alvo, hash(lider.codigo)) && encontrado === null) encontrado = lider.nome;
+const NOME_MAXIMO = 120;
+
+/** Lê `publicMetadata` e dados da conta e devolve o perfil. Pura, para testar sem o SDK. */
+export function perfilDeUsuario(u: {
+  publicMetadata?: Record<string, unknown> | null;
+  fullName?: string | null;
+  email?: string | null;
+}): PerfilEditor {
+  const meta = u.publicMetadata ?? {};
+  const doMeta = typeof meta.nome === 'string' ? meta.nome.trim() : '';
+  const daConta = (u.fullName ?? '').trim();
+  const doEmail = (u.email ?? '').split('@')[0].trim();
+  const nome = (doMeta || daConta || doEmail).slice(0, NOME_MAXIMO);
+  return { editor: meta.editor === true, nome: nome || null };
+}
+
+/** Header `Authorization: Bearer <token de sessão>` → líder autorizado ou erro pronto para responder. */
+export async function autenticarLider(authorization: unknown, deps: DepsAuth): Promise<ResultadoAuth> {
+  const m = typeof authorization === 'string' ? authorization.match(/^Bearer\s+(\S+)$/i) : null;
+  if (!m) return { ok: false, status: 401, erro: 'Entre com a sua conta para continuar.' };
+  let usuarioId: string | null = null;
+  try {
+    usuarioId = await deps.verificar(m[1]);
+  } catch {
+    usuarioId = null;
   }
-  return encontrado;
+  if (!usuarioId) return { ok: false, status: 401, erro: 'Sessão expirada. Entre de novo.' };
+  let perfil: PerfilEditor;
+  try {
+    perfil = await deps.perfilDe(usuarioId);
+  } catch {
+    return { ok: false, status: 401, erro: 'Não foi possível confirmar a sua conta. Tente de novo.' };
+  }
+  if (!perfil.editor || !perfil.nome) return { ok: false, status: 403, erro: 'Esta conta não tem permissão para editar.' };
+  return { ok: true, lider: perfil.nome };
 }

@@ -5,7 +5,7 @@ import { OPCOES_TEMA_OVERRIDE, resolveTema, SERIES_COM_TEMA } from '../../themes
 import { ErroEditorial, obterRascunho, publicar, salvarRascunho, type ResultadoPublicacao } from '../../editorial/api';
 import { apagarCache, gravarCache, lerCache } from '../../editorial/cacheLocal';
 import { definirCaminho, idCampo, rotuloCaminho, type Caminho } from '../../editorial/caminho';
-import { lerCodigo } from '../../editorial/codigoStorage';
+import { useAcessoEditorial } from '../../editorial/acesso';
 import { Icon } from '../../icons/Icon';
 import { Previa } from './Previa';
 import { baixarTexto, copiarTexto, nomeArquivo } from '../../editorial/arquivos';
@@ -146,7 +146,7 @@ function PlanoB({ conteudo, arquivo }: { conteudo: Conteudo; arquivo: string | n
 
 export function Editor({ id }: { id: string }) {
   const { navigate } = useRouter();
-  const codigo = lerCodigo();
+  const { carregado, entrou, acesso } = useAcessoEditorial();
   const [fase, setFase] = useState<'carregando' | 'pronto' | 'erro'>('carregando');
   const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [conteudo, setConteudo] = useState<Conteudo | null>(null);
@@ -177,13 +177,13 @@ export function Editor({ id }: { id: string }) {
   };
 
   useEffect(() => {
-    if (!codigo) navigate('/editorial');
-  }, [codigo, navigate]);
+    if (carregado && !entrou) navigate('/editorial');
+  }, [carregado, entrou, navigate]);
 
   useEffect(() => {
-    if (!codigo) return;
+    if (!entrou) return;
     let cancelado = false;
-    obterRascunho(codigo, id)
+    obterRascunho(acesso, id)
       .then((r) => {
         if (cancelado) return;
         versao.current = r.versao;
@@ -209,7 +209,7 @@ export function Editor({ id }: { id: string }) {
     return () => {
       cancelado = true;
     };
-  }, [codigo, id, navigate]);
+  }, [entrou, acesso, id, navigate]);
 
   // Cache local do que ainda não subiu (com respiro: não grava ~60KB a cada tecla).
   useEffect(() => {
@@ -228,11 +228,11 @@ export function Editor({ id }: { id: string }) {
   const salvar = useCallback(
     async (extra: { arquivo?: string } = {}) => {
       const { conteudo: c, revisao: rev } = atual.current;
-      if (!codigo || !c) return;
+      if (!entrou || !c) return;
       setSalvamento('salvando');
       try {
         const nomeArquivo = extra.arquivo ?? arquivo.current;
-        const r = await salvarRascunho(codigo, id, {
+        const r = await salvarRascunho(acesso, id, {
           conteudo: c,
           versao: versao.current,
           ...(nomeArquivo ? { arquivo: nomeArquivo } : {}),
@@ -259,7 +259,7 @@ export function Editor({ id }: { id: string }) {
         }
       }
     },
-    [codigo, id],
+    [entrou, acesso, id],
   );
 
   const sujo = revisao !== revisaoSalva;
@@ -293,7 +293,7 @@ export function Editor({ id }: { id: string }) {
   );
 
   const enviar = async () => {
-    if (!codigo || !conteudo || !validacao) return;
+    if (!entrou || !conteudo || !validacao) return;
     setMostrarErros(true);
     setErroEnvio(null);
     if (validacao.erros.length > 0) {
@@ -302,7 +302,7 @@ export function Editor({ id }: { id: string }) {
     }
     setEnviando(true);
     try {
-      const r = await publicar(codigo, limparParaPublicar(conteudo), arquivo.current ?? undefined);
+      const r = await publicar(acesso, limparParaPublicar(conteudo), arquivo.current ?? undefined);
       setEnviado(r);
       definirArquivo(r.arquivo);
       await salvar({ arquivo: r.arquivo }); // grava o nome do arquivo: próximos envios corrigem o mesmo
@@ -318,9 +318,9 @@ export function Editor({ id }: { id: string }) {
   };
 
   const descartarLocal = async () => {
-    if (!codigo) return;
+    if (!entrou) return;
     try {
-      const r = await obterRascunho(codigo, id);
+      const r = await obterRascunho(acesso, id);
       apagarCache(id);
       versao.current = r.versao;
       definirArquivo(r.arquivo);

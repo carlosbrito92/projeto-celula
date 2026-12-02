@@ -17,7 +17,7 @@ Restrições que não mudam:
 | Tema | Decisão |
 |---|---|
 | Fonte de verdade | Commit/PR via GitHub API em `content/pregacoes/`. Carlos revisa e dá merge. Nada é escrito direto no banco. |
-| Autenticação | Um código por líder, numa env var da Vercel (`EDITORIAL_CODIGOS`), validado **no servidor** em cada request. Revogar = remover a entrada. No client, o código só decide mostrar/esconder a tela. |
+| Autenticação | Login pelo Clerk (e-mail + código por e-mail), com cadastro fechado. A permissão fica no próprio Clerk: `publicMetadata` da conta com `{ "editor": true, "nome": "Fulano" }`. O servidor verifica o token de sessão e o metadado em cada request. Revogar = tirar `editor` ou apagar o usuário no Clerk. No client, a sessão só decide mostrar/esconder a tela. (Substituiu os códigos por líder em 2026-12-02.) |
 | Rascunhos | Salvos no servidor (troca de aparelho / limpeza de dados do navegador não perde nada). Dimensionamento em §5. |
 | Correção pós-publicação | Republicar = novo commit substituindo o mesmo arquivo (§4.3). |
 | `scripts/db-delete.ts` | Fora do escopo deste plano. |
@@ -50,7 +50,7 @@ Status visto pelo líder é **derivado**, não um campo editado à mão:
 
 `POST /api/editorial/publicar` (`api/editorial/publicar.ts`)
 
-- Header `X-Editorial-Codigo: <código do líder>`
+- Header `Authorization: Bearer <token de sessão do Clerk>`
 - Body `{ pregacao: PregacaoConteudo, arquivo?: string }`
   - sem `arquivo`: pregação nova. Nome derivado de `metadados.tema` (+ `capitulo`) por `slugArquivo` (`a-graca-nao-e-o-que-voce-pensa.json`)
   - com `arquivo`: republicação de um arquivo existente
@@ -92,11 +92,13 @@ Cliente REST mínimo (fetch, sem octokit):
 - **Não cobre remover uma pregação** (arquivo apagado do repo não some do banco; modo seletivo do seed só faz upsert). Remoção continua manual, fora deste plano.
 - **Não cobre renomear o tema de forma que mude o nome do arquivo.** O editor precisa guardar o `arquivo` original no rascunho e mandar sempre o mesmo nome em republicações.
 
-### 4.4 Autenticação — `api/_lib/editorialAuth.ts`
+### 4.4 Autenticação — `api/_lib/editorialAuth.ts` + `api/_lib/clerkAuth.ts`
 
-- `EDITORIAL_CODIGOS="Nome:codigo;Nome 2:codigo2"` (separador nome/código = último `:`).
-- Códigos com menos de 16 caracteres são **ignorados** (logado só o nome, nunca o código). Gerar com alfabeto de 32 símbolos (ex: `k7q2-m9xv-p4tz-w8hc`) = 80 bits, inviável por força bruta.
-- Comparação por hash SHA-256 + `timingSafeEqual`, percorrendo a lista inteira.
+- O Clerk prova **quem** é a pessoa; o `publicMetadata` da conta decide **se** ela edita. As duas coisas são checadas no servidor, em toda request.
+- `publicMetadata` = `{ "editor": true, "nome": "Fulano de Tal" }`. Só vale `editor === true` (booleano). O `publicMetadata` só é escrito pelo painel do Clerk ou pela API com a chave secreta; o usuário não altera (o `unsafeMetadata` seria editável por ele e **nunca** deve ser usado para isso).
+- O **nome** (metadado `nome`, senão o nome da conta, senão a parte do e-mail antes do `@`) é o que vai para commit/PR e é a chave do isolamento dos rascunhos: manter o mesmo nome de quem já usava os códigos preserva os rascunhos dele.
+- O token de sessão (`Authorization: Bearer`) é verificado com `CLERK_SECRET_KEY`. O perfil é buscado no Clerk e fica em cache de 1 min por usuário (tirar a permissão vale em até 1 min).
+- Cadastro fechado no Clerk (`sign_up_mode: restricted`), sem senha e sem Google: só código por e-mail. Conta sem `editor: true` recebe 403.
 - CORS `*` é seguro aqui: autenticação por header explícito, não cookie.
 
 ### 4.5 Configuração necessária antes de funcionar (Carlos)
@@ -104,7 +106,8 @@ Cliente REST mínimo (fetch, sem octokit):
 1. **GitHub**: criar um *fine-grained personal access token* restrito a `carlosbrito92/projeto-celula`, com permissões `Contents: Read and write` e `Pull requests: Read and write`, e expiração definida. Ele não consegue escrever em `main` (branch protection com `enforce_admins`), só em branches `editorial/*`.
 2. **Vercel** (Production + Preview):
    - `GITHUB_TOKEN_EDITORIAL` = o token acima
-   - `EDITORIAL_CODIGOS` = lista de líderes
+   - `CLERK_SECRET_KEY` = chave secreta (`sk_...`) do app `projeto-celula` no Clerk. Nunca em código nem em chat.
+   - Criar cada líder no Clerk (Dashboard → Users → Create user) e, em Metadata → Public, colar `{ "editor": true, "nome": "Fulano" }`.
 3. **Recomendado**: ativar "Automatically delete head branches" no repo, para não acumular branches `editorial/*` mergeadas.
 
 ## 5. Rascunhos no servidor — implementado (2026-11-10)
@@ -118,7 +121,7 @@ Cliente REST mínimo (fetch, sem octokit):
   1. Toda query de `api/_lib/rascunhos.ts` filtra por `lider`.
   2. A policy RLS só deixa ver ou gravar linhas com `lider = current_setting('app.lider', true)`. Cada query roda numa transação que faz `set_config('app.lider', <nome>, true)` antes. Sem o setting, nada casa.
   - Testado no banco real com o role: sem `app.lider` o insert falha e o select volta vazio; um líder não vê, não altera e não apaga linha de outro, nem consegue gravar com o nome de outro; `pregacoes`/`quebra_gelos` dão `permission denied`.
-- **Rotas** (header `X-Editorial-Codigo` obrigatório):
+- **Rotas** (header `Authorization: Bearer` obrigatório):
   - `GET /api/editorial/rascunhos`: lista os rascunhos do líder, sem `conteudo`.
   - `POST /api/editorial/rascunhos`: cria, com `{ conteudo, arquivo? }`.
   - `GET /api/editorial/rascunhos/:id`: rascunho completo.

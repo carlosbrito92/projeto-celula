@@ -116,7 +116,7 @@ Plano completo e decisões: `docs/painel-editorial.md`. Objetivo: líderes de c�
 - [x] Confirmado por Carlos (2026-11-09): `GITHUB_TOKEN_EDITORIAL` não tem a permissão "Workflows" — branch `editorial/*` não consegue alterar `.github/workflows/`
 - [ ] Limpeza de branches Neon órfãs criadas por preview de PR editorial — branch do PR #69 limpa por Carlos em 2026-11-09; abordagem para as próximas ainda pendente (§8)
 - [x] Rascunhos no servidor (2026-11-10): migração `0004` (tabela `rascunhos_pregacao` + role `editorial_rascunhos`, RLS por `app.lider`, aplicada no Neon) + `api/editorial/rascunhos` (CRUD com versão otimista) — §5, PR #75. `DATABASE_URL_RASCUNHOS` cadastrada na Vercel (Production). **Testado em produção em 2026-11-11** com dois códigos: criar/listar/ler/salvar ok, versão antiga = 409, rascunho de um líder invisível para o outro (lista vazia, 404), `lider` no body ignorado, rascunho de teste apagado (tabela com 0 linhas)
-- [ ] Trocar os códigos de teste (`Carlos`/`Carlos2`) em `EDITORIAL_CODIGOS` antes de distribuir códigos aos líderes — foram expostos numa conversa (2026-11-08)
+- [x] ~~Trocar os códigos de teste em `EDITORIAL_CODIGOS`~~ — superado: os códigos saíram em 2026-12-02 (login pelo Clerk).
 - [x] Painel mínimo (2026-11-11): rota `/editorial` (lazy), ícone discreto na Biblioteca, entrada por código (validado no servidor; `localStorage` só por conveniência, esquecido em 401), lista de rascunhos com status derivado (Rascunho / Em revisão / Publicado, este pelo `arquivo_origem` da lista pública), apagar com confirmação — §7.1
 - [x] Editor guiado (2026-11-11): rota `/editorial/:id` (lazy), dados gerais/visual/abertura/pontos com blocos (13 tipos)/resumo do líder, sem o líder ver JSON, id ou numeração; validação em tempo real com `validarPregacao` e lista de pendências que leva ao campo; autosave com respiro (≥15s entre salvamentos) + cache local; conflito de versão sem sobrescrever; "Enviar para revisão" chama `/publicar` e grava o `arquivo` no rascunho (próximo envio = correção) — §7.2
 - [x] Primeiro uso real do editor (2026-11-11), por Carlos:
@@ -149,6 +149,9 @@ Pedido de Carlos em 2026-11-13: ajudar membros novos a achar os recursos sem tou
 - [x] Dicas de uma vez só na Leitura: primeiro "Aa", depois a caneta, uma por abertura da pregação, só com o conteúdo carregado. Somem com "Entendi" ou quando a pessoa usa o recurso.
 - [ ] Carlos revisar a cópia dos cards e das dicas no PR.
 - [ ] Teste manual em aparelho (checklist no PR): 360px, header sticky, WebView do Capacitor, safe-area, PDF sem a dica, seleção de texto, "Rever as dicas".
+- [x] Página "Privacidade" (`/privacidade`, 2026-12-02): o que fica no aparelho, o que sai, medição anônima, como apagar. Texto em `src/screens/privacidade/privacidade.ts`. Link no rodapé de "Como usar". Revisão de design, item 5.
+- [x] Contato da página: e-mail de projetos, com WhatsApp para resposta rápida (decisão de Carlos, 2026-12-02).
+- [ ] Ativar o Web Analytics na Vercel (em 2026-12-02 a API ainda respondia `web_analytics_not_enabled`) e conferir o texto da medição na página de privacidade.
 
 ---
 
@@ -176,14 +179,28 @@ Pedido de Carlos em 2026-11-25, a partir de feedback real: trocar as anotações
 
 - [x] Contraste de `--muted` ≥ 4,5:1 nos 7 temas escuros afetados, com teste de regressão.
 - [x] Texto corrido com `max-width: 65ch` e entrelinha 1,6 na Leitura.
-- [ ] Skeleton nos carregamentos da Biblioteca e dos catálogos (hoje só o texto "Carregando…").
-- [ ] Decidir sobre a faixa colorida lateral (`border-left`, 20 usos): manter só no versículo?
+- [x] Skeleton nos carregamentos da Biblioteca, dos Quebra-gelos e dos Utilitários (2026-12-02): `src/screens/esqueleto/`, aparece após 300ms só em CSS, pulsa só sem `prefers-reduced-motion`, anunciado como `role="status"`. Ficam com o texto "Carregando…": Leitura, detalhes de quebra-gelo e utilitário, telas lazy e painel editorial.
+- [x] Faixa colorida lateral (`border-left`): decidido por Carlos em 2026-12-02. Saiu de `callout`, `citacao`, banner da Leitura, `versiculoChave` e `fraseChave` do resumo (agora borda inteira de 1px, tingida de `accent1` no callout, banner e versículo-chave). Fica em diagnóstico, antídoto, analogia, `labelBox`, `stage`, avisos, `CelulaBox`, `AnnotationBox`, `pontoItem`, dica do quebra-gelo, editor e nos marcadores de estado do menu e do seletor.
 - [x] Ícones da barra de abas em Lucide, com faixa no item ativo e sem o sublinhado (2026-12-02).
 - [x] "Aa" também escala o texto dentro das caixas de tema, o contexto do banner e as referências, com teste que impede regressão (2026-12-02).
-- [ ] `prefers-reduced-motion` na animação infinita do Spicy (`deslizar`).
-- [ ] Texto de 10 a 12px (84 declarações) e foco visível no painel editorial.
-- [ ] Página curta de privacidade (agora há medição anônima de uso).
+- [x] `prefers-reduced-motion` na animação infinita do Spicy (`deslizar`), com teste (2026-12-02).
+- [x] Pisos de fonte (2026-12-02): 12px para texto que se lê, 11px para rótulos em mono ou maiúsculas (24 regras subiram). Foco visível nos 7 campos que tinham `outline: none`, anel em botões e links do painel editorial, e borda de erro distinta da de foco no editor. `src/test/acessibilidadeCss.test.ts` falha para `font-size` < 11px e para `outline: none`.
+- [x] Página curta de privacidade (2026-12-02).
 - [ ] Tokens de espaçamento e escala tipográfica (só se houver refatoração maior).
+
+---
+
+## Login do Painel Editorial (Clerk, 2026-12-02)
+
+Pedido de Carlos: o app continua sem login para quem lê; só quem edita conteúdo entra, pelo ícone de lápis na Biblioteca. Decisões no CLAUDE.md, em "Decisões de arquitetura (Painel Editorial)".
+
+- [x] App `projeto-celula` criado no Clerk (instância de desenvolvimento): cadastro restrito, só código por e-mail, sem senha e sem Google.
+- [x] Servidor: `api/_lib/editorialAuth.ts` (permissão em `publicMetadata.editor` no Clerk) e `api/_lib/clerkAuth.ts` (token + perfil). Publicar e rascunhos usam `Authorization: Bearer`. Códigos e `npm run editorial:codigo` removidos.
+- [x] Client: `RaizEditorial` (ClerkProvider, só no chunk do painel), `EntradaEditorial` (SignIn), `useAcessoEditorial`.
+- [x] Página de privacidade e card "Privacidade" do Como usar atualizados.
+- [ ] **Carlos, antes do deploy:** (1) `CLERK_SECRET_KEY` na Vercel (feito); (2) criar cada líder no Clerk (Users → Create user) com `publicMetadata` `{ "editor": true, "nome": "Fulano" }` (use os mesmos nomes dos códigos antigos para manter os rascunhos); (3) Redeploy; (4) remover `EDITORIAL_CODIGOS` e, se existir, `EDITORIAL_LIDERES`.
+- [ ] Teste manual: entrar com e-mail autorizado, entrar com e-mail de conta sem permissão (esperado 403 com mensagem), sair, publicar, e abrir o painel no app nativo (WebView) — o Clerk no Capacitor não foi testado.
+- [ ] Domínio próprio: instância de **produção** do Clerk exige domínio (não aceita `vercel.app`). Até lá o painel usa a instância de desenvolvimento (faixa "Development mode", limite de usuários). Trocar `CLERK_PUBLISHABLE_KEY` e `CLERK_SECRET_KEY` ao ter o domínio.
 
 ---
 

@@ -1,15 +1,18 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { setCors } from './cors.js';
-import { parseCodigos } from './editorialAuth.js';
+import { autenticarRequisicao } from './clerkAuth.js';
 import { executorNeon, repositorioSql, tratarRascunhos } from './rascunhos.js';
 
 // Casca HTTP compartilhada por api/editorial/rascunhos/index.ts e [id].ts.
-// Env vars (Vercel, nunca no client): EDITORIAL_CODIGOS e DATABASE_URL_RASCUNHOS
+// Env vars (Vercel, nunca no client): CLERK_SECRET_KEY e DATABASE_URL_RASCUNHOS
 // (role editorial_rascunhos, migração 0004 — só rascunhos_pregacao).
 
 export async function responderRascunhos(req: VercelRequest, res: VercelResponse, id?: unknown) {
-  setCors(res, { metodos: 'GET, POST, PUT, DELETE, OPTIONS', headers: 'Content-Type, X-Editorial-Codigo' });
+  setCors(res, { metodos: 'GET, POST, PUT, DELETE, OPTIONS', headers: 'Content-Type, Authorization' });
   if (req.method === 'OPTIONS') return res.status(204).end();
+
+  const auth = await autenticarRequisicao(req.headers.authorization);
+  if (!auth.ok) return res.status(auth.status).json({ erro: auth.erro });
 
   const url = process.env.DATABASE_URL_RASCUNHOS;
   if (!url) {
@@ -19,8 +22,8 @@ export async function responderRascunhos(req: VercelRequest, res: VercelResponse
 
   try {
     const r = await tratarRascunhos(
-      { metodo: req.method, id, codigo: req.headers['x-editorial-codigo'], body: req.body },
-      { lideres: parseCodigos(process.env.EDITORIAL_CODIGOS), repo: repositorioSql(executorNeon(url)) },
+      { metodo: req.method, id, lider: auth.lider, body: req.body },
+      { repo: repositorioSql(executorNeon(url)) },
     );
     if (r.corpo === undefined) return res.status(r.status).end();
     return res.status(r.status).json(r.corpo);
