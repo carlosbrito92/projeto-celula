@@ -42,8 +42,8 @@ export function Privacidade() {
           )}
           {secao.id === 'contato' && (
             <p className={styles.texto}>
-              <a href={CONTATO_PRIVACIDADE.url} className={styles.link} target="_blank" rel="noopener noreferrer">
-                {CONTATO_PRIVACIDADE.rotulo}
+              <a href={`mailto:${CONTATO_PRIVACIDADE.email}`} className={styles.link}>
+                {CONTATO_PRIVACIDADE.email}
               </a>
             </p>
           )}

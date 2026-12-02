@@ -150,7 +150,8 @@ Pedido de Carlos em 2026-11-13: ajudar membros novos a achar os recursos sem tou
 - [ ] Carlos revisar a cópia dos cards e das dicas no PR.
 - [ ] Teste manual em aparelho (checklist no PR): 360px, header sticky, WebView do Capacitor, safe-area, PDF sem a dica, seleção de texto, "Rever as dicas".
 - [x] Página "Privacidade" (`/privacidade`, 2026-12-02): o que fica no aparelho, o que sai, medição anônima, como apagar. Texto em `src/screens/privacidade/privacidade.ts`. Link no rodapé de "Como usar". Revisão de design, item 5.
-- [ ] Carlos trocar o contato (hoje: issues do GitHub) por um canal definitivo e conferir o texto da medição quando o Web Analytics estiver ativo.
+- [x] Contato da página: e-mail de projetos, com WhatsApp para resposta rápida (decisão de Carlos, 2026-12-02).
+- [ ] Conferir o texto da medição na página de privacidade quando o Web Analytics estiver ativo.
 
 ---
 

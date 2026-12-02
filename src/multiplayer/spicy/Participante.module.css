@@ -46,6 +46,16 @@
   animation: deslizar 1.1s ease-in-out infinite;
 }
 
+/* Sem movimento: a barra fica cheia e parada; o texto "Entrando na sala…"
+   já diz o que está acontecendo. */
+@media (prefers-reduced-motion: reduce) {
+  .barraProgressoPreenchida {
+    width: 100%;
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
 @keyframes deslizar {
   0% {
     transform: translateX(-100%);

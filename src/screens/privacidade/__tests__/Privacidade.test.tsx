@@ -20,12 +20,14 @@ describe('Privacidade', () => {
     });
   });
 
-  it('volta para "Como usar" e abre o contato em nova aba com rel seguro', () => {
+  it('volta para "Como usar" e oferece e-mail e WhatsApp', () => {
     render(<Privacidade />);
     expect(screen.getByRole('link', { name: 'Voltar' })).toHaveAttribute('href', '/como-usar');
-    const contato = screen.getByRole('link', { name: CONTATO_PRIVACIDADE.rotulo });
-    expect(contato).toHaveAttribute('href', CONTATO_PRIVACIDADE.url);
-    expect(contato).toHaveAttribute('rel', expect.stringContaining('noopener'));
+    expect(screen.getByRole('link', { name: CONTATO_PRIVACIDADE.email })).toHaveAttribute(
+      'href',
+      `mailto:${CONTATO_PRIVACIDADE.email}`,
+    );
+    expect(screen.getByText(new RegExp(CONTATO_PRIVACIDADE.whatsapp))).toBeInTheDocument();
   });
 
   it('texto sem emoji e sem travessão', () => {

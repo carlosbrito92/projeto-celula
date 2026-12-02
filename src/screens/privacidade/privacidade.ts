@@ -15,8 +15,8 @@ export const RESUMO_PRIVACIDADE =
   'O app não tem login e não pede seu nome, e-mail ou telefone. O que você grifa, anota e digita fica no seu aparelho.';
 
 export const CONTATO_PRIVACIDADE = {
-  rotulo: 'Abrir uma issue no GitHub do projeto',
-  url: 'https://github.com/carlosbrito92/projeto-celula/issues',
+  email: 'carloscarlos2940@gmail.com',
+  whatsapp: 'carlosbrito1992',
 };
 
 export const SECOES_PRIVACIDADE: readonly SecaoPrivacidade[] = [
@@ -62,6 +62,9 @@ export const SECOES_PRIVACIDADE: readonly SecaoPrivacidade[] = [
   {
     id: 'contato',
     titulo: 'Dúvidas',
-    paragrafos: ['Se algo aqui estiver diferente do que o app faz, ou se você quiser tirar uma dúvida, escreva pelo GitHub do projeto.'],
+    paragrafos: [
+      'Se algo aqui estiver diferente do que o app faz, ou se você quiser tirar uma dúvida ou pedir para apagar algo, escreva por e-mail.',
+      'Para uma resposta mais rápida, chame no WhatsApp, pelo usuário carlosbrito1992.',
+    ],
   },
 ];
