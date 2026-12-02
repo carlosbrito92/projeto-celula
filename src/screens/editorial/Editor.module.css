@@ -502,9 +502,28 @@
   }
 }
 
-/* Fixo (tela larga): sem moldura, só os itens, na coluna lateral. */
+/* Fixo (tela larga): na coluna lateral; o item da parte que está sendo lida fica marcado
+   (faixa + fundo + peso: não depende só de cor, como o item ativo do seletor de seções). */
 .indiceFixo {
   max-height: inherit;
+}
+
+.indiceFixo .indiceItem {
+  padding-inline: 16px;
+  margin-inline: -16px; /* a faixa do item ativo encosta na borda da moldura (o .indice tem 16px de folga) */
+  width: calc(100% + 32px);
+}
+
+.indiceFixo .indiceItem[aria-current='location'] {
+  background: var(--surface2);
+  box-shadow: inset 3px 0 0 var(--accent1);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .indiceFixo .indiceItem {
+    transition: background-color 0.15s ease-out;
+  }
 }
 
 .indiceLista {

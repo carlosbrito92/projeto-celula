@@ -12,6 +12,7 @@ import { baixarTexto, copiarTexto, nomeArquivo } from '../../editorial/arquivos'
 import { adicionarPonto, limparParaPublicar, normalizar, semErroDuplicadoDeTitulo, type Conteudo } from '../../editorial/modelo';
 import { useAutosave } from '../../editorial/useAutosave';
 import { useMediaQuery } from '../../editorial/useMediaQuery';
+import { useSecaoAtivaEditor } from '../../editorial/secaoAtiva';
 import { contarPorGrupo, type Grupo } from '../../editorial/navegacao';
 import { CampoComSugestoes, CampoData, CampoSelecao, CampoTexto } from './editor/Campos';
 import { EditorContext } from './editor/contexto';
@@ -94,6 +95,24 @@ function IndiceRascunho({
     }),
     { grupo: 'resumo_lider', rotulo: 'Resumo do líder', alvo: 'resumo_lider', opcional: !conteudo.resumo_lider },
   ];
+  // Só na lateral fixa: marca a parte que está sendo lida enquanto a pessoa rola.
+  const ativo = useSecaoAtivaEditor(
+    itens.map((it) => idCampo(it.alvo)),
+    fixo,
+  );
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    // Se a lateral tem rolagem própria (muitos pontos), mantém o item ativo à vista.
+    if (!fixo || !ativo) return;
+    const nav = navRef.current;
+    const item = nav?.querySelector<HTMLElement>('[aria-current="location"]');
+    const caixa = nav?.closest('aside');
+    if (!item || !caixa || caixa.scrollHeight <= caixa.clientHeight) return;
+    const i = item.getBoundingClientRect();
+    const c = caixa.getBoundingClientRect();
+    if (i.top < c.top) caixa.scrollTop -= c.top - i.top + 8;
+    else if (i.bottom > c.bottom) caixa.scrollTop += i.bottom - c.bottom + 8;
+  }, [ativo, fixo]);
   const totalPendencias = itens.reduce((soma, it) => soma + (it.opcional ? 0 : (pendencias.get(it.grupo) ?? 0)), 0);
   const acoes = (
     <span className={styles.linha}>
@@ -111,7 +130,12 @@ function IndiceRascunho({
         const n = pendencias.get(it.grupo) ?? 0;
         return (
           <li key={it.grupo}>
-            <button type="button" className={styles.indiceItem} onClick={() => focarCaminho(it.alvo)}>
+            <button
+              type="button"
+              className={styles.indiceItem}
+              aria-current={fixo && ativo === idCampo(it.alvo) ? 'location' : undefined}
+              onClick={() => focarCaminho(it.alvo)}
+            >
               <span className={styles.indiceRotulo}>{it.rotulo}</span>
               <span className={n ? styles.indicePendente : styles.indiceOk}>
                 {it.opcional ? 'opcional' : n ? `falta${n > 1 ? 'm' : ''} ${n}` : '✓'}
@@ -124,7 +148,7 @@ function IndiceRascunho({
   );
   if (fixo) {
     return (
-      <nav className={`${styles.indice} ${styles.indiceFixo}`} aria-label="Índice do rascunho" id="indice-rascunho">
+      <nav className={`${styles.indice} ${styles.indiceFixo}`} aria-label="Índice do rascunho" id="indice-rascunho" ref={navRef}>
         <div className={styles.indiceTopo}>
           <span className={styles.secaoTitulo}>Índice</span>
           {acoes}

@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { novaPregacao, type Conteudo } from '../../../editorial/modelo';
-import { definirCaminho } from '../../../editorial/caminho';
+import { definirCaminho, idCampo } from '../../../editorial/caminho';
 import { Editor } from '../Editor';
 
 const navigate = vi.fn();
@@ -277,7 +277,10 @@ describe('Editor guiado', () => {
   });
 
   describe('layout por largura', () => {
-    afterEach(() => vi.unstubAllGlobals());
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks(); // desfaz o spy de getBoundingClientRect
+    });
 
     it('celular e tablet: índice recolhido com resumo de pendências; o botão da barra abre e "Recolher tudo" não o fecha', async () => {
       servidor({ conteudo: novaPregacao(), versao: 1, arquivo: null });
@@ -292,6 +295,43 @@ describe('Editor guiado', () => {
       expect(detalhes.open).toBe(true);
       fireEvent.click(within(indice).getByRole('button', { name: 'Recolher tudo' }));
       expect(detalhes.open).toBe(true);
+    });
+
+    it('tela larga: o índice marca a parte que está sendo lida ao rolar (aria-current="location")', async () => {
+      vi.stubGlobal('matchMedia', (consulta: string) => ({
+        matches: consulta.includes('min-width: 1100px'),
+        media: consulta,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }));
+      // topo de cada parte na janela: simula a página rolada até o "Ponto 1"
+      const topos: Record<string, number> = { [idCampo('metadados')]: -900, [idCampo('banner_intro')]: -400, [idCampo('secoes[0]')]: 120 };
+      const original = Element.prototype.getBoundingClientRect;
+      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+        const top = topos[this.id] ?? 5000;
+        return { ...original.call(this), top, bottom: top + 400, y: top } as DOMRect;
+      });
+      servidor({ conteudo: novaPregacao(), versao: 1, arquivo: null });
+      render(<Editor id="r1" />);
+      const indice = await screen.findByRole('navigation', { name: 'Índice do rascunho' });
+      await waitFor(() => expect(within(indice).getByRole('button', { name: /^1 ·|Ponto/ })).toHaveAttribute('aria-current', 'location'));
+      expect(within(indice).getByRole('button', { name: /Dados gerais/ })).not.toHaveAttribute('aria-current');
+
+      // rola até o resumo do líder: a marca muda
+      topos[idCampo('secoes[0]')] = -800;
+      topos[idCampo('resumo_lider')] = 90;
+      act(() => {
+        window.dispatchEvent(new Event('scroll'));
+      });
+      await waitFor(() => expect(within(indice).getByRole('button', { name: /Resumo do líder/ })).toHaveAttribute('aria-current', 'location'));
+      expect(within(indice).queryAllByRole('button', { current: 'location' })).toHaveLength(1);
+    });
+
+    it('celular e tablet: o índice recolhido não marca parte nenhuma', async () => {
+      servidor({ conteudo: novaPregacao(), versao: 1, arquivo: null });
+      render(<Editor id="r1" />);
+      const indice = await screen.findByRole('navigation', { name: 'Índice do rascunho' });
+      expect(indice.querySelector('[aria-current]')).toBeNull();
     });
 
     it('tela larga (1100px+): índice fixo na lateral, sempre visível, e a barra não repete o botão Índice', async () => {
