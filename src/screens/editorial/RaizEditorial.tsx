@@ -6,6 +6,9 @@ import { useRouter } from '../../router/Router';
 
 // Só as telas do painel editorial ficam dentro do ClerkProvider (e só elas
 // baixam o SDK, por serem lazy em App.tsx). O resto do app não tem login.
+// signInUrl e os redirecionamentos apontam para /editorial: sem eles o Clerk
+// pode mandar a pessoa para o Account Portal (accounts.dev), que não sabe
+// voltar para o app ("Clerk cannot redirect to your application").
 export function RaizEditorial({ children }: { children: ReactNode }) {
   const { navigate } = useRouter();
   return (
@@ -13,6 +16,9 @@ export function RaizEditorial({ children }: { children: ReactNode }) {
       publishableKey={CLERK_PUBLISHABLE_KEY}
       localization={ptBR}
       afterSignOutUrl="/editorial"
+      signInUrl="/editorial"
+      signInFallbackRedirectUrl="/editorial"
+      signInForceRedirectUrl="/editorial"
       routerPush={(to) => navigate(to)}
       routerReplace={(to) => navigate(to)}
       appearance={{

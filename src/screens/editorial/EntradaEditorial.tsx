@@ -13,7 +13,7 @@ export function EntradaEditorial({ mensagem }: { mensagem?: string | null }) {
           {mensagem}
         </div>
       )}
-      <SignIn routing="hash" />
+      <SignIn routing="hash" forceRedirectUrl="/editorial" fallbackRedirectUrl="/editorial" />
       <p className={styles.ajuda}>Só contas liberadas pelo Carlos entram. Para ler as pregações não precisa de login.</p>
     </div>
   );
