@@ -1,6 +1,7 @@
 import { useUtilitariosCatalogo } from '../../content/useQuebraGelos';
 import type { UtilitarioCatalogoConteudo } from '../../content/types';
 import { CatalogCard } from '../CatalogCard';
+import { EsqueletoCatalogo } from '../esqueleto/Esqueleto';
 import styles from './Catalogo.module.css';
 
 export function Catalogo() {
@@ -11,7 +12,7 @@ export function Catalogo() {
       <div className={styles.titulo}>Utilitários</div>
 
       {erro && <div className={styles.vazio}>Não foi possível carregar os utilitários.</div>}
-      {!erro && utilitarios === null && <div className={styles.vazio}>Carregando…</div>}
+      {!erro && utilitarios === null && <EsqueletoCatalogo rotulo="Carregando utilitários" />}
       {!erro && utilitarios !== null && utilitarios.length === 0 && (
         <div className={styles.vazio}>Nenhum utilitário cadastrado ainda.</div>
       )}

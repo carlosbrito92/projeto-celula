@@ -179,7 +179,7 @@ Pedido de Carlos em 2026-11-25, a partir de feedback real: trocar as anotações
 
 - [x] Contraste de `--muted` ≥ 4,5:1 nos 7 temas escuros afetados, com teste de regressão.
 - [x] Texto corrido com `max-width: 65ch` e entrelinha 1,6 na Leitura.
-- [ ] Skeleton nos carregamentos da Biblioteca e dos catálogos (hoje só o texto "Carregando…").
+- [x] Skeleton nos carregamentos da Biblioteca, dos Quebra-gelos e dos Utilitários (2026-12-02): `src/screens/esqueleto/`, aparece após 300ms só em CSS, pulsa só sem `prefers-reduced-motion`, anunciado como `role="status"`. Ficam com o texto "Carregando…": Leitura, detalhes de quebra-gelo e utilitário, telas lazy e painel editorial.
 - [x] Faixa colorida lateral (`border-left`): decidido por Carlos em 2026-12-02. Saiu de `callout`, `citacao`, banner da Leitura, `versiculoChave` e `fraseChave` do resumo (agora borda inteira de 1px, tingida de `accent1` no callout, banner e versículo-chave). Fica em diagnóstico, antídoto, analogia, `labelBox`, `stage`, avisos, `CelulaBox`, `AnnotationBox`, `pontoItem`, dica do quebra-gelo, editor e nos marcadores de estado do menu e do seletor.
 - [x] Ícones da barra de abas em Lucide, com faixa no item ativo e sem o sublinhado (2026-12-02).
 - [x] "Aa" também escala o texto dentro das caixas de tema, o contexto do banner e as referências, com teste que impede regressão (2026-12-02).

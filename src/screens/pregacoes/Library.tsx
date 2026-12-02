@@ -17,6 +17,7 @@ import type { PregacaoRow } from '../../content/types';
 import { SermonCard } from './SermonCard';
 import { Link } from '../../router/Router';
 import { Icon } from '../../icons/Icon';
+import { EsqueletoBiblioteca } from '../esqueleto/Esqueleto';
 import styles from './Library.module.css';
 
 // Página inicial (rework 2026-11-12, mock aprovado por Carlos): destaque com o
@@ -245,7 +246,7 @@ export function Library() {
       )}
 
       {erro && <div className={styles.vazio}>Não foi possível carregar as pregações.</div>}
-      {!erro && pregacoes === null && <div className={styles.vazio}>Carregando…</div>}
+      {!erro && pregacoes === null && <EsqueletoBiblioteca rotulo="Carregando pregações" />}
       {!erro && pregacoes !== null && pregacoes.length === 0 && <div className={styles.vazio}>Nenhuma pregação cadastrada ainda.</div>}
       {corpo}
     </div>
