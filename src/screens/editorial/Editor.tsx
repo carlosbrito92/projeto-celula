@@ -11,6 +11,7 @@ import { Previa } from './Previa';
 import { baixarTexto, copiarTexto, nomeArquivo } from '../../editorial/arquivos';
 import { adicionarPonto, limparParaPublicar, normalizar, semErroDuplicadoDeTitulo, type Conteudo } from '../../editorial/modelo';
 import { useAutosave } from '../../editorial/useAutosave';
+import { useMediaQuery } from '../../editorial/useMediaQuery';
 import { contarPorGrupo, type Grupo } from '../../editorial/navegacao';
 import { CampoComSugestoes, CampoData, CampoSelecao, CampoTexto } from './editor/Campos';
 import { EditorContext } from './editor/contexto';
@@ -54,21 +55,35 @@ function focarCaminho(caminho: string) {
   }
 }
 
-/** Abre (ou fecha) todos os <details> do editor. */
+/** Abre (ou fecha) todos os <details> do editor, menos o do próprio índice (data-indice). */
 function alternarTodos(raiz: HTMLElement | null, abrir: boolean) {
-  raiz?.querySelectorAll('details').forEach((d) => {
-    d.open = abrir;
+  raiz?.querySelectorAll('details:not([data-indice])').forEach((d) => {
+    (d as HTMLDetailsElement).open = abrir;
   });
+}
+
+/** Tela larga o bastante para o índice ficar fixo ao lado do formulário (CSS: min-width 1100px em Editor.module.css). */
+const CONSULTA_LARGA = '(min-width: 1100px)';
+
+/** Abre o índice recolhível (celular e tablet) e leva a tela até ele. */
+function mostrarIndice() {
+  const nav = document.getElementById('indice-rascunho');
+  const d = nav?.querySelector('details');
+  if (d) d.open = true;
+  nav?.scrollIntoView({ block: 'start' });
 }
 
 function IndiceRascunho({
   conteudo,
   pendencias,
   raiz,
+  fixo,
 }: {
   conteudo: Conteudo;
   pendencias: Map<Grupo, number>;
   raiz: React.RefObject<HTMLDivElement | null>;
+  /** true = coluna lateral sempre aberta (tela larga); false = recolhível no fluxo (celular e tablet). */
+  fixo: boolean;
 }) {
   const itens: { grupo: Grupo; rotulo: string; alvo: string; opcional?: boolean }[] = [
     { grupo: 'metadados', rotulo: 'Dados gerais', alvo: 'metadados' },
@@ -79,34 +94,59 @@ function IndiceRascunho({
     }),
     { grupo: 'resumo_lider', rotulo: 'Resumo do líder', alvo: 'resumo_lider', opcional: !conteudo.resumo_lider },
   ];
+  const totalPendencias = itens.reduce((soma, it) => soma + (it.opcional ? 0 : (pendencias.get(it.grupo) ?? 0)), 0);
+  const acoes = (
+    <span className={styles.linha}>
+      <button type="button" className={styles.linkBotao} onClick={() => alternarTodos(raiz.current, false)}>
+        Recolher tudo
+      </button>
+      <button type="button" className={styles.linkBotao} onClick={() => alternarTodos(raiz.current, true)}>
+        Abrir tudo
+      </button>
+    </span>
+  );
+  const lista = (
+    <ol className={styles.indiceLista}>
+      {itens.map((it) => {
+        const n = pendencias.get(it.grupo) ?? 0;
+        return (
+          <li key={it.grupo}>
+            <button type="button" className={styles.indiceItem} onClick={() => focarCaminho(it.alvo)}>
+              <span className={styles.indiceRotulo}>{it.rotulo}</span>
+              <span className={n ? styles.indicePendente : styles.indiceOk}>
+                {it.opcional ? 'opcional' : n ? `falta${n > 1 ? 'm' : ''} ${n}` : '✓'}
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+  if (fixo) {
+    return (
+      <nav className={`${styles.indice} ${styles.indiceFixo}`} aria-label="Índice do rascunho" id="indice-rascunho">
+        <div className={styles.indiceTopo}>
+          <span className={styles.secaoTitulo}>Índice</span>
+          {acoes}
+        </div>
+        {lista}
+      </nav>
+    );
+  }
+  // Celular e tablet: fechado por padrão, mostra só o resumo ("2 pendências").
+  // Oito linhas de índice empurravam o primeiro campo para depois dos 540px.
   return (
     <nav className={styles.indice} aria-label="Índice do rascunho" id="indice-rascunho">
-      <div className={styles.indiceTopo}>
-        <span className={styles.secaoTitulo}>Índice</span>
-        <span className={styles.linha}>
-          <button type="button" className={styles.linkBotao} onClick={() => alternarTodos(raiz.current, false)}>
-            Recolher tudo
-          </button>
-          <button type="button" className={styles.linkBotao} onClick={() => alternarTodos(raiz.current, true)}>
-            Abrir tudo
-          </button>
-        </span>
-      </div>
-      <ol className={styles.indiceLista}>
-        {itens.map((it) => {
-          const n = pendencias.get(it.grupo) ?? 0;
-          return (
-            <li key={it.grupo}>
-              <button type="button" className={styles.indiceItem} onClick={() => focarCaminho(it.alvo)}>
-                <span className={styles.indiceRotulo}>{it.rotulo}</span>
-                <span className={n ? styles.indicePendente : styles.indiceOk}>
-                  {it.opcional ? 'opcional' : n ? `falta${n > 1 ? 'm' : ''} ${n}` : '✓'}
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
+      <details data-indice className={styles.indiceDetalhes}>
+        <summary className={styles.indiceResumo}>
+          <span className={styles.secaoTitulo}>Índice</span>
+          <span className={styles.indiceContagem}>
+            {totalPendencias === 0 ? 'tudo preenchido' : `${totalPendencias} pendência${totalPendencias > 1 ? 's' : ''}`}
+          </span>
+        </summary>
+        <div className={styles.indiceTopo}>{acoes}</div>
+        {lista}
+      </details>
     </nav>
   );
 }
@@ -157,6 +197,7 @@ export function Editor({ id }: { id: string }) {
   const [aviso, setAviso] = useState<string | null>(null);
   const [mostrarErros, setMostrarErros] = useState(false);
   const [previaAberta, setPreviaAberta] = useState(false);
+  const larga = useMediaQuery(CONSULTA_LARGA);
   const [enviando, setEnviando] = useState(false);
   const [erroEnvio, setErroEnvio] = useState<string | null>(null);
   const [enviado, setEnviado] = useState<ResultadoPublicacao | null>(null);
@@ -351,6 +392,8 @@ export function Editor({ id }: { id: string }) {
     );
   }
 
+  // Com a prévia aberta o editor ocupa só metade da tela: o índice volta para o fluxo, recolhível.
+  const indiceFixo = larga && !previaAberta;
   const meta = conteudo.metadados;
   const tema = resolveTema(meta.serie, meta.tema_override);
   const serieTemTema = SERIES_COM_TEMA.includes(meta.serie);
@@ -358,179 +401,186 @@ export function Editor({ id }: { id: string }) {
   return (
     <EditorContext.Provider value={contexto}>
       <div className={`${styles.wrapper} ${previaAberta ? styles.comPrevia : ''}`} ref={raiz}>
-        <Link to="/editorial" className={styles.voltar}>
-          ← Painel
-        </Link>
-        <div className={styles.titulo}>{meta.tema || 'Nova pregação'}</div>
-
-        {aviso && (
-          <div className={styles.avisoBox} role="status">
-            {aviso}
-          </div>
+        {indiceFixo && (
+          <aside className={styles.lateral}>
+            <IndiceRascunho conteudo={conteudo} pendencias={pendencias} raiz={raiz} fixo />
+          </aside>
         )}
+        <div className={styles.principal}>
+          <Link to="/editorial" className={styles.voltar}>
+            ← Painel
+          </Link>
+          <div className={styles.titulo}>{meta.tema || 'Nova pregação'}</div>
 
-        {salvamento === 'conflito' && (
-          <div className={styles.erroBox} role="alert">
-            <p>{mensagemSalvamento}</p>
-            <div className={styles.linha}>
-              <button type="button" className={styles.botaoSecundario} onClick={() => void descartarLocal()}>
-                Usar a versão salva
-              </button>
+          {aviso && (
+            <div className={styles.avisoBox} role="status">
+              {aviso}
+            </div>
+          )}
+
+          {salvamento === 'conflito' && (
+            <div className={styles.erroBox} role="alert">
+              <p>{mensagemSalvamento}</p>
+              <div className={styles.linha}>
+                <button type="button" className={styles.botaoSecundario} onClick={() => void descartarLocal()}>
+                  Usar a versão salva
+                </button>
+                <button
+                  type="button"
+                  className={styles.botaoSecundario}
+                  onClick={() => {
+                    setSalvamento('pendente');
+                    void salvarAgora();
+                  }}
+                >
+                  Manter a minha
+                </button>
+              </div>
+            </div>
+          )}
+
+          {!indiceFixo && <IndiceRascunho conteudo={conteudo} pendencias={pendencias} raiz={raiz} fixo={false} />}
+
+          {arquivoAtual && !enviado && (
+            <div className={styles.avisoBox}>
+              Correção de uma pregação já enviada: o envio substitui a versão anterior, depois que o Carlos aprovar.
+            </div>
+          )}
+
+          <details className={styles.grupo} id={idCampo(['metadados'])} open>
+            <summary className={styles.grupoTitulo}>Dados gerais</summary>
+            <div className={styles.grupoCorpo}>
+              <CampoTexto caminho={['metadados', 'tema']} rotulo="Tema (título da pregação)" exemplo="tema" obrigatorio />
+              <CampoComSugestoes
+                caminho={['metadados', 'serie']}
+                rotulo="Série"
+                dica='Use "Avulsa" se não fizer parte de uma série.'
+                exemplo="serie"
+                obrigatorio
+                sugestoes={[...SERIES_COM_TEMA, 'Avulsa']}
+              />
+              {!serieTemTema && (
+                <CampoSelecao
+                  caminho={['metadados', 'tema_override']}
+                  rotulo="Visual"
+                  dica="Esta série não tem visual próprio. Escolha um ou use o padrão."
+                  opcoes={[{ valor: '', nome: 'Padrão MINC' }, ...OPCOES_TEMA_OVERRIDE.filter((o) => o.valor !== 'Padrão MINC')]}
+                />
+              )}
+              <p className={styles.dica}>Visual da leitura: {tema.nome}</p>
+              <CampoTexto caminho={['metadados', 'capitulo']} rotulo="Capítulo (opcional)" dica='Ex: "Capítulo 2".' exemplo="capitulo" />
+              <CampoData caminho={['metadados', 'data']} rotulo="Data" />
+              <CampoTexto caminho={['metadados', 'pregador']} rotulo="Pregador" />
+              <CampoTexto caminho={['metadados', 'texto_base']} rotulo="Texto-base" dica="Ex: Efésios 2.8-9" exemplo="texto_base" />
+            </div>
+          </details>
+
+          <details className={styles.grupo} id={idCampo(['banner_intro'])} open>
+            <summary className={styles.grupoTitulo}>Abertura</summary>
+            <div className={styles.grupoCorpo}>
+              <CampoTexto
+                caminho={['banner_intro', 'frase_sintese']}
+                rotulo="Frase-síntese"
+                dica="A frase que resume a mensagem, em destaque no topo."
+                exemplo="frase_sintese"
+                obrigatorio
+                multilinha
+              />
+              <CampoTexto
+                caminho={['banner_intro', 'contextualizacao']}
+                rotulo="Contextualização (opcional)"
+                dica='Ex: "Segundo capítulo da série. No episódio anterior…"'
+                exemplo="contextualizacao"
+                multilinha
+              />
+              <CampoTexto caminho={['banner_intro', 'versiculo_ancora', 'referencia']} rotulo="Versículo-âncora: referência (opcional)" exemplo="versiculo_ancora" />
+              <CampoTexto caminho={['banner_intro', 'versiculo_ancora', 'texto']} rotulo="Versículo-âncora: texto (opcional)" multilinha />
+            </div>
+          </details>
+
+          <div className={styles.secaoTitulo}>Pontos</div>
+          {conteudo.secoes.map((_, s) => (
+            <SecaoEditor key={conteudo.secoes[s].id} s={s} total={conteudo.secoes.length} />
+          ))}
+          <button type="button" className={styles.botaoSecundario} onClick={() => editar(adicionarPonto)}>
+            + Adicionar ponto
+          </button>
+
+          <ResumoLiderEditor />
+
+          <section className={styles.envio} aria-label="Enviar para revisão">
+            {enviado && (
+              <div className={styles.avisoBox} role="status">
+                Enviado para revisão. Depois que o Carlos aprovar, a pregação aparece no app.{' '}
+                <a href={enviado.prUrl} target="_blank" rel="noreferrer">
+                  Ver pedido de revisão
+                </a>
+              </div>
+            )}
+            {erroEnvio && (
+              <div className={styles.erroBox} role="alert">
+                {erroEnvio}
+              </div>
+            )}
+            {mostrarErros && validacao.erros.length > 0 && (
+              <ul className={styles.listaErros}>
+                {validacao.erros.map((e, i) => (
+                  <li key={i}>
+                    <button type="button" onClick={() => focarCaminho(e.caminho)}>
+                      <strong>{rotuloCaminho(e.caminho) || 'Pregação'}</strong>: {e.mensagem}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {validacao.avisos.length > 0 && (
+              <ul className={styles.listaAvisos}>
+                {validacao.avisos.map((a, i) => (
+                  <li key={i}>
+                    {rotuloCaminho(a.caminho)}: {a.mensagem}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <PlanoB conteudo={conteudo} arquivo={arquivoAtual} />
+          </section>
+
+          <div className={styles.barra}>
+            <div className={styles.barraInfo}>
+              <span className={`${styles.estado} ${styles[salvamento]}`} title={mensagemSalvamento ?? undefined}>
+                {ROTULO_SALVAMENTO[salvamento]}
+                {salvamento === 'erro' && (
+                  <>
+                    {' · '}
+                    <button type="button" className={styles.linkBotao} onClick={() => void salvarAgora()}>
+                      tentar de novo
+                    </button>
+                  </>
+                )}
+              </span>
+              <span className={styles.pendencias}>
+                {validacao.erros.length === 0 ? 'Pronta para enviar' : `${validacao.erros.length} pendência(s)`}
+              </span>
+            </div>
+            <div className={styles.barraAcoes}>
+              {!indiceFixo && (
+                <button type="button" className={styles.botaoSecundario} onClick={mostrarIndice}>
+                  Índice
+                </button>
+              )}
               <button
                 type="button"
-                className={styles.botaoSecundario}
-                onClick={() => {
-                  setSalvamento('pendente');
-                  void salvarAgora();
-                }}
+                className={`${styles.botaoSecundario} ${styles.botaoBarra}`}
+                aria-pressed={previaAberta}
+                onClick={() => setPreviaAberta((a) => !a)}
               >
-                Manter a minha
+                <Icon name="eye" /> Prévia
+              </button>
+              <button type="button" className={styles.botaoPrimario} disabled={enviando} onClick={() => void enviar()}>
+                {enviando ? 'Enviando…' : arquivoAtual ? 'Enviar correção' : 'Enviar para revisão'}
               </button>
             </div>
           </div>
-        )}
-
-        <IndiceRascunho conteudo={conteudo} pendencias={pendencias} raiz={raiz} />
-
-        {arquivoAtual && !enviado && (
-          <div className={styles.avisoBox}>
-            Correção de uma pregação já enviada: o envio substitui a versão anterior, depois que o Carlos aprovar.
-          </div>
-        )}
-
-        <details className={styles.grupo} id={idCampo(['metadados'])} open>
-          <summary className={styles.grupoTitulo}>Dados gerais</summary>
-          <div className={styles.grupoCorpo}>
-            <CampoTexto caminho={['metadados', 'tema']} rotulo="Tema (título da pregação)" exemplo="tema" obrigatorio />
-            <CampoComSugestoes
-              caminho={['metadados', 'serie']}
-              rotulo="Série"
-              dica='Use "Avulsa" se não fizer parte de uma série.'
-              exemplo="serie"
-              obrigatorio
-              sugestoes={[...SERIES_COM_TEMA, 'Avulsa']}
-            />
-            {!serieTemTema && (
-              <CampoSelecao
-                caminho={['metadados', 'tema_override']}
-                rotulo="Visual"
-                dica="Esta série não tem visual próprio. Escolha um ou use o padrão."
-                opcoes={[{ valor: '', nome: 'Padrão MINC' }, ...OPCOES_TEMA_OVERRIDE.filter((o) => o.valor !== 'Padrão MINC')]}
-              />
-            )}
-            <p className={styles.dica}>Visual da leitura: {tema.nome}</p>
-            <CampoTexto caminho={['metadados', 'capitulo']} rotulo="Capítulo (opcional)" dica='Ex: "Capítulo 2".' exemplo="capitulo" />
-            <CampoData caminho={['metadados', 'data']} rotulo="Data" />
-            <CampoTexto caminho={['metadados', 'pregador']} rotulo="Pregador" />
-            <CampoTexto caminho={['metadados', 'texto_base']} rotulo="Texto-base" dica="Ex: Efésios 2.8-9" exemplo="texto_base" />
-          </div>
-        </details>
-
-        <details className={styles.grupo} id={idCampo(['banner_intro'])} open>
-          <summary className={styles.grupoTitulo}>Abertura</summary>
-          <div className={styles.grupoCorpo}>
-            <CampoTexto
-              caminho={['banner_intro', 'frase_sintese']}
-              rotulo="Frase-síntese"
-              dica="A frase que resume a mensagem, em destaque no topo."
-              exemplo="frase_sintese"
-              obrigatorio
-              multilinha
-            />
-            <CampoTexto
-              caminho={['banner_intro', 'contextualizacao']}
-              rotulo="Contextualização (opcional)"
-              dica='Ex: "Segundo capítulo da série. No episódio anterior…"'
-              exemplo="contextualizacao"
-              multilinha
-            />
-            <CampoTexto caminho={['banner_intro', 'versiculo_ancora', 'referencia']} rotulo="Versículo-âncora: referência (opcional)" exemplo="versiculo_ancora" />
-            <CampoTexto caminho={['banner_intro', 'versiculo_ancora', 'texto']} rotulo="Versículo-âncora: texto (opcional)" multilinha />
-          </div>
-        </details>
-
-        <div className={styles.secaoTitulo}>Pontos</div>
-        {conteudo.secoes.map((_, s) => (
-          <SecaoEditor key={conteudo.secoes[s].id} s={s} total={conteudo.secoes.length} />
-        ))}
-        <button type="button" className={styles.botaoSecundario} onClick={() => editar(adicionarPonto)}>
-          + Adicionar ponto
-        </button>
-
-        <ResumoLiderEditor />
-
-        <section className={styles.envio} aria-label="Enviar para revisão">
-          {enviado && (
-            <div className={styles.avisoBox} role="status">
-              Enviado para revisão. Depois que o Carlos aprovar, a pregação aparece no app.{' '}
-              <a href={enviado.prUrl} target="_blank" rel="noreferrer">
-                Ver pedido de revisão
-              </a>
-            </div>
-          )}
-          {erroEnvio && (
-            <div className={styles.erroBox} role="alert">
-              {erroEnvio}
-            </div>
-          )}
-          {mostrarErros && validacao.erros.length > 0 && (
-            <ul className={styles.listaErros}>
-              {validacao.erros.map((e, i) => (
-                <li key={i}>
-                  <button type="button" onClick={() => focarCaminho(e.caminho)}>
-                    <strong>{rotuloCaminho(e.caminho) || 'Pregação'}</strong>: {e.mensagem}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {validacao.avisos.length > 0 && (
-            <ul className={styles.listaAvisos}>
-              {validacao.avisos.map((a, i) => (
-                <li key={i}>
-                  {rotuloCaminho(a.caminho)}: {a.mensagem}
-                </li>
-              ))}
-            </ul>
-          )}
-          <PlanoB conteudo={conteudo} arquivo={arquivoAtual} />
-        </section>
-
-        <div className={styles.barra}>
-          <div className={styles.barraInfo}>
-            <span className={`${styles.estado} ${styles[salvamento]}`} title={mensagemSalvamento ?? undefined}>
-              {ROTULO_SALVAMENTO[salvamento]}
-              {salvamento === 'erro' && (
-                <>
-                  {' · '}
-                  <button type="button" className={styles.linkBotao} onClick={() => void salvarAgora()}>
-                    tentar de novo
-                  </button>
-                </>
-              )}
-            </span>
-            <span className={styles.pendencias}>
-              {validacao.erros.length === 0 ? 'Pronta para enviar' : `${validacao.erros.length} pendência(s)`}
-            </span>
-          </div>
-          <button
-            type="button"
-            className={styles.botaoSecundario}
-            onClick={() => document.getElementById('indice-rascunho')?.scrollIntoView({ block: 'start' })}
-          >
-            Índice
-          </button>
-          <button
-            type="button"
-            className={`${styles.botaoSecundario} ${styles.botaoBarra}`}
-            aria-pressed={previaAberta}
-            onClick={() => setPreviaAberta((a) => !a)}
-          >
-            <Icon name="eye" /> Prévia
-          </button>
-          <button type="button" className={styles.botaoPrimario} disabled={enviando} onClick={() => void enviar()}>
-            {enviando ? 'Enviando…' : arquivoAtual ? 'Enviar correção' : 'Enviar para revisão'}
-          </button>
         </div>
       </div>
       {previaAberta && <Previa conteudo={conteudo} aoFechar={fecharPrevia} />}

@@ -275,4 +275,44 @@ describe('Editor guiado', () => {
     fireEvent.click(within(indice).getByRole('button', { name: /Abertura/ }));
     expect(document.querySelectorAll('details[open]')).toHaveLength(1);
   });
+
+  describe('layout por largura', () => {
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('celular e tablet: índice recolhido com resumo de pendências; o botão da barra abre e "Recolher tudo" não o fecha', async () => {
+      servidor({ conteudo: novaPregacao(), versao: 1, arquivo: null });
+      render(<Editor id="r1" />);
+      const indice = await screen.findByRole('navigation', { name: 'Índice do rascunho' });
+      const detalhes = indice.querySelector('details[data-indice]') as HTMLDetailsElement;
+      expect(detalhes).not.toBeNull();
+      expect(detalhes.open).toBe(false);
+      expect(within(indice).getByText(/pendências?$/)).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Índice' }));
+      expect(detalhes.open).toBe(true);
+      fireEvent.click(within(indice).getByRole('button', { name: 'Recolher tudo' }));
+      expect(detalhes.open).toBe(true);
+    });
+
+    it('tela larga (1100px+): índice fixo na lateral, sempre visível, e a barra não repete o botão Índice', async () => {
+      vi.stubGlobal('matchMedia', (consulta: string) => ({
+        matches: consulta.includes('min-width: 1100px'),
+        media: consulta,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }));
+      servidor({ conteudo: novaPregacao(), versao: 1, arquivo: null });
+      render(<Editor id="r1" />);
+      const indice = await screen.findByRole('navigation', { name: 'Índice do rascunho' });
+      expect(indice.closest('aside')).not.toBeNull();
+      expect(indice.querySelector('details')).toBeNull();
+      expect(screen.queryByRole('button', { name: 'Índice' })).toBeNull();
+
+      // com a prévia aberta o editor ocupa metade da tela: o índice volta ao fluxo, recolhível
+      fireEvent.click(screen.getByRole('button', { name: /Prévia/ }));
+      const noFluxo = screen.getByRole('navigation', { name: 'Índice do rascunho' });
+      expect(noFluxo.closest('aside')).toBeNull();
+      expect(noFluxo.querySelector('details[data-indice]')).not.toBeNull();
+    });
+  });
 });
