@@ -46,11 +46,15 @@
   font-family: var(--font-mono);
   font-size: 16px; /* >=16px evita zoom automático no iOS */
   padding: 14px 15px;
-  outline: none;
 }
 
 .input:focus {
   border-color: var(--accent1);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--accent1, #e8720c);
+  outline-offset: 2px;
 }
 
 .ajuda {
@@ -113,7 +117,7 @@
 
 .status {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 4px 8px;
@@ -268,4 +272,12 @@
 
 .publicada .botaoSecundario {
   flex-shrink: 0;
+}
+
+
+/* Foco visível em botões e links do painel (antes só o anel padrão do navegador, sem garantia de contraste no tema). */
+.wrapper button:focus-visible,
+.wrapper a:focus-visible {
+  outline: 2px solid var(--accent1, #e8720c);
+  outline-offset: 2px;
 }

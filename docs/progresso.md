@@ -184,7 +184,7 @@ Pedido de Carlos em 2026-11-25, a partir de feedback real: trocar as anotações
 - [x] Ícones da barra de abas em Lucide, com faixa no item ativo e sem o sublinhado (2026-12-02).
 - [x] "Aa" também escala o texto dentro das caixas de tema, o contexto do banner e as referências, com teste que impede regressão (2026-12-02).
 - [x] `prefers-reduced-motion` na animação infinita do Spicy (`deslizar`), com teste (2026-12-02).
-- [ ] Texto de 10 a 12px (84 declarações) e foco visível no painel editorial.
+- [x] Pisos de fonte (2026-12-02): 12px para texto que se lê, 11px para rótulos em mono ou maiúsculas (24 regras subiram). Foco visível nos 7 campos que tinham `outline: none`, anel em botões e links do painel editorial, e borda de erro distinta da de foco no editor. `src/test/acessibilidadeCss.test.ts` falha para `font-size` < 11px e para `outline: none`.
 - [x] Página curta de privacidade (2026-12-02).
 - [ ] Tokens de espaçamento e escala tipográfica (só se houver refatoração maior).
 

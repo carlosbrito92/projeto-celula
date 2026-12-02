@@ -99,7 +99,6 @@
   font-family: var(--font-corpo);
   font-size: 16px; /* >=16px evita zoom automático no iOS */
   padding: 10px 12px;
-  outline: none;
 }
 
 .area {
@@ -112,9 +111,16 @@
   border-color: var(--accent1);
 }
 
+.input:focus-visible,
+.area:focus-visible {
+  outline: 2px solid var(--accent1, #e8720c);
+  outline-offset: 2px;
+}
+
 .campoComErro .input,
 .campoComErro .area {
-  border-color: var(--accent1);
+  /* cor de alerta, não a de foco: campo em foco e campo com erro precisam ser distinguíveis */
+  border-color: var(--accent-alert, var(--accent1));
 }
 
 .dica {
@@ -454,7 +460,7 @@
 }
 
 .exemploFonte {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   font-style: italic;
 }
@@ -583,4 +589,12 @@
   .barra > .botaoPrimario {
     grid-column: auto;
   }
+}
+
+
+/* Foco visível em botões e links do painel (antes só o anel padrão do navegador, sem garantia de contraste no tema). */
+.wrapper button:focus-visible,
+.wrapper a:focus-visible {
+  outline: 2px solid var(--accent1, #e8720c);
+  outline-offset: 2px;
 }

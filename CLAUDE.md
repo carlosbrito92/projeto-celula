@@ -99,6 +99,8 @@ Ao adicionar uma tabela nova: habilitar RLS na mesma migração que cria a tabel
 
 - **Faixa lateral colorida (2026-12-02, revisão de design).** Decisão de Carlos: não usar `border-left` colorido como enfeite padrão de bloco (design-skill, Anti-AI look #8). Blocos novos usam borda inteira de 1px e rótulo em cor. A faixa continua só onde tem função ou já identifica a caixa: marcadores de estado (item ativo do menu e do seletor de seções), erro e aviso do painel editorial, e as caixas de `componente_tema` e avisos listadas em `docs/progresso.md`. Não reintroduzir a faixa em callout, citação, banner nem nos blocos do resumo sem rediscutir.
 
+- **Pisos de fonte e foco (2026-12-02, revisão de design).** Nada abaixo de **11px** (rótulos em mono/maiúsculas) e texto que se lê em **12px ou mais**; a aba do rodapé fica em 11px por decisão. Campo de texto nunca usa `outline: none`: o foco é `:focus-visible` com anel de 2px em `--accent1`, e campo com erro usa `--accent-alert` para não se confundir com o foco. Quando o input não tem borda própria (busca da Biblioteca), o anel vai no contêiner com `:focus-within` e o input fica com `outline: 2px solid transparent`. `src/test/acessibilidadeCss.test.ts` lê o CSS bruto e falha se alguma dessas regras voltar.
+
 ## Decisões de arquitetura (Fase 3)
 
 - **`quebra_gelos.tipo='utilitario'` são as 3 ferramentas da aba Utilitários, não uma categoria à parte.** A migração de Fase 1 já tinha 3 valores no CHECK (`instrucional`/`utilitario`/`instrucional_utilitario`), mas nenhum dos 9 itens reais do catálogo de quebra-gelos usa `utilitario` puro — esse valor só serve para as linhas-ferramenta de `/utilitarios`. Unifica os dois módulos numa única tabela, sem tabela nova nem migração.

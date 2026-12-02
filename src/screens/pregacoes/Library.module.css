@@ -71,12 +71,23 @@
   padding: 0 15px;
 }
 
+/* O input não tem borda própria: o anel vai na caixa de busca inteira. O contorno
+   do próprio input fica transparente (aparece só em modo de alto contraste). */
+.buscaInput:focus-visible {
+  outline: 2px solid transparent;
+}
+
+
+.busca:focus-within {
+  outline: 2px solid var(--accent1, #e8720c);
+  outline-offset: 2px;
+}
+
 .buscaInput {
   flex: 1;
   min-height: 46px;
   border: none;
   background: none;
-  outline: none;
   color: var(--text);
   font-size: 16px; /* >=16px evita zoom automático no iOS */
   font-family: var(--font-corpo);

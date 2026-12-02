@@ -25,7 +25,11 @@
   border-radius: 999px;
   font-family: var(--font-corpo);
   width: 120px;
-  outline: none;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--accent1, #e8720c);
+  outline-offset: 2px;
 }
 
 .input::placeholder {

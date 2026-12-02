@@ -33,8 +33,13 @@
   font-size: 14px;
   padding: 10px 12px;
   font-family: var(--font-corpo);
-  outline: none;
   min-width: 0;
+}
+
+.input:focus-visible,
+.inputQtd:focus-visible {
+  outline: 2px solid var(--accent1, #e8720c);
+  outline-offset: 2px;
 }
 
 .inputQtd {
@@ -45,7 +50,6 @@
   font-size: 14px;
   padding: 10px 12px;
   font-family: var(--font-corpo);
-  outline: none;
   min-width: 0;
   text-align: center;
 }
