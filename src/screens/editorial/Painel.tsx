@@ -18,7 +18,7 @@ import styles from './Painel.module.css';
 // que a IA do líder gerou como rascunho novo (§7.3, GerarComIA.tsx);
 // "Corrigir pregação publicada" abre o JSON de `main` no editor (§7.5).
 // O login só mostra/esconde UI aqui; quem valida é o servidor, a cada request
-// (token do Clerk + conta marcada como editor).
+// (token do Clerk; o cadastro fechado do Clerk é a trava de quem entra).
 
 type Fase = 'entrada' | 'carregando' | 'lista' | 'erro';
 

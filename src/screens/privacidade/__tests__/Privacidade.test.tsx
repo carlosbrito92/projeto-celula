@@ -34,7 +34,7 @@ describe('Privacidade', () => {
     render(<Privacidade />);
     const secao = screen.getByRole('heading', { level: 2, name: /Para quem edita conteúdo/ }).closest('section')!;
     expect(secao).toHaveTextContent(/Clerk/);
-    expect(secao).toHaveTextContent(/marcada como editora/);
+    expect(secao).toHaveTextContent(/cadastro é fechado/);
     expect(secao).toHaveTextContent(/GitHub/);
   });
 
