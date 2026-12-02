@@ -10,7 +10,11 @@ vi.mock('../../../router/Router', () => ({
   useRouter: () => ({ navigate, path: '/editorial/r1' }),
 }));
 
-const CODIGO = 'codigo-bom-1234567';
+const sessao = { carregado: true, entrou: true };
+const acessoFixo = async () => 'token-bom'; // estável, como o hook real
+vi.mock('../../../editorial/acesso', () => ({
+  useAcessoEditorial: () => ({ carregado: sessao.carregado, entrou: sessao.entrou, acesso: acessoFixo, sair: async () => {} }),
+}));
 
 function pronta(): Conteudo {
   let c = novaPregacao();
@@ -60,7 +64,8 @@ function servidor(inicial: Estado) {
 describe('Editor guiado', () => {
   beforeEach(() => {
     localStorage.clear();
-    localStorage.setItem('celula:editorial:codigo', CODIGO);
+    sessao.carregado = true;
+    sessao.entrou = true;
     vi.useFakeTimers({ shouldAdvanceTime: true });
   });
   afterEach(() => {
@@ -68,8 +73,8 @@ describe('Editor guiado', () => {
     vi.unstubAllGlobals();
   });
 
-  it('sem código salvo: volta para o painel', () => {
-    localStorage.clear();
+  it('sem sessão: volta para o painel', () => {
+    sessao.entrou = false;
     servidor({ conteudo: {}, versao: 1, arquivo: null });
     render(<Editor id="r1" />);
     expect(navigate).toHaveBeenCalledWith('/editorial');

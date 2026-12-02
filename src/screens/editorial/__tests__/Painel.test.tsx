@@ -8,8 +8,21 @@ vi.mock('../../../router/Router', () => ({
   useRouter: () => ({ navigate, path: '/editorial' }),
 }));
 
-const CHAVE = 'celula:editorial:codigo';
-const BOM = 'codigo-bom-1234567';
+// Camada do Clerk trocada por uma sessão controlável (o SDK não roda no jsdom).
+const sessao = { carregado: true, entrou: true, token: 'token-bom' as string | null };
+const sairDoClerk = vi.fn(async () => {});
+const acessoFixo = async () => sessao.token; // estável, como o hook real
+vi.mock('../../../editorial/acesso', () => ({
+  useAcessoEditorial: () => ({ carregado: sessao.carregado, entrou: sessao.entrou, acesso: acessoFixo, sair: sairDoClerk }),
+}));
+vi.mock('../EntradaEditorial', () => ({
+  EntradaEditorial: ({ mensagem }: { mensagem?: string | null }) => (
+    <div>
+      <div>entrada-clerk</div>
+      {mensagem && <div role="alert">{mensagem}</div>}
+    </div>
+  ),
+}));
 
 const rascunhos = [
   { id: 'r1', arquivo: null, tema: 'Fé que move', versao: 1, atualizado_em: '2026-11-10T12:00:00Z' },
@@ -17,7 +30,7 @@ const rascunhos = [
   { id: 'r3', arquivo: 'esperanca.json', tema: '', versao: 2, atualizado_em: '2026-11-08T12:00:00Z' },
 ];
 
-/** Servidor falso: rascunhos exigem o código BOM; /pregacoes é público. */
+/** Servidor falso: rascunhos exigem o token BOM; /pregacoes é público. */
 function servidor() {
   const lista = [...rascunhos];
   const f = vi.fn(async (url: string, init?: RequestInit) => {
@@ -33,8 +46,8 @@ function servidor() {
     if (url.startsWith('https://raw.githubusercontent.com/')) {
       return new Response(JSON.stringify({ metadados: { serie: 'Avulsa', tema: 'Vida abundante' }, secoes: [] }), { status: 200 });
     }
-    const codigo = (init?.headers as Record<string, string> | undefined)?.['X-Editorial-Codigo'];
-    if (codigo !== BOM) return new Response(JSON.stringify({ erro: 'Código editorial inválido.' }), { status: 401 });
+    const auth = (init?.headers as Record<string, string> | undefined)?.Authorization;
+    if (auth !== 'Bearer token-bom') return new Response(JSON.stringify({ erro: 'Sessão expirada. Entre de novo.' }), { status: 401 });
     if (init?.method === 'POST') {
       const { arquivo = null } = JSON.parse(String(init.body)) as { arquivo?: string };
       return new Response(JSON.stringify({ id: 'novo-id', arquivo, tema: '', versao: 1, atualizado_em: 't' }), { status: 201 });
@@ -50,62 +63,72 @@ function servidor() {
   return f;
 }
 
-function entrarCom(codigo: string) {
-  fireEvent.change(screen.getByLabelText('Código de líder'), { target: { value: codigo } });
-  fireEvent.click(screen.getByRole('button', { name: 'Entrar' }));
-}
-
 describe('Painel Editorial', () => {
   beforeEach(() => {
-    localStorage.clear();
+    sessao.carregado = true;
+    sessao.entrou = true;
+    sessao.token = 'token-bom';
     navigate.mockClear();
+    sairDoClerk.mockClear();
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it('sem código salvo: pede o código, não chama o servidor', () => {
+  it('sem sessão: mostra a entrada e não chama o servidor', () => {
     const f = servidor();
+    sessao.entrou = false;
     render(<Painel />);
-    expect(screen.getByLabelText('Código de líder')).toHaveAttribute('type', 'password');
+    expect(screen.getByText('entrada-clerk')).toBeInTheDocument();
     expect(f).not.toHaveBeenCalled();
   });
 
-  it('código inválido: mensagem, nada salvo no localStorage', async () => {
-    servidor();
+  it('Clerk ainda carregando: espera, sem mostrar a entrada nem chamar o servidor', () => {
+    const f = servidor();
+    sessao.carregado = false;
+    sessao.entrou = false;
     render(<Painel />);
-    entrarCom('errado-errado-errado');
-    expect(await screen.findByRole('alert')).toHaveTextContent('Código inválido');
-    expect(localStorage.getItem(CHAVE)).toBeNull();
+    expect(screen.getByText('Carregando…')).toBeInTheDocument();
+    expect(screen.queryByText('entrada-clerk')).not.toBeInTheDocument();
+    expect(f).not.toHaveBeenCalled();
   });
 
-  it('código válido: lista rascunhos com status derivado e lembra o código', async () => {
-    servidor();
+  it('com sessão: lista rascunhos com status derivado, mandando o token no header', async () => {
+    const f = servidor();
     render(<Painel />);
-    entrarCom(BOM);
     expect(await screen.findByText('Fé que move')).toBeInTheDocument();
     expect(screen.getByText('Rascunho')).toBeInTheDocument();
     expect(screen.getByText('Em revisão')).toBeInTheDocument();
     expect(screen.getByText('Publicado')).toBeInTheDocument();
     expect(screen.getByText('Sem título')).toBeInTheDocument();
-    expect(localStorage.getItem(CHAVE)).toBe(BOM);
+    const chamada = f.mock.calls.find(([url]) => String(url).endsWith('/editorial/rascunhos'));
+    expect((chamada?.[1]?.headers as Record<string, string>).Authorization).toBe('Bearer token-bom');
   });
 
-  it('código salvo: entra direto; código revogado volta para a entrada e é esquecido', async () => {
+  it('servidor recusa a sessão (401): sai do Clerk e volta para a entrada com a mensagem', async () => {
     servidor();
-    localStorage.setItem(CHAVE, BOM);
-    const { unmount } = render(<Painel />);
-    expect(await screen.findByText('Graça')).toBeInTheDocument();
-    unmount();
-
-    localStorage.setItem(CHAVE, 'revogado-revogado-1');
+    sessao.token = 'token-revogado';
     render(<Painel />);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Código inválido');
-    expect(screen.getByLabelText('Código de líder')).toBeInTheDocument();
-    expect(localStorage.getItem(CHAVE)).toBeNull();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Sessão expirada');
+    expect(screen.getByText('entrada-clerk')).toBeInTheDocument();
+    expect(sairDoClerk).toHaveBeenCalled();
+  });
+
+  it('e-mail sem permissão (403 do servidor): mostra o motivo e oferece sair, sem sair sozinho', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        String(url).endsWith('/api/pregacoes')
+          ? new Response('[]', { status: 200 })
+          : new Response(JSON.stringify({ erro: 'Este e-mail não tem permissão para editar.' }), { status: 403 }),
+      ),
+    );
+    render(<Painel />);
+    expect(await screen.findByRole('alert')).toHaveTextContent('não tem permissão');
+    expect(screen.getByRole('button', { name: 'Sair' })).toBeInTheDocument();
+    expect(sairDoClerk).not.toHaveBeenCalled();
   });
 
   it('apagar pede confirmação antes de chamar DELETE', async () => {
     const f = servidor();
-    localStorage.setItem(CHAVE, BOM);
     render(<Painel />);
     await screen.findByText('Fé que move');
 
@@ -117,28 +140,25 @@ describe('Painel Editorial', () => {
     expect(f.mock.calls.some(([url, init]) => init?.method === 'DELETE' && String(url).endsWith('/r1'))).toBe(true);
   });
 
-  it('sair esquece o código', async () => {
+  it('sair encerra a sessão do Clerk e mostra a entrada', async () => {
     servidor();
-    localStorage.setItem(CHAVE, BOM);
     render(<Painel />);
     await screen.findByText('Graça');
     fireEvent.click(screen.getByRole('button', { name: 'Sair' }));
-    expect(localStorage.getItem(CHAVE)).toBeNull();
-    expect(screen.getByLabelText('Código de líder')).toBeInTheDocument();
+    expect(sairDoClerk).toHaveBeenCalled();
+    expect(screen.getByText('entrada-clerk')).toBeInTheDocument();
   });
 
-  it('servidor fora do ar (500): oferece tentar de novo sem esquecer o código', async () => {
+  it('servidor fora do ar (500): oferece tentar de novo sem encerrar a sessão', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 500 })));
-    localStorage.setItem(CHAVE, BOM);
     render(<Painel />);
     expect(await screen.findByRole('alert')).toHaveTextContent('indisponível');
     expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeInTheDocument();
-    expect(localStorage.getItem(CHAVE)).toBe(BOM);
+    expect(sairDoClerk).not.toHaveBeenCalled();
   });
 
   it('nova pregação cria rascunho no servidor e abre o editor', async () => {
     const f = servidor();
-    localStorage.setItem(CHAVE, BOM);
     render(<Painel />);
     await screen.findByText('Graça');
     fireEvent.click(screen.getByRole('button', { name: '+ Nova pregação' }));
@@ -151,7 +171,6 @@ describe('Painel Editorial', () => {
     const f = servidor();
     const escrever = vi.fn(async (_texto: string) => undefined);
     vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText: escrever } });
-    localStorage.setItem(CHAVE, BOM);
     render(<Painel />);
     fireEvent.click(await screen.findByText('Gerar com IA / importar JSON'));
 
@@ -179,7 +198,6 @@ describe('Painel Editorial', () => {
 
   it('corrigir pregação publicada: abre o JSON de main como rascunho com o mesmo arquivo', async () => {
     const f = servidor();
-    localStorage.setItem(CHAVE, BOM);
     render(<Painel />);
     fireEvent.click(await screen.findByText('Corrigir pregação publicada'));
     fireEvent.click(screen.getByRole('button', { name: 'Corrigir Vida abundante' }));
@@ -193,7 +211,6 @@ describe('Painel Editorial', () => {
 
   it('corrigir pregação que já tem rascunho do líder: abre o rascunho, não duplica', async () => {
     const f = servidor();
-    localStorage.setItem(CHAVE, BOM);
     render(<Painel />);
     fireEvent.click(await screen.findByText('Corrigir pregação publicada'));
     fireEvent.click(screen.getByRole('button', { name: 'Continuar correção de Esperança' }));

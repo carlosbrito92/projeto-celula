@@ -1,11 +1,11 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { setCors } from '../_lib/cors.js';
-import { identificarLider, parseCodigos } from '../_lib/editorialAuth.js';
+import { autenticarRequisicao } from '../_lib/clerkAuth.js';
 import { ARQUIVO_REGEX, publicarViaPr, slugArquivo } from '../_lib/github.js';
 import { validarPregacao } from '../../src/content/validarPregacao.js';
 
 // POST /api/editorial/publicar
-//   Header: X-Editorial-Codigo: <código do líder>
+//   Header: Authorization: Bearer <token de sessão do Clerk>
 //   Body:   { pregacao: PregacaoConteudo, arquivo?: string }
 //     - sem `arquivo`: pregação nova, nome derivado de metadados.tema/capitulo
 //     - com `arquivo`: republicação (corrige arquivo já existente em content/pregacoes/)
@@ -13,7 +13,7 @@ import { validarPregacao } from '../../src/content/validarPregacao.js';
 // Nunca escreve no banco. Valida o schema e abre/atualiza um PR — ver
 // api/_lib/github.ts e CLAUDE.md "Decisões de arquitetura (Painel Editorial)".
 //
-// Env vars (Vercel, nunca no client): EDITORIAL_CODIGOS, GITHUB_TOKEN_EDITORIAL
+// Env vars (Vercel, nunca no client): CLERK_SECRET_KEY, EDITORIAL_LIDERES, GITHUB_TOKEN_EDITORIAL
 // (fine-grained PAT só deste repo: Contents + Pull requests read/write),
 // GITHUB_REPO (opcional, default carlosbrito92/projeto-celula).
 
@@ -21,12 +21,13 @@ import { validarPregacao } from '../../src/content/validarPregacao.js';
 const TAMANHO_MAXIMO = 512 * 1024;
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  setCors(res, { metodos: 'POST, OPTIONS', headers: 'Content-Type, X-Editorial-Codigo' });
+  setCors(res, { metodos: 'POST, OPTIONS', headers: 'Content-Type, Authorization' });
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ erro: 'Método não suportado' });
 
-  const lider = identificarLider(req.headers['x-editorial-codigo'], parseCodigos(process.env.EDITORIAL_CODIGOS));
-  if (!lider) return res.status(401).json({ erro: 'Código editorial inválido.' });
+  const auth = await autenticarRequisicao(req.headers.authorization);
+  if (!auth.ok) return res.status(auth.status).json({ erro: auth.erro });
+  const lider = auth.lider;
 
   const token = process.env.GITHUB_TOKEN_EDITORIAL;
   if (!token) {

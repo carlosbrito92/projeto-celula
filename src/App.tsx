@@ -26,6 +26,8 @@ const SpicyLobby = lazy(() => import('./multiplayer/spicy/Lobby').then((m) => ({
 // editor (§7.2) — membros que só leem nunca baixam esse código.
 const PainelEditorial = lazy(() => import('./screens/editorial/Painel').then((m) => ({ default: m.Painel })));
 const EditorPregacao = lazy(() => import('./screens/editorial/Editor').then((m) => ({ default: m.Editor })));
+// Login (Clerk) só no painel: o provider e o SDK ficam no chunk editorial.
+const RaizEditorial = lazy(() => import('./screens/editorial/RaizEditorial').then((m) => ({ default: m.RaizEditorial })));
 
 function Screens() {
   const { path } = useRouter();
@@ -48,14 +50,18 @@ function Screens() {
   if (editorialParams) {
     return (
       <Suspense fallback={<div style={{ padding: 24 }}>Carregando…</div>}>
-        <EditorPregacao key={editorialParams.id} id={editorialParams.id} />
+        <RaizEditorial>
+          <EditorPregacao key={editorialParams.id} id={editorialParams.id} />
+        </RaizEditorial>
       </Suspense>
     );
   }
   if (path === '/editorial') {
     return (
       <Suspense fallback={<div style={{ padding: 24 }}>Carregando…</div>}>
-        <PainelEditorial />
+        <RaizEditorial>
+          <PainelEditorial />
+        </RaizEditorial>
       </Suspense>
     );
   }

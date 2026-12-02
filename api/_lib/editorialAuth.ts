@@ -1,30 +1,32 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
-
-// Autenticação do Painel Editorial: um código por líder, lista na env var
-// EDITORIAL_CODIGOS da Vercel (nunca no bundle do client). Formato:
+// Autenticação do Painel Editorial: login pelo Clerk (e-mail + código enviado
+// por e-mail) e, por cima, uma lista de líderes autorizados na env var
+// EDITORIAL_LIDERES da Vercel (nunca no bundle do client). Formato:
 //
-//   EDITORIAL_CODIGOS="Fulano de Tal:k7q2-m9xv-p4tz-w8hc;Ciclano:..."
+//   EDITORIAL_LIDERES="Fulano de Tal:fulano@exemplo.com;Ciclano:ciclano@exemplo.com"
 //
-// Separador entre líderes `;` ou quebra de linha, entre nome e código o ÚLTIMO
-// `:` (nome pode ter `:`, código não). Aspas em volta do valor ou de uma
-// entrada são ignoradas (erro comum ao colar no painel da Vercel). Revogar um
-// líder = remover a entrada dele e redeployar — não afeta os demais. A Vercel
-// só aplica a variável alterada em deploys novos.
+// Separador entre líderes `;` ou quebra de linha, entre nome e e-mail o ÚLTIMO
+// `:` (nome pode ter `:`, e-mail não). Aspas em volta do valor ou de uma
+// entrada são ignoradas (erro comum ao colar no painel da Vercel). O nome é o
+// que vai para commit/PR/rascunho (e a chave do isolamento dos rascunhos), então
+// manter o nome estável preserva os rascunhos de quem já usava os códigos.
+// Revogar um líder = remover a entrada e redeployar. A Vercel só aplica a
+// variável alterada em deploys novos.
 //
-// Gerar código: `npm run editorial:codigo -- "Nome"` (scripts/gerar-codigo-editorial.mjs),
-// no terminal do Carlos — nunca colar o resultado em chat.
-
-/** Mínimo de caracteres por código: com o alfabeto do gerador (32 símbolos) dá ≥80 bits, inviável por força bruta mesmo sem rate limit. */
-export const TAMANHO_MINIMO_CODIGO = 16;
+// A checagem é sempre no servidor: o Clerk prova QUEM é a pessoa (token de
+// sessão verificado com a CLERK_SECRET_KEY); esta lista decide SE ela pode
+// editar. Mesmo que alguém consiga criar conta no Clerk, sem estar aqui não
+// passa.
 
 export interface Lider {
   nome: string;
-  codigo: string;
+  email: string;
 }
 
 const semAspas = (s: string) => s.trim().replace(/^(["'])(.*)\1$/s, '$2').trim();
 
-export function parseCodigos(env: string | undefined): Lider[] {
+const normalizarEmail = (s: string) => s.trim().toLowerCase();
+
+export function parseLideres(env: string | undefined): Lider[] {
   if (!env) return [];
   const lideres: Lider[] = [];
   for (const entrada of semAspas(env).split(/[;\r\n]/)) {
@@ -32,30 +34,52 @@ export function parseCodigos(env: string | undefined): Lider[] {
     if (!limpa) continue;
     const sep = limpa.lastIndexOf(':');
     const nome = sep > 0 ? limpa.slice(0, sep).trim() : '';
-    const codigo = sep > 0 ? limpa.slice(sep + 1).trim() : '';
-    if (!nome || codigo.length < TAMANHO_MINIMO_CODIGO) {
-      // Nunca loga o código em si — só o nome (ou posição) da entrada ruim.
-      console.error(`EDITORIAL_CODIGOS: entrada ignorada (${nome || 'sem nome'}) — código ausente ou com menos de ${TAMANHO_MINIMO_CODIGO} caracteres`);
+    const email = sep > 0 ? normalizarEmail(limpa.slice(sep + 1)) : '';
+    if (!nome || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      // Loga só o nome (ou a posição) da entrada ruim, nunca o e-mail.
+      console.error(`EDITORIAL_LIDERES: entrada ignorada (${nome || 'sem nome'}) — falta nome ou e-mail válido`);
       continue;
     }
-    lideres.push({ nome, codigo });
+    lideres.push({ nome, email });
   }
   return lideres;
 }
 
-const hash = (s: string) => createHash('sha256').update(s, 'utf8').digest();
+/** Nome do líder dono do e-mail, ou null. */
+export function liderPorEmail(email: string | null | undefined, lideres: Lider[]): string | null {
+  if (!email) return null;
+  const alvo = normalizarEmail(email);
+  return lideres.find((l) => l.email === alvo)?.nome ?? null;
+}
 
-/**
- * Retorna o nome do líder dono do código, ou null. Compara hashes de tamanho
- * fixo com timingSafeEqual e percorre a lista inteira sempre (sem early
- * return) — tempo de resposta não revela prefixo certo nem posição na lista.
- */
-export function identificarLider(codigo: unknown, lideres: Lider[]): string | null {
-  if (typeof codigo !== 'string' || codigo.length === 0) return null;
-  const alvo = hash(codigo);
-  let encontrado: string | null = null;
-  for (const lider of lideres) {
-    if (timingSafeEqual(alvo, hash(lider.codigo)) && encontrado === null) encontrado = lider.nome;
+export interface DepsAuth {
+  /** Verifica o token de sessão do Clerk; devolve o id do usuário ou null se inválido/expirado. */
+  verificar(token: string): Promise<string | null>;
+  /** E-mail principal VERIFICADO do usuário, ou null. */
+  emailDe(usuarioId: string): Promise<string | null>;
+  lideres: Lider[];
+}
+
+export type ResultadoAuth = { ok: true; lider: string } | { ok: false; status: 401 | 403; erro: string };
+
+/** Header `Authorization: Bearer <token de sessão>` → líder autorizado ou erro pronto para responder. */
+export async function autenticarLider(authorization: unknown, deps: DepsAuth): Promise<ResultadoAuth> {
+  const m = typeof authorization === 'string' ? authorization.match(/^Bearer\s+(\S+)$/i) : null;
+  if (!m) return { ok: false, status: 401, erro: 'Entre com a sua conta para continuar.' };
+  let usuarioId: string | null = null;
+  try {
+    usuarioId = await deps.verificar(m[1]);
+  } catch {
+    usuarioId = null;
   }
-  return encontrado;
+  if (!usuarioId) return { ok: false, status: 401, erro: 'Sessão expirada. Entre de novo.' };
+  let email: string | null = null;
+  try {
+    email = await deps.emailDe(usuarioId);
+  } catch {
+    return { ok: false, status: 401, erro: 'Não foi possível confirmar a sua conta. Tente de novo.' };
+  }
+  const lider = liderPorEmail(email, deps.lideres);
+  if (!lider) return { ok: false, status: 403, erro: 'Este e-mail não tem permissão para editar.' };
+  return { ok: true, lider };
 }

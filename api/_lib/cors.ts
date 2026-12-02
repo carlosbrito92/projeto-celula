@@ -6,8 +6,8 @@ import type { VercelResponse } from '@vercel/node';
  *
  * Rotas de leitura: dado público, sem downside. Rota editorial (POST): `*`
  * também é seguro porque a autenticação é um header explícito
- * (X-Editorial-Codigo), não cookie — nenhum site de terceiro consegue agir
- * em nome do líder sem já conhecer o código.
+ * (Authorization: Bearer com o token de sessão do Clerk), não cookie —
+ * nenhum site de terceiro consegue agir em nome do líder sem ter o token.
  */
 export function setCors(
   res: VercelResponse,

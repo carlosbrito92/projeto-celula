@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from '../../router/Router';
-import { criarRascunho, ErroEditorial, mensagemDeErro, type ResumoRascunho } from '../../editorial/api';
+import { criarRascunho, ErroEditorial, mensagemDeErro, type Acesso, type ResumoRascunho } from '../../editorial/api';
 import { normalizar } from '../../editorial/modelo';
 import { carregarPublicada, type PregacaoPublicada } from '../../editorial/publicadas';
 import styles from './Painel.module.css';
@@ -11,11 +11,11 @@ import styles from './Painel.module.css';
 // Se o líder já tem um rascunho desse arquivo, abre esse em vez de duplicar.
 
 export function CorrigirPublicada({
-  codigo,
+  acesso,
   pregacoes,
   rascunhos,
 }: {
-  codigo: string;
+  acesso: Acesso;
   pregacoes: PregacaoPublicada[];
   rascunhos: ResumoRascunho[];
 }) {
@@ -35,7 +35,7 @@ export function CorrigirPublicada({
     setErro(null);
     try {
       const { conteudo } = await carregarPublicada(p);
-      const r = await criarRascunho(codigo, normalizar(conteudo), p.arquivo);
+      const r = await criarRascunho(acesso, normalizar(conteudo), p.arquivo);
       navigate(`/editorial/${r.id}`);
     } catch (e) {
       setErro(e instanceof ErroEditorial ? e.message : mensagemDeErro(-1));

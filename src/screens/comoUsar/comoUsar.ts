@@ -78,7 +78,7 @@ export const CARDS_COMO_USAR: readonly CardComoUsar[] = [
     icone: 'shield-check',
     titulo: 'Privacidade',
     passos: [
-      'Não tem login nem cadastro.',
+      'Para ler e usar o app não tem login nem cadastro. Só quem edita conteúdo entra, com e-mail.',
       'Seus grifos e notas ficam só neste aparelho. Ninguém mais vê.',
       'Limpar os dados do site no navegador apaga seus grifos e notas. Se quiser guardar, salve em PDF antes.',
     ],

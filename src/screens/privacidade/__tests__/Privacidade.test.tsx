@@ -30,6 +30,14 @@ describe('Privacidade', () => {
     expect(screen.getByText(new RegExp(CONTATO_PRIVACIDADE.whatsapp))).toBeInTheDocument();
   });
 
+  it('explica o login dos líderes: Clerk, lista autorizada e nome público no GitHub', () => {
+    render(<Privacidade />);
+    const secao = screen.getByRole('heading', { level: 2, name: /Para quem edita conteúdo/ }).closest('section')!;
+    expect(secao).toHaveTextContent(/Clerk/);
+    expect(secao).toHaveTextContent(/lista de líderes autorizados/);
+    expect(secao).toHaveTextContent(/GitHub/);
+  });
+
   it('texto sem emoji e sem travessão', () => {
     const tudo = SECOES_PRIVACIDADE.flatMap((s) => [s.titulo, ...(s.paragrafos ?? []), ...(s.itens ?? [])]).join(' ');
     expect(tudo).not.toMatch(/\p{Extended_Pictographic}/u);

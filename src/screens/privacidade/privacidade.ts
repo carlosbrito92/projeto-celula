@@ -12,7 +12,7 @@ export interface SecaoPrivacidade {
 export const PRIVACIDADE_ATUALIZADA_EM = '2 de dezembro de 2026';
 
 export const RESUMO_PRIVACIDADE =
-  'O app não tem login e não pede seu nome, e-mail ou telefone. O que você grifa, anota e digita fica no seu aparelho.';
+  'Para ler e usar o app não tem login, e ele não pede seu nome, e-mail ou telefone. O que você grifa, anota e digita fica no seu aparelho. Só quem edita conteúdo entra com e-mail.';
 
 export const CONTATO_PRIVACIDADE = {
   email: 'carloscarlos2940@gmail.com',
@@ -43,6 +43,19 @@ export const SECOES_PRIVACIDADE: readonly SecaoPrivacidade[] = [
     ],
   },
   {
+    id: 'quem-edita',
+    titulo: 'Para quem edita conteúdo',
+    paragrafos: [
+      'Os líderes autorizados entram no Painel Editorial pelo ícone de lápis na Biblioteca, com o e-mail e um código enviado por e-mail. Quem só lê nunca passa por isso.',
+      'O login é feito pelo Clerk, um serviço externo, que guarda o e-mail da conta e os dados da sessão, como o aparelho e o endereço de rede do acesso, e usa cookies para manter a sessão. Ele só é carregado quando o painel é aberto.',
+      'Nosso servidor confere a sessão e compara o e-mail com a lista de líderes autorizados. Quem não está na lista não entra, mesmo tendo conta no Clerk.',
+    ],
+    itens: [
+      'Os rascunhos ficam guardados no nosso banco, ligados ao nome do líder, até serem apagados por ele.',
+      'Ao publicar uma pregação, o nome do líder aparece no pedido de publicação (pull request) e no histórico público do GitHub do projeto.',
+    ],
+  },
+  {
     id: 'medicao',
     titulo: 'Medição de uso',
     paragrafos: [
@@ -57,6 +70,7 @@ export const SECOES_PRIVACIDADE: readonly SecaoPrivacidade[] = [
       'Grifos e notas: abra "Minhas anotações" no menu da pregação e apague um a um.',
       'Tudo de uma vez, no navegador: limpe os dados do site nas configurações. Isso apaga também grifos e notas, então salve em PDF antes se quiser guardá-los.',
       'No app Android: Configurações, Apps, Projeto Célula, Armazenamento, Limpar armazenamento.',
+      'Líderes: apague os rascunhos no próprio painel. Para apagar a conta e o e-mail, peça por e-mail. O que já foi publicado no GitHub continua lá.',
     ],
   },
   {
