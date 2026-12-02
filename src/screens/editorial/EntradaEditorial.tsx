@@ -1,4 +1,4 @@
-import { SignIn } from '@clerk/clerk-react';
+import { SignIn } from '@clerk/react';
 import styles from './Painel.module.css';
 
 // Login só para quem edita conteúdo. Entrada por e-mail + código enviado por
@@ -13,7 +13,7 @@ export function EntradaEditorial({ mensagem }: { mensagem?: string | null }) {
           {mensagem}
         </div>
       )}
-      <SignIn routing="virtual" />
+      <SignIn routing="hash" />
       <p className={styles.ajuda}>Só contas liberadas pelo Carlos entram. Para ler as pregações não precisa de login.</p>
     </div>
   );
