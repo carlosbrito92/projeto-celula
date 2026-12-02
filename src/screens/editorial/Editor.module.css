@@ -1,11 +1,53 @@
+/* Layout por largura (design-skill: reorganizar, esconder, revelar):
+   - celular e tablet: uma coluna, índice recolhível no fluxo, barra grudada embaixo;
+   - 1100px ou mais: índice fixo na lateral e coluna de edição de largura de leitura. */
 .wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px 16px 0;
+}
+
+.principal {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 28px 24px 200px; /* espaço para a barra fixa acima da tab bar */
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 720px;
+}
+
+.lateral {
+  flex: 0 0 264px;
+  position: sticky;
+  top: 24px;
+  align-self: flex-start;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+}
+
+@media (min-width: 720px) {
+  .wrapper {
+    padding: 24px 24px 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  .wrapper {
+    padding: 32px 32px 0;
+  }
 }
 
 .voltar {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-left: -4px;
+  padding: 0 4px;
   color: var(--muted);
   font-size: 13px;
   text-decoration: none;
@@ -104,6 +146,10 @@
 .area {
   resize: vertical;
   line-height: 1.5;
+  min-height: 6.5em;
+  /* Cresce com o texto (Chrome 123+; nos outros segue com o tamanho fixo e rolagem interna). */
+  field-sizing: content;
+  max-height: 70dvh;
 }
 
 .input:focus,
@@ -172,8 +218,8 @@
 }
 
 .botoesIcone button {
-  min-width: 36px;
-  min-height: 36px;
+  min-width: 44px;
+  min-height: 44px;
   background: none;
   border: 1px solid var(--border);
   color: var(--text);
@@ -242,6 +288,7 @@
 .botaoPerigo {
   font-family: var(--font-corpo);
   font-size: 14px;
+  min-height: 44px; /* alvo de toque */
   padding: 10px 14px;
   cursor: pointer;
   border: 1px solid var(--border);
@@ -317,25 +364,46 @@
 }
 
 .barra {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  /* Grudada no rodapé da coluna de edição, não fixa na janela: não cobre o fim do
+     formulário, não precisa de folga artificial e acompanha a largura da coluna. */
+  position: sticky;
+  bottom: 0;
   z-index: 10;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px -16px 0;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
   background: var(--surface);
   border-top: 1px solid var(--border);
 }
 
+.barraAcoes {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 8px;
+}
+
+.barraAcoes > .botaoPrimario {
+  min-width: 0;
+}
+
+/* sem o botão Índice (tela larga), só Prévia + Enviar */
+.barraAcoes:not(:has(> :nth-child(3))) {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
 .barraInfo {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
   min-width: 0;
+}
+
+.barraInfo > span + span::before {
+  content: '·';
+  margin-right: 8px;
 }
 
 .estado,
@@ -353,6 +421,10 @@
   all: unset;
   cursor: pointer;
   text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
 }
 
 .indice {
@@ -375,7 +447,83 @@
 }
 
 .indiceTopo .linha {
-  gap: 14px;
+  gap: 6px;
+}
+
+/* Recolhível: a moldura não precisa de folga extra, o resumo já tem 44px de altura. */
+.indice:has(.indiceDetalhes) {
+  padding-block: 0;
+}
+
+/* Recolhível (celular e tablet): o resumo mostra quantas pendências faltam. */
+.indiceDetalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.indiceResumo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.indiceResumo::-webkit-details-marker {
+  display: none;
+}
+
+.indiceResumo .secaoTitulo {
+  margin-top: 0;
+}
+
+.indiceContagem {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.indiceContagem::after {
+  content: '▾';
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 0.15s ease-out;
+}
+
+.indiceDetalhes[open] .indiceContagem::after {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indiceContagem::after {
+    transition: none;
+  }
+}
+
+/* Fixo (tela larga): na coluna lateral; o item da parte que está sendo lida fica marcado
+   (faixa + fundo + peso: não depende só de cor, como o item ativo do seletor de seções). */
+.indiceFixo {
+  max-height: inherit;
+}
+
+.indiceFixo .indiceItem {
+  padding-inline: 16px;
+  margin-inline: -16px; /* a faixa do item ativo encosta na borda da moldura (o .indice tem 16px de folga) */
+  width: calc(100% + 32px);
+}
+
+.indiceFixo .indiceItem[aria-current='location'] {
+  background: var(--surface2);
+  box-shadow: inset 3px 0 0 var(--accent1);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .indiceFixo .indiceItem {
+    transition: background-color 0.15s ease-out;
+  }
 }
 
 .indiceLista {
@@ -394,7 +542,8 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 0;
+  align-items: center;
+  min-height: 44px;
   border-bottom: 1px solid var(--border);
   font-size: 14px;
 }
@@ -561,12 +710,10 @@
     border-left: 1px solid var(--border);
   }
 
+  /* Prévia aberta: o editor fica na metade esquerda e o índice volta para o fluxo. */
   .comPrevia {
+    justify-content: flex-start;
     padding-right: calc(50% + 24px);
-  }
-
-  .comPrevia .barra {
-    right: 50%;
   }
 }
 
@@ -576,18 +723,23 @@
   gap: 6px;
 }
 
-/* Barra com Índice + Prévia: no celular, "Enviar" ocupa a segunda linha inteira. */
-.barra > .botaoPrimario {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 560px) {
+/* Do tablet para cima a barra é uma linha só e acompanha a largura da coluna (sem sangrar). */
+@media (min-width: 720px) {
   .barra {
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin: 8px 0 0;
+    padding-inline: 16px;
+    border: 1px solid var(--border);
   }
 
-  .barra > .botaoPrimario {
-    grid-column: auto;
+  .barraAcoes {
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .barraAcoes:not(:has(> :nth-child(3))) {
+    grid-template-columns: repeat(2, auto);
   }
 }
 

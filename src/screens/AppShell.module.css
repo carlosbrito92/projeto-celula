@@ -6,6 +6,10 @@
   padding-bottom: 76px;
 }
 
+.semAbas {
+  padding-bottom: 0;
+}
+
 .tabBar {
   position: fixed;
   left: 0;

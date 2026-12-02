@@ -200,6 +200,9 @@ Pedido de Carlos: o app continua sem login para quem lê; só quem edita conteú
 - [x] Página de privacidade e card "Privacidade" do Como usar atualizados.
 - [x] Decisão de Carlos (2026-12-02): sem metadado de permissão. Convidar ou criar o usuário no Clerk já dá acesso ao painel (funciona pelo celular). O metadado `nome` é opcional e só serve para manter o nome dos rascunhos de quem usava códigos. A única trava é o cadastro fechado (`sign_up_mode: restricted`): não abrir.
 - [ ] Convidar os líderes no Clerk e remover `EDITORIAL_CODIGOS` da Vercel.
+- [x] Editor responsivo (2026-12-02): coluna de 720px, barra de ações sticky e compacta, índice recolhível no celular e lateral fixa de 1100px para cima, abas do app escondidas na edição, alvos de 44px. Visto com a pregação "Os Três Níveis da Oração" em 390, 820 e 1366px.
+- [x] Índice lateral marca a parte que está sendo lida ao rolar (2026-12-02), com teste da função pura e do componente.
+- [ ] Teste manual do editor em aparelho (celular e tablet): teclado aberto com a barra grudada embaixo, rotação, "Índice" e "Prévia".
 - [ ] Teste manual: entrar com e-mail autorizado, entrar com e-mail de conta sem permissão (esperado 403 com mensagem), sair, publicar, e abrir o painel no app nativo (WebView) — o Clerk no Capacitor não foi testado.
 - [ ] Domínio próprio: instância de **produção** do Clerk exige domínio (não aceita `vercel.app`). Até lá o painel usa a instância de desenvolvimento (faixa "Development mode", limite de usuários). Trocar `CLERK_PUBLISHABLE_KEY` e `CLERK_SECRET_KEY` ao ter o domínio.
 

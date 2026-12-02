@@ -20,4 +20,23 @@ describe('AppShell — barra de abas', () => {
     expect(links[0]).toHaveAttribute('aria-current', 'page');
     expect(links[1]).not.toHaveAttribute('aria-current');
   });
+
+  it('na edição de uma pregação (/editorial/:id) a barra de abas some; no painel (/editorial) continua', () => {
+    const montar = (caminho: string) => {
+      window.history.pushState({}, '', caminho);
+      return render(
+        <RouterProvider>
+          <AppShell>
+            <div />
+          </AppShell>
+        </RouterProvider>,
+      );
+    };
+    const edicao = montar('/editorial/abc-123');
+    expect(screen.queryByRole('navigation', { name: 'Seções do app' })).toBeNull();
+    edicao.unmount();
+    montar('/editorial');
+    expect(screen.getByRole('navigation', { name: 'Seções do app' })).toBeInTheDocument();
+    window.history.pushState({}, '', '/');
+  });
 });
