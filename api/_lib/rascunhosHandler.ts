@@ -4,7 +4,7 @@ import { autenticarRequisicao } from './clerkAuth.js';
 import { executorNeon, repositorioSql, tratarRascunhos } from './rascunhos.js';
 
 // Casca HTTP compartilhada por api/editorial/rascunhos/index.ts e [id].ts.
-// Env vars (Vercel, nunca no client): CLERK_SECRET_KEY, EDITORIAL_LIDERES e DATABASE_URL_RASCUNHOS
+// Env vars (Vercel, nunca no client): CLERK_SECRET_KEY e DATABASE_URL_RASCUNHOS
 // (role editorial_rascunhos, migração 0004 — só rascunhos_pregacao).
 
 export async function responderRascunhos(req: VercelRequest, res: VercelResponse, id?: unknown) {

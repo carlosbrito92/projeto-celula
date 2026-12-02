@@ -48,7 +48,7 @@ export const SECOES_PRIVACIDADE: readonly SecaoPrivacidade[] = [
     paragrafos: [
       'Os líderes autorizados entram no Painel Editorial pelo ícone de lápis na Biblioteca, com o e-mail e um código enviado por e-mail. Quem só lê nunca passa por isso.',
       'O login é feito pelo Clerk, um serviço externo, que guarda o e-mail da conta e os dados da sessão, como o aparelho e o endereço de rede do acesso, e usa cookies para manter a sessão. Ele só é carregado quando o painel é aberto.',
-      'Nosso servidor confere a sessão e compara o e-mail com a lista de líderes autorizados. Quem não está na lista não entra, mesmo tendo conta no Clerk.',
+      'Nosso servidor confere a sessão e se a conta foi marcada como editora. Quem não foi marcada não entra, mesmo tendo conta no Clerk.',
     ],
     itens: [
       'Os rascunhos ficam guardados no nosso banco, ligados ao nome do líder, até serem apagados por ele.',

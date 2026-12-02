@@ -13,7 +13,7 @@ import { validarPregacao } from '../../src/content/validarPregacao.js';
 // Nunca escreve no banco. Valida o schema e abre/atualiza um PR — ver
 // api/_lib/github.ts e CLAUDE.md "Decisões de arquitetura (Painel Editorial)".
 //
-// Env vars (Vercel, nunca no client): CLERK_SECRET_KEY, EDITORIAL_LIDERES, GITHUB_TOKEN_EDITORIAL
+// Env vars (Vercel, nunca no client): CLERK_SECRET_KEY, GITHUB_TOKEN_EDITORIAL
 // (fine-grained PAT só deste repo: Contents + Pull requests read/write),
 // GITHUB_REPO (opcional, default carlosbrito92/projeto-celula).
 

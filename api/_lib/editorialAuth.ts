@@ -1,66 +1,49 @@
-// Autenticação do Painel Editorial: login pelo Clerk (e-mail + código enviado
-// por e-mail) e, por cima, uma lista de líderes autorizados na env var
-// EDITORIAL_LIDERES da Vercel (nunca no bundle do client). Formato:
+// Autenticação do Painel Editorial: login pelo Clerk (e-mail + código por
+// e-mail) e permissão guardada no PRÓPRIO Clerk, no `publicMetadata` do
+// usuário (só o painel do Clerk ou a API com a CLERK_SECRET_KEY escrevem nele;
+// o usuário não consegue alterar, diferente do `unsafeMetadata`):
 //
-//   EDITORIAL_LIDERES="Fulano de Tal:fulano@exemplo.com;Ciclano:ciclano@exemplo.com"
+//   { "editor": true, "nome": "Fulano de Tal" }
 //
-// Separador entre líderes `;` ou quebra de linha, entre nome e e-mail o ÚLTIMO
-// `:` (nome pode ter `:`, e-mail não). Aspas em volta do valor ou de uma
-// entrada são ignoradas (erro comum ao colar no painel da Vercel). O nome é o
-// que vai para commit/PR/rascunho (e a chave do isolamento dos rascunhos), então
-// manter o nome estável preserva os rascunhos de quem já usava os códigos.
-// Revogar um líder = remover a entrada e redeployar. A Vercel só aplica a
-// variável alterada em deploys novos.
+// - `editor: true` → pode editar. Qualquer outra coisa → 403.
+// - `nome` → o que vai para commit/PR/rascunho e é a chave do isolamento dos
+//   rascunhos. Sem `nome`, usa o nome da conta e, por último, a parte do
+//   e-mail antes do @. Quem já tinha rascunhos por código mantém o mesmo nome.
 //
 // A checagem é sempre no servidor: o Clerk prova QUEM é a pessoa (token de
-// sessão verificado com a CLERK_SECRET_KEY); esta lista decide SE ela pode
-// editar. Mesmo que alguém consiga criar conta no Clerk, sem estar aqui não
-// passa.
+// sessão verificado com a CLERK_SECRET_KEY) e o metadado decide SE ela edita.
+// Cadastro fechado no Clerk + metadado = duas travas: conta criada sem
+// `editor: true` não passa.
 
-export interface Lider {
-  nome: string;
-  email: string;
-}
-
-const semAspas = (s: string) => s.trim().replace(/^(["'])(.*)\1$/s, '$2').trim();
-
-const normalizarEmail = (s: string) => s.trim().toLowerCase();
-
-export function parseLideres(env: string | undefined): Lider[] {
-  if (!env) return [];
-  const lideres: Lider[] = [];
-  for (const entrada of semAspas(env).split(/[;\r\n]/)) {
-    const limpa = semAspas(entrada);
-    if (!limpa) continue;
-    const sep = limpa.lastIndexOf(':');
-    const nome = sep > 0 ? limpa.slice(0, sep).trim() : '';
-    const email = sep > 0 ? normalizarEmail(limpa.slice(sep + 1)) : '';
-    if (!nome || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      // Loga só o nome (ou a posição) da entrada ruim, nunca o e-mail.
-      console.error(`EDITORIAL_LIDERES: entrada ignorada (${nome || 'sem nome'}) — falta nome ou e-mail válido`);
-      continue;
-    }
-    lideres.push({ nome, email });
-  }
-  return lideres;
-}
-
-/** Nome do líder dono do e-mail, ou null. */
-export function liderPorEmail(email: string | null | undefined, lideres: Lider[]): string | null {
-  if (!email) return null;
-  const alvo = normalizarEmail(email);
-  return lideres.find((l) => l.email === alvo)?.nome ?? null;
+export interface PerfilEditor {
+  editor: boolean;
+  nome: string | null;
 }
 
 export interface DepsAuth {
   /** Verifica o token de sessão do Clerk; devolve o id do usuário ou null se inválido/expirado. */
   verificar(token: string): Promise<string | null>;
-  /** E-mail principal VERIFICADO do usuário, ou null. */
-  emailDe(usuarioId: string): Promise<string | null>;
-  lideres: Lider[];
+  /** Permissão e nome do usuário, lidos do Clerk. */
+  perfilDe(usuarioId: string): Promise<PerfilEditor>;
 }
 
 export type ResultadoAuth = { ok: true; lider: string } | { ok: false; status: 401 | 403; erro: string };
+
+const NOME_MAXIMO = 120;
+
+/** Lê `publicMetadata` e dados da conta e devolve o perfil. Pura, para testar sem o SDK. */
+export function perfilDeUsuario(u: {
+  publicMetadata?: Record<string, unknown> | null;
+  fullName?: string | null;
+  email?: string | null;
+}): PerfilEditor {
+  const meta = u.publicMetadata ?? {};
+  const doMeta = typeof meta.nome === 'string' ? meta.nome.trim() : '';
+  const daConta = (u.fullName ?? '').trim();
+  const doEmail = (u.email ?? '').split('@')[0].trim();
+  const nome = (doMeta || daConta || doEmail).slice(0, NOME_MAXIMO);
+  return { editor: meta.editor === true, nome: nome || null };
+}
 
 /** Header `Authorization: Bearer <token de sessão>` → líder autorizado ou erro pronto para responder. */
 export async function autenticarLider(authorization: unknown, deps: DepsAuth): Promise<ResultadoAuth> {
@@ -73,13 +56,12 @@ export async function autenticarLider(authorization: unknown, deps: DepsAuth): P
     usuarioId = null;
   }
   if (!usuarioId) return { ok: false, status: 401, erro: 'Sessão expirada. Entre de novo.' };
-  let email: string | null = null;
+  let perfil: PerfilEditor;
   try {
-    email = await deps.emailDe(usuarioId);
+    perfil = await deps.perfilDe(usuarioId);
   } catch {
     return { ok: false, status: 401, erro: 'Não foi possível confirmar a sua conta. Tente de novo.' };
   }
-  const lider = liderPorEmail(email, deps.lideres);
-  if (!lider) return { ok: false, status: 403, erro: 'Este e-mail não tem permissão para editar.' };
-  return { ok: true, lider };
+  if (!perfil.editor || !perfil.nome) return { ok: false, status: 403, erro: 'Esta conta não tem permissão para editar.' };
+  return { ok: true, lider: perfil.nome };
 }

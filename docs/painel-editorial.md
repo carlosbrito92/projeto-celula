@@ -17,7 +17,7 @@ Restrições que não mudam:
 | Tema | Decisão |
 |---|---|
 | Fonte de verdade | Commit/PR via GitHub API em `content/pregacoes/`. Carlos revisa e dá merge. Nada é escrito direto no banco. |
-| Autenticação | Login pelo Clerk (e-mail + código por e-mail), com cadastro fechado, **mais** lista de líderes autorizados numa env var da Vercel (`EDITORIAL_LIDERES`). O servidor verifica o token de sessão e o e-mail em cada request. Revogar = remover a entrada e o usuário no Clerk. No client, a sessão só decide mostrar/esconder a tela. (Substituiu os códigos por líder em 2026-12-02.) |
+| Autenticação | Login pelo Clerk (e-mail + código por e-mail), com cadastro fechado. A permissão fica no próprio Clerk: `publicMetadata` da conta com `{ "editor": true, "nome": "Fulano" }`. O servidor verifica o token de sessão e o metadado em cada request. Revogar = tirar `editor` ou apagar o usuário no Clerk. No client, a sessão só decide mostrar/esconder a tela. (Substituiu os códigos por líder em 2026-12-02.) |
 | Rascunhos | Salvos no servidor (troca de aparelho / limpeza de dados do navegador não perde nada). Dimensionamento em §5. |
 | Correção pós-publicação | Republicar = novo commit substituindo o mesmo arquivo (§4.3). |
 | `scripts/db-delete.ts` | Fora do escopo deste plano. |
@@ -94,10 +94,11 @@ Cliente REST mínimo (fetch, sem octokit):
 
 ### 4.4 Autenticação — `api/_lib/editorialAuth.ts` + `api/_lib/clerkAuth.ts`
 
-- O Clerk prova **quem** é a pessoa; a lista `EDITORIAL_LIDERES` decide **se** ela pode editar. As duas coisas são checadas no servidor, em toda request.
-- `EDITORIAL_LIDERES="Nome:email;Nome 2:email2"` (separador nome/e-mail = último `:`). O **nome** é o que vai para commit/PR e é a chave do isolamento dos rascunhos: manter o mesmo nome de quem já usava os códigos preserva os rascunhos dele.
-- O token de sessão (`Authorization: Bearer`) é verificado com `CLERK_SECRET_KEY`. O e-mail principal é buscado no Clerk, só vale se **verificado**, e fica em cache de 5 min por usuário.
-- Cadastro fechado no Clerk (`sign_up_mode: restricted`), sem senha e sem Google: só código por e-mail. Quem tem conta no Clerk mas não está na lista recebe 403.
+- O Clerk prova **quem** é a pessoa; o `publicMetadata` da conta decide **se** ela edita. As duas coisas são checadas no servidor, em toda request.
+- `publicMetadata` = `{ "editor": true, "nome": "Fulano de Tal" }`. Só vale `editor === true` (booleano). O `publicMetadata` só é escrito pelo painel do Clerk ou pela API com a chave secreta; o usuário não altera (o `unsafeMetadata` seria editável por ele e **nunca** deve ser usado para isso).
+- O **nome** (metadado `nome`, senão o nome da conta, senão a parte do e-mail antes do `@`) é o que vai para commit/PR e é a chave do isolamento dos rascunhos: manter o mesmo nome de quem já usava os códigos preserva os rascunhos dele.
+- O token de sessão (`Authorization: Bearer`) é verificado com `CLERK_SECRET_KEY`. O perfil é buscado no Clerk e fica em cache de 1 min por usuário (tirar a permissão vale em até 1 min).
+- Cadastro fechado no Clerk (`sign_up_mode: restricted`), sem senha e sem Google: só código por e-mail. Conta sem `editor: true` recebe 403.
 - CORS `*` é seguro aqui: autenticação por header explícito, não cookie.
 
 ### 4.5 Configuração necessária antes de funcionar (Carlos)
@@ -105,9 +106,8 @@ Cliente REST mínimo (fetch, sem octokit):
 1. **GitHub**: criar um *fine-grained personal access token* restrito a `carlosbrito92/projeto-celula`, com permissões `Contents: Read and write` e `Pull requests: Read and write`, e expiração definida. Ele não consegue escrever em `main` (branch protection com `enforce_admins`), só em branches `editorial/*`.
 2. **Vercel** (Production + Preview):
    - `GITHUB_TOKEN_EDITORIAL` = o token acima
-   - `EDITORIAL_LIDERES` = lista `Nome:email` dos líderes autorizados
    - `CLERK_SECRET_KEY` = chave secreta (`sk_...`) do app `projeto-celula` no Clerk. Nunca em código nem em chat.
-   - Criar cada líder no Clerk (Dashboard → Users → Create user, com o mesmo e-mail da lista).
+   - Criar cada líder no Clerk (Dashboard → Users → Create user) e, em Metadata → Public, colar `{ "editor": true, "nome": "Fulano" }`.
 3. **Recomendado**: ativar "Automatically delete head branches" no repo, para não acumular branches `editorial/*` mergeadas.
 
 ## 5. Rascunhos no servidor — implementado (2026-11-10)
