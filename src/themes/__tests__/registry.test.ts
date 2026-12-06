@@ -80,6 +80,20 @@ describe('Estilo #8 — Vença a Ansiedade', () => {
   });
 });
 
+describe('Estilo #9 — Circunstâncias da Vida', () => {
+  it('resolve por tema_override em mensagem avulsa', () => {
+    expect(resolveTema('Avulsa', 'Estilo #9').key).toBe('estilo-9-circunstancias-da-vida');
+  });
+  it('accent1 e accent2 passam 4,5:1 como texto sobre bg e surface2', () => {
+    const t = THEMES['estilo-9-circunstancias-da-vida'];
+    for (const cor of ['accent1', 'accent2', 'text'] as const) {
+      for (const fundo of ['bg', 'surface2'] as const) {
+        expect(contraste(t.cores[cor], t.cores[fundo]), `${cor} sobre ${fundo}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+});
+
 describe('pesoDisplay de cada tema', () => {
   it('é um peso que a fonte de display do tema realmente carrega (evita fallback silencioso de font-family)', () => {
     for (const tema of Object.values(THEMES)) {

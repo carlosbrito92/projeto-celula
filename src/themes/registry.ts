@@ -241,6 +241,34 @@ export const ESTILO_8_VENCA_ANSIEDADE: Theme = {
   pesoDisplay: 700,
 };
 
+// Tema claro da mensagem avulsa "Como Discernir as Circunstâncias da Vida":
+// aquarela sobre papel branco, azul como acento (docs/estilos-pregacao.md
+// § Estilo #9). RASCUNHO: hex estimados da descrição da arte, não amostrados.
+export const ESTILO_9_CIRCUNSTANCIAS: Theme = {
+  key: 'estilo-9-circunstancias-da-vida',
+  nome: 'Estilo #9 — Circunstâncias da Vida',
+  cores: {
+    bg: '#fbfaf7',
+    surface: '#ffffff',
+    surface2: '#f3f0ea',
+    border: '#e2ddd3',
+    text: '#1f2430',
+    muted: '#5b6070',
+    accent1: '#2a5f9e',
+    accent2: '#b8322a', // vermelho da faixa, para rótulos secundários
+    'accent-alert': '#b8322a',
+    'accent-dim': '#e8eef6',
+    'tag-bg': '#e8eef6',
+  },
+  fonteDisplay: {
+    family: "'Playfair Display', Georgia, serif",
+    googleFontsUrl: `${GOOGLE_FONTS_BASE}?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap`,
+  },
+  fonteCorpo: { family: "'Inter', system-ui, sans-serif", googleFontsUrl: '' },
+  fonteMono: { family: "'JetBrains Mono', monospace", googleFontsUrl: '' },
+  pesoDisplay: 700,
+};
+
 export const THEMES: Record<string, Theme> = {
   [PADRAO_MINC.key]: PADRAO_MINC,
   [ESTILO_1_MAIO_SALVACAO.key]: ESTILO_1_MAIO_SALVACAO,
@@ -251,6 +279,7 @@ export const THEMES: Record<string, Theme> = {
   [ESTILO_6_UMA_VEZ_SALVO.key]: ESTILO_6_UMA_VEZ_SALVO,
   [ESTILO_7_MARANATA.key]: ESTILO_7_MARANATA,
   [ESTILO_8_VENCA_ANSIEDADE.key]: ESTILO_8_VENCA_ANSIEDADE,
+  [ESTILO_9_CIRCUNSTANCIAS.key]: ESTILO_9_CIRCUNSTANCIAS,
 };
 
 // Mapeamento Série -> tema (docs/estilos-pregacao.md). Séries sem entrada
@@ -278,6 +307,7 @@ const TEMA_OVERRIDE_PARA_CHAVE: Record<string, string> = {
   'Estilo #6': ESTILO_6_UMA_VEZ_SALVO.key,
   'Estilo #7': ESTILO_7_MARANATA.key,
   'Estilo #8': ESTILO_8_VENCA_ANSIEDADE.key,
+  'Estilo #9': ESTILO_9_CIRCUNSTANCIAS.key,
 };
 
 /** Séries que já têm tema visual próprio (sugestões no editor do Painel Editorial). */

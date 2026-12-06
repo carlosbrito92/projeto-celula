@@ -467,6 +467,63 @@ Nenhum componente novo. A primeira mensagem usa `label_box` no header, `analogia
 
 ---
 
+## Tema: Estilo #9 — Como Discernir as Circunstâncias da Vida
+
+**Origem:** pedido de Carlos para a mensagem da noite de 6 de dezembro de 2026 (*Como Discernir as Circunstâncias da Vida*): arte do telão em aquarela sobre fundo branco, com faixas coloridas (azul, vermelho, verde, rosa) e tipografia serifada.
+**Estado: RASCUNHO.** Os hex são **estimados** a partir da descrição da arte, não amostrados. Pelo que aconteceu com o Estilo #8, a foto do telão pode não representar bem as cores: Carlos corrige no preview. Quando houver os hex reais, trocar só a tabela de paleta.
+**Uso:** mensagem avulsa *Como Discernir as Circunstâncias da Vida* (`serie: "Avulsa"`, `tema_override: "Estilo #9"`). O JSON já usa `tema_override: "Estilo #9"`.
+
+### Paleta
+
+Tema **claro**: papel branco quente, texto em azul-petróleo quase preto. As quatro cores das faixas aparecem como acentos e correspondem às cinco circunstâncias (ver decisões editoriais).
+
+| Variável | Valor | Origem / Uso |
+|---|---|---|
+| `--bg` | `#fbfaf7` | Fundo geral, branco quente (papel de aquarela) |
+| `--surface` | `#ffffff` | Header, footer, cards |
+| `--surface2` | `#f3f0ea` | Blocos de versículo, analogia, contraste |
+| `--border` | `#e2ddd3` | Bordas e separadores |
+| `--text` | `#1f2430` | Texto principal |
+| `--muted` | `#5b6070` | Referências, metadados |
+| `--accent1` | `#2a5f9e` | Azul — acento principal: numerais, filetes, botões, badge de série |
+| `--accent-red` | `#b8322a` | Vermelho — rótulos e destaques secundários |
+| `--accent-green` | `#3f7a4f` | Verde — destaques secundários |
+| `--accent-pink` | `#b84a67` | Rosa — destaques secundários |
+| `--accent-dim` | `#e8eef6` | Fundo suave do azul (callout, badge) |
+| `--tag-bg` | `#e8eef6` | Fundo do badge de série |
+
+**Contraste** (calculado, WCAG, sobre `--bg` / `--surface2`): `--text` 14,9:1 / 13,6:1; `--muted` 6,0:1 / 5,5:1; `--accent1` 6,2:1 / 5,7:1; `--accent-red` 5,7:1 / 5,2:1; `--accent-green` 4,9:1 / 4,5:1; `--accent-pink` 4,8:1 / 4,4:1. Todos passam em texto normal sobre `--bg`. Sobre `--surface2`, verde fica no limite (4,5) e rosa em 4,4: usar só em rótulos curtos e em negrito, nunca em texto corrido. Os tons "de aquarela" mais claros (azul `#4a86c5`, rosa `#e07a95`) **não** passam como texto (3,7:1 e 2,7:1): ficam restritos a filetes, faixas e fundos.
+
+### Tipografia
+
+| Função | Família | Pesos |
+|---|---|---|
+| Display (título, numeral das seções, callouts) | serifada, tipo `Playfair Display` (**confirmar a família do telão**) | 500, 700 |
+| Corpo | `Inter` | 400–700 |
+| Rótulos | `JetBrains Mono` | 400, 500 |
+
+Texto corrido em sans (Inter); a serifada vale para títulos, numerais e callouts. Palavra-chave em negrito.
+
+### Componentes e variantes específicas deste tema
+
+Nenhum componente novo. A primeira mensagem usa `label_box` no header, `timeline`, `contraste`, `lista` e `pergunta`/`resposta`.
+
+### Decisões editoriais
+
+- **Faixa de cor por circunstância (opcional):** 1ª azul, 2ª vermelho, 3ª verde, 4ª rosa, 5ª volta ao azul. Só se as faixas do telão seguirem essa ordem (**confirmar**). Se não, usar só `--accent1`.
+- Textura de aquarela: opcional, em baixa opacidade, apenas nas bordas do header e do footer, nunca atrás do texto.
+- Não usar as cores das faixas como fundo de bloco de texto corrido.
+- Variante escura fica como possibilidade futura; não está implementada.
+
+### Implementação
+
+- Tema `estilo-9-circunstancias-da-vida`, `tema_override: "Estilo #9"`. Display Playfair Display 700 (o 500 está carregado, mas `pesoDisplay` é 700).
+- `--accent-red`, `--accent-green` e `--accent-pink` **não** existem no app (os slots de cor são fixos). `accent2` ficou com o vermelho; verde e rosa e a faixa por circunstância não foram implementados.
+- Textura de aquarela não implementada. Hex ainda estimados: validar no preview.
+
+
+---
+
 ## Tema: Série Religião Tóxica (Estilo #5 → #5b, paleta oficial vigente)
 
 > **Nota histórica:** este tema teve duas versões. O Estilo #5 original foi criado editorialmente (sem referência visual) para a primeira mensagem da série. Na segunda mensagem, a arte oficial de palco chegou e **substituiu retroativamente** a paleta editorial. **O Estilo #5b é o tema vigente** — o #5 original é mantido abaixo apenas como registro histórico do princípio de "paleta provisória".
