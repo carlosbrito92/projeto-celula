@@ -410,6 +410,62 @@ Nenhum componente novo. A primeira mensagem usa `label_box` no header (os dois m
 
 ---
 
+## Tema: Estilo #8 — Vença a Ansiedade
+
+**Origem:** print do telão/painel da igreja no culto de 6 de dezembro de 2026 (slide "5. Crie o hábito de ouvir a Palavra", Lucas 10.42): fundo carvão quente texturizado, pincelada rosa-claro rasgada, numeral em vermelho framboesa, lettering monoespaçado em rosa-claro, com a palavra-chave em negrito. Rodapé do slide: "Uma igreja na cidade, para a cidade — 2026".
+**Uso:** mensagem avulsa *Vença a Ansiedade* (`serie: "Avulsa"`, `tema_override: "Estilo #8"`). Reutilizável em outras mensagens avulsas com a mesma arte.
+
+> **Nota de origem:** o pedido inicial era "preto, branco e vermelho sangue". A arte real do painel ficou diferente: carvão quente, rosa-claro e framboesa. Os valores abaixo vêm de amostragem do print (fundo `#36292B`, texto `#F7DFE0`, numeral `#DE2D57`, pincelada `#EBC5C6`); o fundo do app foi escurecido e os demais tons foram derivados. **Validar no preview real**, como no Estilo #6.
+
+### Paleta
+
+Tema escuro. O fundo do app é mais escuro que o do telão (que é textura clara em média), para leitura longa.
+
+| Variável | Valor | Origem / Uso |
+|---|---|---|
+| `--bg` | `#241a1c` | Fundo geral — carvão quente, derivado do fundo do telão |
+| `--surface` | `#2d2123` | Header, footer |
+| `--surface2` | `#36292b` | Cards, blocos de versículo, analogia — valor amostrado do telão |
+| `--border` | `#4d3b3e` | Bordas e separadores |
+| `--text` | `#f7dfe0` | Texto principal — rosa muito claro (amostrado) |
+| `--muted` | `#b99ea1` | Referências, metadados |
+| `--accent1` | `#de2d57` | Vermelho framboesa do numeral — **só decorativo e texto grande** (números, filetes, selo) |
+| `--accent-text` | `#f27a94` | Versão clareada do vermelho, para texto pequeno (referências, rótulos de componente) |
+| `--accent2` | `#ebc5c6` | Rosa da pincelada — destaques, bordas de versículo |
+| `--accent-dim` | `#4a1c28` | Fundos/bordas do acento vermelho |
+| `--tag-bg` | `#3d1f27` | Fundo do badge de série — sólido |
+
+**Contraste** (calculado, WCAG): `--text` 13,4:1 sobre `--bg` e 11,0:1 sobre `--surface2`; `--muted` 6,8:1 e 5,6:1; `--accent-text` 6,4:1 e 5,3:1; `--accent2` 10,8:1 e 8,8:1. `--accent1` dá **3,7:1** sobre `--bg` e **3,1:1** sobre `--surface2`: serve para numeral e título grande (mínimo 3:1), **não** para texto corrido. Sobre branco puro dá 4,5:1.
+
+### Tipografia
+
+| Função | Família | Pesos |
+|---|---|---|
+| Display (título, numeral das seções, callouts) | monoespaçada tipo Space Mono (a do telão parece uma mono geométrica; **confirmar a família**) | 400 e 700 |
+| Corpo | `Inter` | 400–700 |
+| Rótulos | `JetBrains Mono` | 400, 500 |
+
+O texto corrido não usa mono: a mono vale para títulos e numerais, como no slide. Palavra-chave em negrito, como "**ouvir a Palavra**" no telão.
+
+### Componentes e variantes específicas deste tema
+
+Nenhum componente novo. A primeira mensagem usa `label_box` no header, `analogia` (o pintor e o quadro; o lutador e o ponto fraco), `lista` e `versiculo`.
+
+### Decisões editoriais
+
+- O vermelho (`--accent1`) nunca vira cor de texto corrido (mesma regra do Estilo #6).
+- Textura de fundo: grão sutil no `body::before`, como o carvão texturizado do telão, em baixa opacidade para não competir com o texto.
+- A pincelada rosa rasgada do telão pode virar divisor entre as seções, se o custo de implementação valer a pena. Não é obrigatória.
+
+### Implementação
+
+- Tema `estilo-8-venca-a-ansiedade`, `tema_override: "Estilo #8"`. Fonte display: **Space Mono** 700 (a família do telão não foi confirmada).
+- O framboesa `#de2d57` (3,7:1) não passa como texto, e o app usa `--accent1` como cor de texto pequeno em dezenas de lugares. Por isso `cores.accent1` é o `#f27a94` (o `--accent-text` acima) e o framboesa original vai em `Theme.corDecorativa` → `--accent-decor`, usado hoje só no filete da seção. Teste em `registry.test.ts` cobre os 4,5:1.
+- Grão de fundo e pincelada como divisor: não implementados (opcionais no briefing).
+
+
+---
+
 ## Tema: Série Religião Tóxica (Estilo #5 → #5b, paleta oficial vigente)
 
 > **Nota histórica:** este tema teve duas versões. O Estilo #5 original foi criado editorialmente (sem referência visual) para a primeira mensagem da série. Na segunda mensagem, a arte oficial de palco chegou e **substituiu retroativamente** a paleta editorial. **O Estilo #5b é o tema vigente** — o #5 original é mantido abaixo apenas como registro histórico do princípio de "paleta provisória".

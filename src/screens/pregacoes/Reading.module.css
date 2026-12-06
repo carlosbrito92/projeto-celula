@@ -377,7 +377,7 @@
 .secaoBarra {
   flex: 1;
   height: 2px;
-  background: var(--border);
+  background: var(--accent-decor, var(--border));
 }
 
 .secaoEyebrow {

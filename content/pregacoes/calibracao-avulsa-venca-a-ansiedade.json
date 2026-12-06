@@ -1,0 +1,650 @@
+{
+  "metadados": {
+    "serie": "Avulsa",
+    "capitulo": "",
+    "tema": "Vença a Ansiedade",
+    "data": "6 de dezembro de 2026",
+    "pregador": "Pastor Pedro Estrella",
+    "texto_base": "1 Pedro 5.7-11",
+    "modo_origem": "A",
+    "tema_override": "Estilo #8"
+  },
+  "banner_intro": {
+    "componente_tema": {
+      "variante": "label_box",
+      "dados": {
+        "titulo": "Vença a Ansiedade",
+        "campos": [
+          {
+            "campo": "Texto-base",
+            "valor": "1 Pedro 5.7 — lance sobre ele toda a sua ansiedade"
+          },
+          {
+            "campo": "Antídoto",
+            "valor": "Entrega total: a santa irresponsabilidade"
+          },
+          {
+            "campo": "O que a ansiedade faz",
+            "valor": "Interrompe o fluir do favor de Deus"
+          },
+          {
+            "campo": "Cinco princípios",
+            "valor": "Ponto fraco · Orar no Espírito · Guardar o coração · Desfrutar da paz · Ouvir a Palavra"
+          }
+        ]
+      }
+    },
+    "versiculo_ancora": {
+      "referencia": "1 Pedro 5.7",
+      "texto": "lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós."
+    },
+    "frase_sintese": "Ele tem cuidado de você: lance sobre ele toda a sua ansiedade e viva no descanso."
+  },
+  "mapa_pontos": [
+    {
+      "id": "bloco-1",
+      "numero": "1",
+      "titulo": "Ele Tem Cuidado de Você"
+    },
+    {
+      "id": "bloco-2",
+      "numero": "2",
+      "titulo": "A Santa Irresponsabilidade"
+    },
+    {
+      "id": "bloco-3",
+      "numero": "3",
+      "titulo": "Não Revele ao Inimigo o Seu Ponto Fraco"
+    },
+    {
+      "id": "bloco-4",
+      "numero": "4",
+      "titulo": "Ore no Espírito"
+    },
+    {
+      "id": "bloco-5",
+      "numero": "5",
+      "titulo": "Guarde o Seu Coração"
+    },
+    {
+      "id": "bloco-6",
+      "numero": "6",
+      "titulo": "Desfrute da Paz"
+    },
+    {
+      "id": "bloco-7",
+      "numero": "7",
+      "titulo": "Crie o Hábito de Ouvir a Palavra"
+    }
+  ],
+  "secoes": [
+    {
+      "id": "bloco-1",
+      "numero": "1",
+      "titulo": "Ele Tem Cuidado de Você",
+      "sec_eyebrow": "Introdução",
+      "referencias": "1 Pedro 5.7-11 · Jeremias 29.11 · Mateus 27.46",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Vamos ler primeiro o texto-base desta mensagem, em 1 Pedro 5.7-11."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "1 Pedro 5.7-11",
+          "texto": "lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós. Sede sóbrios e vigilantes. O diabo, vosso adversário, anda em derredor, rugindo como leão, procurando alguém para devorar; resisti-lhe, firmes na fé, certos de que sofrimentos iguais aos vossos estão-se cumprindo na vossa irmandade espalhada pelo mundo. Ora, o Deus de toda a graça, que em Cristo vos chamou à sua eterna glória, depois de terdes sofrido por um pouco, ele mesmo vos aperfeiçoará, firmará, fortificará e fundamentará. A ele o domínio, pelos séculos dos séculos. Amém!"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Agora vamos ler o versículo 7 na **primeira pessoa**: *eu lanço sobre ele toda a minha ansiedade, porque ele tem cuidado de mim.* Diga de novo, com a mão levantada. Você crê que o Senhor cuida de você? **Ele tem cuidado de você.**"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Às vezes não compreendemos as circunstâncias à nossa volta. O nosso pensamento é limitado e a nossa visão é oculta: não temos o entendimento de tudo. Mas, por trás das cenas, **Deus está preparando tudo para você**. Ele trabalha nos bastidores, e no final tudo vai fazer sentido."
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "analogia",
+          "dados": {
+            "label": "Ilustração — O Pintor e o Quadro",
+            "corpo": [
+              "Deus é como um **pintor** que está pintando um quadro. Você observa as primeiras pinceladas e não faz ideia de onde ele vai chegar. Mesmo depois de muitas pinceladas, ainda não consegue distinguir a imagem.",
+              "Mas chega o momento em que ele dá **uma determinada pincelada**, e o quadro inteiro passa a ter sentido: ganha uma dimensão nova, forma, harmonia e clareza.",
+              "É assim que o Senhor está pintando a sua história. Enquanto o Espírito Santo vai dando as pinceladas, aparentemente nada faz sentido. Esse é o momento de **crer**."
+            ],
+            "conclusao": "Um dia você vai dizer: “Deus, o tempo todo você estava cuidando de mim.”"
+          }
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Jeremias 29.11",
+          "texto": "Porque eu sei os pensamentos que tenho a vosso respeito, diz o Senhor; pensamentos de paz, e não de mal, para vos dar o fim que desejais."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Os pensamentos que o Pai tem a seu respeito são **pensamentos de paz**, porque ele é bom — mesmo quando não faz sentido agora. Em nenhuma circunstância ele perdeu o controle."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Deus não é obrigado a ficar nos dando as razões de tudo o tempo inteiro."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A obra é dele, ele é soberano, e nada sai do seu controle. Pense em Cristo na cruz: o Filho também não entendeu tudo naquele momento. Deus estava dando as suas pinceladas na história, e Jesus clamou:"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Mateus 27.46",
+          "texto": "Por volta da hora nona, clamou Jesus em alta voz: Eli, Eli, lamá sabactâni?, que quer dizer: Deus meu, Deus meu, por que me abandonaste?"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Aquilo era uma **sexta-feira**. Você pode estar vivendo uma sexta-feira — sombria, desesperadora, escura, angustiosa; parece que você perdeu, que não tem mais jeito. Mas **o domingo chega**. A sexta-feira vai passar, e o domingo de ressurreição vai chegar. Deus faz algo novo, porque o final ainda não chegou: ele é o Alfa e o Ômega, e tem a palavra final em todas as circunstâncias."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-2",
+      "numero": "2",
+      "titulo": "A Santa Irresponsabilidade",
+      "sec_eyebrow": "O Antídoto",
+      "referencias": "Mateus 6.25-34 · Filipenses 4.6-7",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Esta manhã, lance sobre ele toda a sua ansiedade, porque ele tem cuidado de você. O problema é que, às vezes, **gostamos de ficar ansiosos**: temos a necessidade de viver com ansiedade, ou pelo menos a toleramos. E a tolerância vem de uma **crença equivocada**: a de que *pessoas responsáveis se preocupam*, e só os irresponsáveis vivem despreocupados, porque não ligam para nada."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Esse não é o ensino da Palavra. O ensino da Palavra é que você deve **descansar nele**, porque ele tem cuidado de você."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Entregue a ele toda a responsabilidade: ele é grande, tem mão grande e pode agarrar muitas coisas."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Entrar na santa irresponsabilidade"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Deus nos desafia a entrar em uma **santa irresponsabilidade**. Isso significa entregar a ele toda a responsabilidade:"
+        },
+        {
+          "tipo": "lista",
+          "itens": [
+            "“Senhor, **eu não sou mais o responsável** por este casamento. Coloco o meu casamento nas suas mãos.”",
+            "“Senhor, **eu não sou mais o responsável** por esta empresa e por estes negócios. Coloco-os nas suas mãos. Agora o responsável é o Senhor.”"
+          ]
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Você já ouviu alguém dizer a outra pessoa, geralmente em tom de ameaça, “eu vou te entregar para Deus”? Que a nossa entrega seja outra: diga aos seus filhos, ao seu cônjuge e aos seus discípulos, com amor, *eu entrego você nas mãos de Deus*."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Por quê? Porque essas coisas são **pesadas demais para nós**. Precisamos ter como estilo de vida a entrega: entregamos coisas, pesos, circunstâncias, pessoas, problemas, dúvidas, inseguranças, medos e o nosso ministério. Nada deve ser pesado para nós, porque nós entregamos tudo ao Pai. Você não vai deixar de orar: vai apenas **confiar que Deus está trabalhando**."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Jesus repete três vezes: não andeis ansiosos"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Em Mateus 6, Jesus ensina qual é o **antídoto contra a ansiedade**, e repete três vezes: *não andeis ansiosos*. Quando Jesus repete algo, é como se colocasse um grifo naquele texto: é um assunto extremamente importante."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Mateus 6.25",
+          "texto": "Por isso, vos digo: não andeis ansiosos pela vossa vida, quanto ao que haveis de comer ou beber; nem pelo vosso corpo, quanto ao que haveis de vestir. Não é a vida mais do que o alimento, e o corpo, mais do que a roupa?"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Mateus 6.34",
+          "texto": "Não vos inquieteis, pois, com o dia de amanhã, pois o amanhã trará os seus cuidados; basta ao dia o seu próprio mal."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Por que o tema é tão importante? Porque a ansiedade **interrompe o fluir do favor de Deus** na sua vida. É como um isolante que bloqueia a eletricidade, ou um bloqueio no cano por onde jorra a água do favor de Deus. O diabo sabe disso e por isso procura nos manter ansiosos. O Brasil aparece, nas estatísticas da Organização Mundial da Saúde, entre os países com mais pessoas vivendo com ansiedade, e nós assimilamos isso como algo normal. Mas essa não é a vontade de Deus, e **essa estatística não vai se repetir na sua vida**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Filipenses 4.6-7",
+          "texto": "Não andeis ansiosos de coisa alguma; em tudo, porém, sejam conhecidas, diante de Deus, as vossas petições, pela oração e pela súplica, com ações de graças; e a paz de Deus, que excede todo o entendimento, guardará o vosso coração e a vossa mente em Cristo Jesus."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Essa paz é **interior**: as coisas de Deus vão de dentro para fora, e não de fora para dentro. Ela não é resultado de um ambiente — o barulho das ondas, um resort, uma cachoeira, uma música tranquila, uma massagem. Essas coisas são boas e têm o seu valor, mas a paz de Deus **excede todo o entendimento**: não é lógica nem racional, é sobrenatural. E, quando ela está dentro de você, é liberada também para o ambiente: o lugar em que você está se torna um ambiente de paz."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Agora vamos ver **cinco princípios** para não viver ansioso."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-3",
+      "numero": "3",
+      "titulo": "Não Revele ao Inimigo o Seu Ponto Fraco",
+      "sec_eyebrow": "1º Princípio",
+      "referencias": "1 Pedro 5.8",
+      "corpo": [
+        {
+          "tipo": "callout",
+          "texto": "Quando você mostra ao seu adversário o seu ponto fraco, é ali que ele vai atacar."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Você não pode mostrar ao inimigo a área em que está mais vulnerável à ansiedade: ela abre espaço e dá brecha para ele agir."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "1 Pedro 5.8",
+          "texto": "Sede sóbrios e vigilantes. O diabo, vosso adversário, anda em derredor, rugindo como leão, procurando alguém para devorar."
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "analogia",
+          "dados": {
+            "label": "Ilustração — O Lutador e o Ponto Fraco",
+            "corpo": [
+              "Em uma luta, o oponente fica **observando o adversário** para descobrir qual é o seu ponto fraco, qual área está vulnerável. Se percebe, por exemplo, um sangramento, é ali que ele vai mirar todos os golpes, porque aquela área está sensível.",
+              "Ele vai bater, bater e bater naquele ponto para derrubar, abater e derrotar."
+            ],
+            "conclusao": "Quando você mostra qual é o seu ponto fraco, é ali que o inimigo ataca."
+          }
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "O pai que não conseguia descansar"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Um irmão contou ao pastor que, quando era solteiro, não tinha ansiedade para nada: dizia que não se preocupava com coisa alguma. Isso durou até a primeira filha nascer. No dia em que ela nasceu, algo mudou: ele passou a trabalhar angustiado, perguntando-se se a esposa saberia cuidar da criança, se ela engasgaria na comida, e ia de madrugada colocar o dedo no nariz da menina para ver se ela respirava."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O Espírito Santo disse a ele: *quando você se preocupa assim com a sua filha, você está fazendo mal a ela*, porque o diabo percebeu que **esse é o seu ponto fraco**, e vai procurar atingir a menina o tempo todo para atingir você. **Gente má ataca quem você ama.** A menina vivia doente, vivendo de antibiótico, e a cada momento surgia uma coisa nova."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Quando ele conseguiu vencer a ansiedade e descansar no cuidado do Senhor sobre a casa e sobre a filha, **a menina nunca mais ficou doente**."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Onde o inimigo encontra espaço"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O diabo ataca por onde abrimos espaço. Se a sua empresa lhe causa ansiedade, ele ataca os seus negócios; se o seu salário lhe causa ansiedade, ele ataca as suas finanças. Por quê? Para você perder a **paz**, a **alegria**, o **desfrute**, o **prazer** e o **descanso**. E você passa o tempo inteiro em função daquilo."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Todos temos um ponto fraco, mas **fomos chamados para entrar no descanso**. Receba esta palavra: você vai descansar a respeito do seu dinheiro, do seu suprimento, das suas obrigações financeiras, da saúde do corpo e da mente, do futuro dos seus filhos, da sua família, do seu cônjuge, do seu trabalho, da sua empresa, da sua célula e da sua liderança. Seja qual for a área, a vontade de Deus é que você **coloque nas mãos dele** e viva no descanso. É possível, pelo poder do Espírito."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-4",
+      "numero": "4",
+      "titulo": "Ore no Espírito",
+      "sec_eyebrow": "2º Princípio",
+      "referencias": "Isaías 28.11-12 · 1 Coríntios 14.21 · Romanos 8.26-27",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "O segundo princípio é **orar no Espírito**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Isaías 28.11-12",
+          "texto": "Pois por lábios estranhos e por outra língua falará o Senhor a este povo, ao qual disse: Este é o descanso; dai descanso ao cansado; e este é o refrigério; mas não quiseram ouvir."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Este é um texto do Antigo Testamento, e talvez não imaginássemos que falasse de oração em línguas. Mas veja o que Paulo escreve:"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "1 Coríntios 14.21",
+          "texto": "Na lei está escrito: Falarei a este povo por homens de outras línguas e por lábios de outros povos; e nem assim me ouvirão, diz o Senhor."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Esta é uma das maneiras pelas quais Deus traz **descanso**: quando você ora no Espírito, o Senhor diz: *esse é o refrigério*. A oração em línguas deve ser uma **disciplina espiritual** para nós."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O pastor ensina que a oração em línguas é o que recebemos quando somos batizados com o Espírito Santo, e a primeira evidência física inicial desse batismo, registrada em Atos. Não é uma linguagem humana nem natural, e a nossa mente fica infrutífera: não é para entendermos, mas uma linguagem sobrenatural de oração, a maneira como o **Espírito ora através de nós**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Romanos 8.26-27",
+          "texto": "Também o Espírito, semelhantemente, nos assiste em nossa fraqueza; porque não sabemos orar como convém, mas o próprio Espírito intercede por nós sobremaneira com gemidos inexprimíveis. E aquele que sonda os corações sabe qual é a mente do Espírito, porque segundo a vontade de Deus é que ele intercede pelos santos."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Quando oramos no Espírito, oramos a perfeita vontade de Deus."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Quando você não souber como orar por determinada situação, **ore em línguas**. E, quando a ansiedade vier incontrolável, além das suas forças, entre no seu quarto, feche a porta, coloque uma música ungida para ter consciência da presença de Deus e ore em línguas: você vai perceber o **refrigério de Deus** na sua vida. Fica o desafio de colocar este princípio em prática."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-5",
+      "numero": "5",
+      "titulo": "Guarde o Seu Coração",
+      "sec_eyebrow": "3º Princípio",
+      "referencias": "Provérbios 4.20-23 · Lucas 6.45 · 2 Reis 4.8-37",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "O terceiro princípio é **guardar o coração**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Provérbios 4.20-23",
+          "texto": "Filho meu, atende às minhas palavras; aos meus ensinamentos inclina os ouvidos. Não os deixes apartar-se dos teus olhos; guarda-os no mais íntimo do teu coração, porque são vida para quem os acha e saúde para o seu corpo. Sobre tudo o que se deve guardar, guarda o coração, porque dele procedem as fontes da vida."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Primeiro somos exortados a guardar a Palavra: **entesourar** a Palavra de Deus e mantê-la no nosso campo de visão. Depois, o conselho de Salomão: guardar o coração. E como guardamos o coração? **Guardando as nossas palavras.**"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Lucas 6.45",
+          "texto": "O homem bom, do bom tesouro do coração, tira o bem; e o mau, do mau tesouro, tira o mal; porque a boca fala do que está cheio o coração."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Confissões erradas, declarações contrárias às promessas de Deus e confissões negativas produzem **emoções**. As emoções afetam as nossas **vontades**, e ficamos **paralisados**. É assim que o adversário age: lança uma seta na nossa mente, ela cai na nossa alma, afeta as emoções, influencia as vontades — e ficamos paralisados. Por isso precisamos falar sempre de acordo com a Palavra de Deus."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "A mulher sunamita"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Em 2 Reis 4 há um caso muito interessante. Uma mulher rica de **Suném**, casada com um homem generoso, não tinha filhos. Eles observavam que o profeta Eliseu passava sempre por aquela região, e ela teve uma ideia: *por que não construir um quartinho para o profeta descansar sempre que passar por aqui?*"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O profeta, tocado por aquele ato de generosidade, perguntou ao seu servo Geazi como ela poderia ser abençoada. Geazi percebeu que ela não tinha filhos e que provavelmente esse era o anseio do seu coração. Eliseu profetizou que, naquele mesmo ano, ela teria um filho — e ela engravidou e deu à luz. **Ela achou que estava construindo um quarto para o profeta, mas estava construindo o quarto para a sua promessa.**"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Você semeia na obra de Deus? Deus se surpreende de uma forma que você nem imaginava. Muitos aqui estão sentados em cadeiras compradas por alguém. Um dia, alguém que você ama profundamente vai estar sentado em uma delas: você achou que comprava uma cadeira para a igreja, mas lançou uma **semente espiritual**, e algo da parte de Deus está sendo liberado na sua casa."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Quando o menino cresceu, estava trabalhando com o pai no campo e disse: *“Ai, minha cabeça!”* O pai mandou levá-lo à mãe. Ele ficou sentado sobre os joelhos dela até o meio-dia, e morreu. Ela o deitou sobre a cama do homem de Deus, fechou a porta e saiu. Chamou o marido e pediu um moço e uma jumenta para ir ao profeta. O marido perguntou: *“Por que vais a ele hoje? Não é dia de lua nova nem sábado.”* Ela respondeu: *“Não faz mal.”*"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "No original em hebraico, a palavra é **shalom**. Mas a paz no hebraico não é como a nossa: é uma paz muito maior, que envolve toda a vida — paz na saúde, nas finanças, na família, nas guerras, em todas as coisas. Ela estava dizendo: *está tudo bem; a minha casa está em paz.*"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Ela foi ao monte Carmelo, ao encontro do homem de Deus, que a viu de longe e mandou Geazi perguntar: *“Vai tudo bem contigo, com o teu marido e com o menino?”* Ela respondeu: *“Tudo bem.”* No original, de novo: **shalom**. Ela disse que a casa, o marido, a família e o filho estavam em paz — e recusou falar do problema, mesmo ao profeta."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Tem gente que mal conhece a pessoa no ponto de ônibus e já abre a vida inteira. Não é errado falar do problema, mas, se aquela pessoa não pode ajudar nem abençoar nem fazer a diferença, não precisa saber. A sunamita se recusou a falar do problema e disse: *estou em paz.*"
+        },
+        {
+          "tipo": "lista",
+          "itens": [
+            "Como está a sua vida financeira? **Shalom.**",
+            "Como está a sua vida familiar? **Shalom.**",
+            "Como estão os seus negócios? **Shalom.**",
+            "Como está a sua saúde? **Shalom.**",
+            "Como está a sua alma? **Shalom.**"
+          ]
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Não importa qual seja a circunstância: *eu estou em paz. Deus cuida de mim, eu tenho um Deus que me ama, ele me guarda, ele me cerca, ele é uma muralha à minha volta.* Não subestime o poder do shalom de Deus."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Ela estava sentindo profunda angústia, profunda tristeza: o seu filho desejado acabara de morrer. Mas, em vez de falar da angústia, não culpou o marido nem acusou o profeta: levantou-se, foi ao encontro do homem de Deus, abraçou-lhe os pés e disse: *“Pedi eu ao meu senhor algum filho? Não disse eu que não me enganasse?”* O profeta mandou Geazi com o seu bordão, mas ela jurou: *“Tão certo como vive o Senhor e vive a tua alma, não te deixarei.”* Eliseu se levantou e a seguiu. Chegou à casa, entrou, fechou a porta, orou ao Senhor, estendeu-se sobre o menino, e a carne dele aqueceu. O menino espirrou sete vezes e abriu os olhos."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Fale de vitória e não de derrota, de vida e não de morte, de saúde e não de doença: fale de shalom."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Em nenhum momento ela disse que o menino estava morto — e no final recebeu o filho de volta. **Medite nisso.**"
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-6",
+      "numero": "6",
+      "titulo": "Desfrute da Paz",
+      "sec_eyebrow": "4º Princípio",
+      "referencias": "João 20.19-20 · Isaías 53.5",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "O quarto princípio é **desfrutar da paz**. Depois que Jesus ressuscitou:"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "João 20.19-20",
+          "texto": "Ao cair da tarde daquele dia, o primeiro da semana, trancadas as portas da casa onde estavam os discípulos com medo dos judeus, veio Jesus, ficou no meio deles e disse-lhes: Paz seja convosco! Tendo dito isto, mostrou-lhes as mãos e o lado. Alegraram-se, portanto, os discípulos, vendo o Senhor."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O Novo Testamento foi escrito em grego, mas Jesus falava hebraico. O que ele disse, na verdade, foi **shalom**: *shalom seja convosco.*"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Ele mostrou as mãos e o lado. Naquelas mãos e naquele lado traspassado estava o **castigo que nos traz a paz**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Isaías 53.5",
+          "texto": "Mas ele foi traspassado pelas nossas transgressões e moído pelas nossas iniquidades; o castigo que nos traz a paz estava sobre ele, e pelas suas pisaduras fomos sarados."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Houve um castigo que pagou pela sua paz. Houve uma punição que não era dele, era nossa, mas que conquistou a nossa paz. Por isso, independentemente de qualquer coisa, **você tem direito a essa paz**: ela é parte da sua herança."
+        },
+        {
+          "tipo": "callout",
+          "texto": "A vida cristã normal é uma vida em paz."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Levante a mão direita e libere o seu coração: **shalom**. *Não vou viver debaixo de ansiedade. Não vou viver debaixo de medo. Não vou viver debaixo de angústia. Não vou viver debaixo de insegurança. Ele cuida de mim.*"
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-7",
+      "numero": "7",
+      "titulo": "Crie o Hábito de Ouvir a Palavra",
+      "sec_eyebrow": "5º Princípio",
+      "referencias": "Lucas 10.38-42",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "O quinto e último princípio é **criar o hábito de ouvir a Palavra**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Lucas 10.38-40",
+          "texto": "Indo eles de caminho, entrou Jesus num povoado, onde certa mulher, chamada Marta, o hospedou na sua casa. Tinha esta uma irmã, chamada Maria, e esta, assentada aos pés do Senhor, ouvia-lhe os ensinamentos. Marta, porém, andava agitada de um lado para outro, ocupada em muitos serviços; e, aproximando-se, disse: Senhor, não te importas de que minha irmã tenha deixado que eu fique a servir sozinha? Dize-lhe que me ajude."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Marta estava **agitada de um lado para o outro**, ocupada, preocupada, tomada de muitos serviços. A vontade de Deus é que você viva como Maria: **sem agitação interior, sem tumulto na alma, em paz**. Marta fazia aquilo para o Senhor, mas estava agitada. Há pessoas na igreja que vivem agitadas, fazendo coisas para Deus, achando que isso é apropriado."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Marta se queixa a Jesus: *“Senhor, não te importas que a minha irmã me deixe servir sozinha? Tudo sobra para mim. Manda-a me ajudar.”* E o Senhor responde:"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Lucas 10.41-42",
+          "texto": "Respondeu-lhe o Senhor: Marta! Marta! Andas ansiosa e agitada com muitas coisas. Entretanto, pouco é necessário ou mesmo uma só coisa; Maria, pois, escolheu a boa parte, e esta não lhe será tirada."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Quantas mães chamam o filho duas vezes pelo nome, com carinho: *Silvani, Silvani*. Jesus chama a atenção dela assim: *Marta, Marta.* Qual foi a boa parte que Maria escolheu? **Ficar assentada aos pés, ouvindo a Palavra**, ouvindo a verdade do evangelho."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Crie o hábito de ouvir a Palavra: ela também aquieta o coração e a alma."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Hoje somos privilegiados: são muitas as ministrações disponíveis, e em cada série Deus fez algo, enriqueceu, acrescentou, com experiências, milagres e testemunhos. **Ouça de novo, e de novo.** Valorize o fato de estar aqui nesta manhã."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Ouvir a Palavra não é só para aprender e entender: é também para **aquecer o coração e aquietar a alma**, para lembrar de quem você é, do que você possui e do que você pode em Jesus. Uma irmã contou que tinha muita insônia e dificuldade para dormir, e que passou a ouvir as pregações antes de dormir: *“Agora eu durmo que é uma beleza.”* A Palavra de Deus tem poder. Durma em paz, e descanse a sua alma."
+        }
+      ],
+      "anotacoes": []
+    }
+  ],
+  "resumo_final": [
+    {
+      "ponto": "Deus tem cuidado de você mesmo quando você não entende: o final ainda não chegou, e o domingo vem depois da sexta-feira.",
+      "versiculo_ancora": "1 Pedro 5.7"
+    },
+    {
+      "ponto": "O antídoto contra a ansiedade é a entrega: a santa irresponsabilidade, colocando tudo nas mãos de Deus.",
+      "versiculo_ancora": "Filipenses 4.6-7"
+    },
+    {
+      "ponto": "Não mostre ao inimigo o seu ponto fraco: a ansiedade abre espaço para ele atacar quem você ama.",
+      "versiculo_ancora": "1 Pedro 5.8"
+    },
+    {
+      "ponto": "Ore no Espírito: o Espírito intercede conforme a vontade de Deus e traz refrigério.",
+      "versiculo_ancora": "Romanos 8.26-27"
+    },
+    {
+      "ponto": "Guarde o coração guardando as suas palavras: fale de shalom, como a sunamita.",
+      "versiculo_ancora": "Provérbios 4.23"
+    },
+    {
+      "ponto": "Desfrute da paz: o castigo que nos traz a paz estava sobre Cristo, e ela é parte da sua herança.",
+      "versiculo_ancora": "Isaías 53.5"
+    },
+    {
+      "ponto": "Crie o hábito de ouvir a Palavra: escolha a boa parte, como Maria.",
+      "versiculo_ancora": "Lucas 10.42"
+    }
+  ],
+  "resumo_curto": {
+    "frase_tema": "Vença a ansiedade lançando sobre Deus toda a sua responsabilidade: ele tem cuidado de você.",
+    "pontos": [
+      "Deus cuida de você mesmo quando você não entende as circunstâncias: ele é como um pintor que está pintando a sua história, e a sexta-feira da cruz foi seguida do domingo da ressurreição. O antídoto contra a ansiedade é a santa irresponsabilidade: entregar a Deus toda a responsabilidade, porque ele é grande.",
+      "Cinco princípios para viver no descanso. Primeiro, não revele ao inimigo o seu ponto fraco, porque ele ataca quem você ama. Segundo, ore no Espírito, que intercede por nós conforme a vontade de Deus.",
+      "Terceiro, guarde o coração guardando as suas palavras: como a sunamita, fale de shalom, e não do problema. Quarto, desfrute da paz, porque o castigo que nos traz a paz estava sobre Cristo.",
+      "Quinto, crie o hábito de ouvir a Palavra: como Maria, escolha a boa parte, que não lhe será tirada, e deixe a Palavra aquietar o seu coração e a sua alma."
+    ],
+    "versiculo_chave": {
+      "referencia": "1 Pedro 5.7",
+      "texto": "lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós."
+    }
+  },
+  "nota_lacuna": [
+    {
+      "secao_id": "geral",
+      "texto": "Mensagem avulsa (a série Maranata continua em outro momento). Título dado por Carlos: 'Vença a Ansiedade'. Os cinco princípios foram nomeados pelo pastor; os títulos das seções 3 a 7 seguem o que ele disse ('não revele ao inimigo o seu ponto fraco', 'ore no Espírito', 'guarde o seu coração', 'desfrute da paz', 'crie o hábito de ouvir a Palavra'), e o do quinto confere com o slide do telão. Os títulos 'Ele Tem Cuidado de Você' e 'A Santa Irresponsabilidade' (seções 1 e 2) foram escolhidos pelo conteúdo. Transcrição com ruído (ex.: 'Tiago' por 'diabo', 'mata' por 'Marta', 'chalon/chalom' por 'shalom', 'a pouca fala' por 'a boca fala'). Versículos completados em ARA a partir da referência, pois o pastor leu com a congregação com ruído. Referências inferidas pelo contexto: Jeremias 29.11 ('pensamentos de paz'), Mateus 27.46 ('Deus meu, Deus meu, por que me abandonaste'), Apocalipse 22.13 (só a ideia de Alfa e Ômega, sem bloco), Mateus 6.25 e 6.34 (o pastor cita Mateus 6 sem versículos), 1 Pedro 5.8 (lido no começo), Isaías 53.5 ('castigo que nos traz a paz'), 1 Coríntios 14.21, Lucas 10.41-42 (a leitura do pastor é truncada)."
+    },
+    {
+      "secao_id": "bloco-1",
+      "texto": "'Pensamentos de paz' foi ligado a Jeremias 29.11 por inferência; o pastor não cita a referência. O versículo 7 foi lido na primeira pessoa com a congregação ('eu lanço sobre ele toda a minha ansiedade'); o JSON mantém essa leitura no parágrafo."
+    },
+    {
+      "secao_id": "bloco-2",
+      "texto": "A estatística 'o Brasil é um dos países com mais pessoas com ansiedade, segundo a Organização Mundial da Saúde' é do pastor e a transcrição está truncada ('Brasil tenha população em todo o planeta...'); não foi conferida. Quando a transcrição menciona que Jesus repete 'não andeis ansiosos' três vezes, os versículos exatos não foram citados; foram escolhidos Mateus 6.25 e 6.34. A menção ao batismo da manhã foi omitida."
+    },
+    {
+      "secao_id": "bloco-3",
+      "texto": "O testemunho do pai e da filha é contado pelo pastor como de 'um irmão' (transcrição confusa: 'irmão' e 'esposa, não...'); foi mantido como testemunho atribuído ao pastor, sem nome. A afirmação de que a doença da menina cessou quando o pai descansou é do testemunho, não é uma regra bíblica."
+    },
+    {
+      "secao_id": "bloco-4",
+      "texto": "A afirmação de que a oração em línguas é 'a primeira evidência física inicial do batismo com o Espírito Santo' é doutrina do pastor (e de sua tradição), atribuída a ele no texto. Isaías 28.11-12, 1 Coríntios 14.21 e Romanos 8.26-27 foram completados em ARA."
+    },
+    {
+      "secao_id": "bloco-5",
+      "texto": "A narrativa de 2 Reis 4.8-37 foi condensada a partir da leitura do pastor, que cita os versículos com ruído; o texto segue a ordem da leitura e foi reescrito em prosa, não em ARA literal. 'Shalom' no lugar de 'não faz mal' e 'tudo bem' é a explicação do pastor sobre o hebraico (2 Reis 4.23 e 4.26). A passagem sobre as cadeiras compradas por alguém foi mantida como ilustração. O trecho 'Em nenhum momento ela falou que o menino estava morto' é afirmação do pastor, truncada na transcrição."
+    },
+    {
+      "secao_id": "bloco-6",
+      "texto": "O pastor afirma que Jesus falava hebraico (provavelmente aramaico); foi mantido como disse, apenas para dar o sentido de 'shalom'. 'O castigo que nos traz a paz' foi ligado a Isaías 53.5 por inferência; a transcrição a introduz de forma truncada."
+    },
+    {
+      "secao_id": "bloco-7",
+      "texto": "O testemunho da irmã com insônia e a menção ao Spotify da igreja foram resumidos. O aviso do culto das 18h ('Como Interpretar as Circunstâncias da Vida') foi omitido do corpo: é anúncio do dia, não conteúdo da mensagem; se quiser, vira aviso próprio no JSON. Lucas 10.38-42 foi completado em ARA; o pastor lê 38-40 e 41-42 com ruído."
+    }
+  ],
+  "resumo_lider": {
+    "frase_tema": "O antídoto contra a ansiedade é a entrega total: lançar sobre Deus toda a responsabilidade, porque ele tem cuidado de você — e viver no descanso, guardando o coração, orando no Espírito e ouvindo a Palavra.",
+    "pontos": [
+      {
+        "numero": 1,
+        "titulo": "Ele Tem Cuidado de Você",
+        "resumo": "Deus cuida de nós mesmo quando não entendemos as circunstâncias: como um pintor, ele está pintando a nossa história, e um dia tudo fará sentido. Cristo também viveu uma sexta-feira na cruz, mas o domingo chegou. O final ainda não chegou, e Deus tem a palavra final (1 Pedro 5.7).",
+        "frase_chave": "Deus não é obrigado a ficar nos dando as razões de tudo o tempo inteiro."
+      },
+      {
+        "numero": 2,
+        "titulo": "A Santa Irresponsabilidade",
+        "resumo": "Muitos toleram a ansiedade pela crença de que pessoas responsáveis se preocupam. O antídoto é a santa irresponsabilidade: entregar a Deus toda a responsabilidade, porque ele é grande. Jesus repete três vezes “não andeis ansiosos” (Mateus 6), porque a ansiedade interrompe o fluir do favor de Deus; a paz de Deus guarda o coração (Filipenses 4.6-7).",
+        "frase_chave": "Entregue a ele toda a responsabilidade: ele é grande, tem mão grande e pode agarrar muitas coisas."
+      },
+      {
+        "numero": 3,
+        "titulo": "Não Revele ao Inimigo o Seu Ponto Fraco",
+        "resumo": "Não revele ao inimigo o seu ponto fraco: é por onde ele ataca. O diabo ataca quem você ama para atingir você, e a ansiedade abre espaço para isso. Fomos chamados para entrar no descanso em todas as áreas, colocando tudo nas mãos de Deus (1 Pedro 5.8).",
+        "frase_chave": "Quando você mostra ao seu adversário o seu ponto fraco, é ali que ele vai atacar."
+      },
+      {
+        "numero": 4,
+        "titulo": "Ore no Espírito",
+        "resumo": "Orar no Espírito traz descanso e refrigério (Isaías 28.11-12; 1 Coríntios 14.21). Quando não sabemos orar, o Espírito intercede conforme a vontade de Deus (Romanos 8.26-27). Quando a ansiedade vier incontrolável, ore em línguas.",
+        "frase_chave": "Quando oramos no Espírito, oramos a perfeita vontade de Deus."
+      },
+      {
+        "numero": 5,
+        "titulo": "Guarde o Seu Coração",
+        "resumo": "Guardar o coração é guardar as palavras (Provérbios 4.23; Lucas 6.45): confissões negativas produzem emoções, que afetam a vontade e paralisam. A sunamita, em vez de falar do problema, declarou shalom, e recebeu o filho de volta (2 Reis 4).",
+        "frase_chave": "Fale de vitória e não de derrota, de vida e não de morte, de saúde e não de doença: fale de shalom."
+      },
+      {
+        "numero": 6,
+        "titulo": "Desfrute da Paz",
+        "resumo": "A paz é parte da herança: o castigo que nos traz a paz estava sobre Cristo (Isaías 53.5). Jesus ressuscitado disse “shalom” aos discípulos (João 20.19-20). A vida cristã normal é uma vida em paz.",
+        "frase_chave": "A vida cristã normal é uma vida em paz."
+      },
+      {
+        "numero": 7,
+        "titulo": "Crie o Hábito de Ouvir a Palavra",
+        "resumo": "Marta estava agitada em muitos serviços; Maria escolheu a boa parte, ouvir a Palavra (Lucas 10.38-42). Crie o hábito de ouvir a Palavra, não só para aprender, mas para aquietar o coração e a alma.",
+        "frase_chave": "Crie o hábito de ouvir a Palavra: ela também aquieta o coração e a alma."
+      }
+    ],
+    "versiculo_chave": {
+      "referencia": "1 Pedro 5.7",
+      "texto": "lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós."
+    }
+  }
+}

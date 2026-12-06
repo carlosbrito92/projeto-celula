@@ -212,6 +212,36 @@ export const ESTILO_7_MARANATA: Theme = {
   pesoDisplay: 400, // Gloock só existe em 400
 };
 
+// Tema escuro da mensagem avulsa "Vença a Ansiedade" (telão de 6/12/2026:
+// carvão quente, pincelada rosa, numeral framboesa — docs/estilos-pregacao.md
+// § Estilo #8). O framboesa do telão (#de2d57) só dá 3,7:1: fica em
+// `corDecorativa` (numerais), e `accent1` é a versão clareada, legível como texto.
+export const ESTILO_8_VENCA_ANSIEDADE: Theme = {
+  key: 'estilo-8-venca-a-ansiedade',
+  nome: 'Estilo #8 — Vença a Ansiedade',
+  cores: {
+    bg: '#241a1c',
+    surface: '#2d2123',
+    surface2: '#36292b',
+    border: '#4d3b3e',
+    text: '#f7dfe0',
+    muted: '#b99ea1',
+    accent1: '#f27a94', // framboesa clareado (6,4:1); o original fica em corDecorativa
+    accent2: '#ebc5c6', // rosa da pincelada
+    'accent-alert': '#ff6b6b',
+    'accent-dim': '#4a1c28',
+    'tag-bg': '#3d1f27',
+  },
+  corDecorativa: '#de2d57',
+  fonteDisplay: {
+    family: "'Space Mono', ui-monospace, monospace",
+    googleFontsUrl: `${GOOGLE_FONTS_BASE}?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap`,
+  },
+  fonteCorpo: { family: "'Inter', system-ui, sans-serif", googleFontsUrl: '' },
+  fonteMono: { family: "'JetBrains Mono', monospace", googleFontsUrl: '' },
+  pesoDisplay: 700,
+};
+
 export const THEMES: Record<string, Theme> = {
   [PADRAO_MINC.key]: PADRAO_MINC,
   [ESTILO_1_MAIO_SALVACAO.key]: ESTILO_1_MAIO_SALVACAO,
@@ -221,6 +251,7 @@ export const THEMES: Record<string, Theme> = {
   [ESTILO_5B_RELIGIAO_TOXICA.key]: ESTILO_5B_RELIGIAO_TOXICA,
   [ESTILO_6_UMA_VEZ_SALVO.key]: ESTILO_6_UMA_VEZ_SALVO,
   [ESTILO_7_MARANATA.key]: ESTILO_7_MARANATA,
+  [ESTILO_8_VENCA_ANSIEDADE.key]: ESTILO_8_VENCA_ANSIEDADE,
 };
 
 // Mapeamento Série -> tema (docs/estilos-pregacao.md). Séries sem entrada
@@ -247,6 +278,7 @@ const TEMA_OVERRIDE_PARA_CHAVE: Record<string, string> = {
   'Estilo #5b': ESTILO_5B_RELIGIAO_TOXICA.key,
   'Estilo #6': ESTILO_6_UMA_VEZ_SALVO.key,
   'Estilo #7': ESTILO_7_MARANATA.key,
+  'Estilo #8': ESTILO_8_VENCA_ANSIEDADE.key,
 };
 
 /** Séries que já têm tema visual próprio (sugestões no editor do Painel Editorial). */
