@@ -212,25 +212,24 @@ export const ESTILO_7_MARANATA: Theme = {
   pesoDisplay: 400, // Gloock só existe em 400
 };
 
-// Tema escuro da mensagem avulsa "Vença a Ansiedade" (telão de 6/12/2026:
-// carvão quente, pincelada rosa, numeral framboesa — docs/estilos-pregacao.md
-// § Estilo #8). O vermelho (#e10600, escolha de Carlos no lugar do framboesa amostrado do telão) só dá 3,4:1: fica em
-// `corDecorativa` (numerais), e `accent1` é a versão clareada, legível como texto.
+// Tema escuro da mensagem avulsa "Vença a Ansiedade": preto, branco e vermelho
+// (docs/estilos-pregacao.md § Estilo #8). O vermelho #e10600 só dá 3,7:1 sobre o
+// fundo, então fica em `corDecorativa` (filetes) e o destaque de texto é branco.
 export const ESTILO_8_VENCA_ANSIEDADE: Theme = {
   key: 'estilo-8-venca-a-ansiedade',
   nome: 'Estilo #8 — Vença a Ansiedade',
   cores: {
-    bg: '#241a1c',
-    surface: '#2d2123',
-    surface2: '#36292b',
-    border: '#4d3b3e',
-    text: '#f7dfe0',
-    muted: '#b99ea1',
-    accent1: '#f27a94', // framboesa clareado (6,4:1); o original fica em corDecorativa
-    accent2: '#ebc5c6', // rosa da pincelada
-    'accent-alert': '#ff6b6b',
-    'accent-dim': '#4a1c28',
-    'tag-bg': '#3d1f27',
+    bg: '#161313',
+    surface: '#1e1a1a',
+    surface2: '#282323',
+    border: '#3f3838',
+    text: '#f5f2f2',
+    muted: '#aea6a6',
+    accent1: '#ffffff', // destaque em branco; o vermelho fica só nos elementos decorativos
+    accent2: '#d9d3d3',
+    'accent-alert': '#ff5a4d',
+    'accent-dim': '#3d0d0a',
+    'tag-bg': '#2b1210',
   },
   corDecorativa: '#e10600',
   fonteDisplay: {
