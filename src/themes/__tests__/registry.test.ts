@@ -67,6 +67,19 @@ describe('resolveTema', () => {
   });
 });
 
+describe('Estilo #8 — Vença a Ansiedade', () => {
+  it('resolve por tema_override em mensagem avulsa', () => {
+    expect(resolveTema('Avulsa', 'Estilo #8').key).toBe('estilo-8-venca-a-ansiedade');
+  });
+  it('accent1 é legível como texto; o framboesa decorativo fica à parte', () => {
+    const t = THEMES['estilo-8-venca-a-ansiedade'];
+    for (const fundo of ['bg', 'surface', 'surface2'] as const) {
+      expect(contraste(t.cores.accent1, t.cores[fundo])).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(t.corDecorativa).toBe('#de2d57');
+  });
+});
+
 describe('pesoDisplay de cada tema', () => {
   it('é um peso que a fonte de display do tema realmente carrega (evita fallback silencioso de font-family)', () => {
     for (const tema of Object.values(THEMES)) {

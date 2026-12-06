@@ -27,6 +27,12 @@ export interface Theme {
   key: string;
   nome: string;
   cores: Record<CorSlot, string>;
+  /**
+   * Opcional — cor só decorativa/texto grande (numerais), quando a cor da arte
+   * não passa 4,5:1 e `accent1` é a versão clareada para texto (Estilo #8).
+   * Vira `--accent-decor`; ausente, os numerais usam `--accent1`.
+   */
+  corDecorativa?: string;
   fonteDisplay: ThemeFont;
   fonteCorpo: ThemeFont;
   /** Opcional — usado para labels/badges/metadados. Fallback: monoespaçada do sistema. */

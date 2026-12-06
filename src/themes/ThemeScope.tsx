@@ -33,6 +33,7 @@ export function ThemeScope({ tema, children, className, block = true }: ThemeSco
   for (const [chave, valor] of Object.entries(tema.cores)) {
     style[`--${chave}`] = valor;
   }
+  if (tema.corDecorativa) style['--accent-decor'] = tema.corDecorativa;
   // Texto sem cor própria (ex: .headerTitulo, títulos do índice) herdava a cor
   // padrão do color-scheme dark do app — invisível no primeiro tema claro (#7).
   style.color = 'var(--text)';
