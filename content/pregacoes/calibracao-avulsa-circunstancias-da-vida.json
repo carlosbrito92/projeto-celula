@@ -1,0 +1,635 @@
+{
+  "metadados": {
+    "serie": "Avulsa",
+    "capitulo": "",
+    "tema": "Como Discernir as Circunstâncias da Vida",
+    "data": "6 de dezembro de 2026",
+    "pregador": "Pastor Pedro Estrella",
+    "texto_base": "Tiago 1.2-4",
+    "modo_origem": "A",
+    "tema_override": "Estilo #9"
+  },
+  "banner_intro": {
+    "componente_tema": {
+      "variante": "label_box",
+      "dados": {
+        "titulo": "Cinco Circunstâncias",
+        "campos": [
+          {
+            "campo": "1ª circunstância",
+            "valor": "A prova que amadurece"
+          },
+          {
+            "campo": "2ª circunstância",
+            "valor": "A disciplina que corrige"
+          },
+          {
+            "campo": "3ª circunstância",
+            "valor": "A consequência de uma escolha"
+          },
+          {
+            "campo": "4ª circunstância",
+            "valor": "A colheita do que semeamos"
+          },
+          {
+            "campo": "5ª circunstância",
+            "valor": "O ataque que exige resistência"
+          }
+        ]
+      }
+    },
+    "versiculo_ancora": {
+      "referencia": "Tiago 1.2-4",
+      "texto": "Meus irmãos, tende por motivo de toda alegria o passardes por várias provações, sabendo que a provação da vossa fé, uma vez confirmada, produz perseverança. Ora, a perseverança deve ter ação completa, para que sejais perfeitos e íntegros, em nada deficientes."
+    },
+    "frase_sintese": "Nem tudo é ataque, nem tudo é Deus: discernir a circunstância é saber dar a resposta certa a cada uma."
+  },
+  "mapa_pontos": [
+    {
+      "id": "bloco-1",
+      "numero": "1",
+      "titulo": "A Prova Que Amadurece"
+    },
+    {
+      "id": "bloco-2",
+      "numero": "2",
+      "titulo": "A Disciplina Que Corrige"
+    },
+    {
+      "id": "bloco-3",
+      "numero": "3",
+      "titulo": "A Consequência de uma Escolha"
+    },
+    {
+      "id": "bloco-4",
+      "numero": "4",
+      "titulo": "A Colheita do Que Semeamos"
+    },
+    {
+      "id": "bloco-5",
+      "numero": "5",
+      "titulo": "O Ataque Que Exige Resistência"
+    }
+  ],
+  "secoes": [
+    {
+      "id": "bloco-1",
+      "numero": "1",
+      "titulo": "A Prova Que Amadurece",
+      "sec_eyebrow": "1ª Circunstância",
+      "referencias": "Tiago 1.2-4 · Deuteronômio 8.2 · Apocalipse 10.9-10 · Filipenses 4.11-13 · Salmos 34.1",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Como discernir as circunstâncias da vida? Como perceber o que acontece à nossa volta? A Palavra do Senhor nos mostra **cinco circunstâncias** que acontecem com todo crente, e que às vezes confundimos. Às vezes estamos sofrendo um **ataque espiritual** e enxergamos aquilo como obra de Deus. Outras vezes é **Deus agindo, movendo e cooperando** — e, por não discernir, repreendemos e resistimos como se fosse um ataque."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A primeira circunstância começa com uma palavra de que não gostamos muito: **provação**. Mas ela está na Bíblia. Quem escreve é Tiago, **irmão de Jesus na carne**, que certamente conhecia o coração de Cristo, e que, movido pelo Espírito, escreveu uma carta considerada o livro de sabedoria do Novo Testamento."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Tiago 1.2",
+          "texto": "Meus irmãos, tende por motivo de toda alegria o passardes por várias provações,"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Tiago não nos encoraja a ficar felizes por estar numa luta. Ele nos encoraja a **nos alegrar enxergando aquilo em que nos tornaremos** depois da prova, porque, de alguma forma, extraímos das provações um **lucro espiritual**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Tiago 1.3-4",
+          "texto": "sabendo que a provação da vossa fé, uma vez confirmada, produz perseverança. Ora, a perseverança deve ter ação completa, para que sejais perfeitos e íntegros, em nada deficientes."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A provação da fé a torna **mais forte**: você terá uma fé **perseverante**. As provações vêm de Deus ou do diabo? Nós entendemos que Deus nunca nos prova para nos reprovar, mas **para nos aprovar**. A prova é só um teste, e o objetivo dela é nos **promover** quando somos aprovados."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Deus não nos prova para nos reprovar, mas para nos aprovar e nos promover."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Por que precisamos ser provados"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "**Para sermos treinados.** Enquanto somos provados e aprovados, o Espírito nos treina e nos aperfeiçoa. Precisamos aprender a viver bem em toda e qualquer circunstância: quando as coisas chegam na hora e quando chegam atrasadas; quando somos bem tratados e quando somos tratados mal; quando sobra dinheiro e quando sobra mês no fim do salário. Precisamos viver com **gratidão na presença de Deus**, porque ele é a nossa fonte, o nosso provedor, e **há um Deus cuidando de nós**."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A Escritura está cheia de homens provados antes de serem promovidos: **José**, provado por treze anos; **Moisés**, quarenta anos no deserto; **Davi**, perseguido por Saul, fugindo e se escondendo em cavernas e desertos até o dia em que foi aprovado e promovido. O pastor vê um sinal em contraste: Saul foi guardar as jumentas do pai e, de repente, foi levado ao trono, sem passar por prova. **Aqueles que Deus escolhe, Deus prova; aqueles que Deus levanta, Deus testa.** Se você tem sido provado, isso pode ser sinal de que é escolhido."
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "timeline",
+          "dados": {
+            "itens": [
+              {
+                "icon": "1",
+                "titulo": "Provado",
+                "desc": "Deus nos **testa**: o coração, a motivação, a realidade espiritual."
+              },
+              {
+                "icon": "2",
+                "titulo": "Aprovado",
+                "desc": "Damos a **resposta certa** no nível em que estamos."
+              },
+              {
+                "icon": "3",
+                "titulo": "Promovido",
+                "desc": "Ele nos **confia mais** e derrama mais, e nos leva ao próximo nível."
+              },
+              {
+                "icon": "4",
+                "titulo": "Estabelecido",
+                "desc": "Somos **aperfeiçoados** e fixados. E o processo recomeça: provados de novo, no novo nível."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "**Para aprendermos a exercitar a fé.** Passamos a não depender mais da nossa capacidade humana, das nossas emoções ou da força de vontade, e a confiar completamente no que o Senhor prometeu."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "**Para nos humilhar.**"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Deuteronômio 8.2",
+          "texto": "Lembrar-te-ás de todo o caminho pelo qual o Senhor, teu Deus, te guiou no deserto estes quarenta anos, para te humilhar, para te provar, para saber o que estava no teu coração, se guardarias os seus mandamentos ou não."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Qual é o alvo de Deus ao nos humilhar? **Liberar mais favor sobre nós.** O favor de Deus é liberado, multiplicado, na vida de quem tem o coração humilde: ele flui **de cima para baixo**, e quanto mais nos colocamos em posição de receber, mais nos colocamos no lugar do favor. Quando queremos estar por cima, quando queremos nos impor, saímos dessa posição."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "**Para enxergarmos o nosso interior.** Ao sermos provados, vemos o que se passa dentro de nós: intenções, motivações, fragilidades, e se há **realidade espiritual** em nós ou apenas um discurso vazio. Em Apocalipse, João comeu o livro: na boca era doce, mas no estômago ficou amargo."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Apocalipse 10.9-10",
+          "texto": "Fui ao anjo e pedi-lhe que me desse o livrinho. Ele me disse: Toma-o e devora-o; certamente, ele será amargo ao teu estômago, mas na tua boca será doce como mel. Tomei o livrinho da mão do anjo e o devorei; na minha boca, era doce como mel, mas, havendo-o comido, o meu estômago ficou amargo."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "É assim com a Palavra: numa reunião como esta somos tocados, alimentados, encorajados, e o coração arde. Mas, quando saímos por aquela porta, somos **checados** por aquilo que ouvimos. A provação é como fogo, e é ela que gera **realidade espiritual**. Uma coisa é falar sobre fé, conhecer tudo sobre fé e ter livros escritos sobre fé. Outra é falar de algo que se viveu: essa fala tem **peso e autoridade**."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "As provações são como pressões que **manifestam a realidade**. Quando os recursos parecem acabar, aprendemos a depender de Deus; quando a resposta demora, aprendemos a perseverar; quando obedecer custa caro, aprendemos a obedecer; aprendemos a confiar, e a consolar quem passa pelo que já passamos."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Filipenses 4.11-13",
+          "texto": "Digo isto, não por causa da pobreza, porque aprendi a viver contente em toda e qualquer situação. Tanto sei estar humilhado como também ser honrado; de tudo e em todas as circunstâncias, já tenho experiência, tanto de fartura como de fome; assim de abundância como de escassez; tudo posso naquele que me fortalece."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Quando estiver sendo provado, **louve ao Senhor** no meio da provação."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Salmos 34.1",
+          "texto": "Bendirei o Senhor em todo o tempo; o seu louvor estará continuamente na minha boca."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Que a nossa oração seja: *longe de nós toda palavra de murmuração, de queixa e de reclamação; nós nos curvamos diante do Senhor e reconhecemos que ele é bom e que está cuidando de nós.*"
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Favor não é ausência de dor"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Pensamos que ser favorecido é só viver coisas boas o tempo todo, e que quem é favorecido não passa por dores. Não é assim. Uma coisa é passar pela provação **com** o favor de Deus; outra é passar **sem** ele. Passamos por dores, mas temos o Espírito Santo nos ensinando, nos guiando e nos consolando."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Pensamos também que favor é ter o salário multiplicado, ser promovido todo ano. Deus vai nos dar mais, mas **primeiro vai nos provar**. Por quê? Ele quer saber se pode confiar mais a nós: se o dinheiro, o sucesso ou a posição não vão nos destruir. Há quem fique rico e abandone a família; há quem fique conhecido e se encha de si. A primeira riqueza é para provar e **checar a nossa musculatura espiritual**."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Se hoje recebêssemos de uma vez as responsabilidades que Deus vai nos confiar mais adiante, muitos casamentos, negócios e ministérios não resistiriam. A prova que você tem vivido hoje pode ser um **trampolim** que vai impulsioná-lo a outro nível. Mas é preciso valorizar o pouco primeiro: quem é fiel no pouco recebe mais, e esse mais é multiplicado."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O problema é que, muitas vezes, nem percebemos que estamos sendo provados: aquela situação era um teste e nem notamos. Que a nossa oração seja: *Senhor, eu quero ser provado, mas quero ser aprovado também.* Deus está esperando para ver **qual será a nossa resposta**. Surpreenda o céu com um coração cheio de serviço, de unção e de fé."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-2",
+      "numero": "2",
+      "titulo": "A Disciplina Que Corrige",
+      "sec_eyebrow": "2ª Circunstância",
+      "referencias": "Provérbios 3.11-12 · Hebreus 12.5-6 · 1 João 3.8 · Lucas 15.11-24",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "A segunda circunstância é muito famosa: a **disciplina**. Quando somos provados e não respondemos de maneira apropriada, ele nos disciplina."
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "contraste",
+          "dados": {
+            "lado_a": {
+              "label": "Provação",
+              "titulo": "Um teste",
+              "texto": "Serve para **nos aprovar** e nos promover."
+            },
+            "lado_b": {
+              "label": "Disciplina",
+              "titulo": "Uma correção",
+              "texto": "Serve para **corrigir a resposta errada**."
+            }
+          }
+        },
+        {
+          "tipo": "callout",
+          "texto": "Provação é teste; disciplina é correção."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Provérbios 3.11-12",
+          "texto": "Filho meu, não rejeites a disciplina do Senhor, nem te enfades da sua repreensão; porque o Senhor repreende a quem ama, assim como o pai, ao filho a quem quer bem."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Hebreus 12.5-6",
+          "texto": "e já vos esquecestes da exortação que, como a filhos, vos é dirigida: Filho meu, não menosprezes a correção que vem do Senhor, nem desmaies quando por ele és repreendido; porque o Senhor corrige a quem ama e açoita a todo filho a quem recebe."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Se você é amado, você é repreendido. Se você nunca é repreendido pelo Pai, é sinal de que **algo está errado**. Deus não é indiferente a você: ele o ama profundamente e quer que você alcance o lugar que ele preparou. Por isso não vai permitir que você fique empacado, nem enganado por erros malignos. Quando for repreendido, não desanime."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Como um pai corrige"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Pense em um pai saudável: a maneira básica de corrigir um filho é **sentar com ele e ter uma boa conversa**. Bons pais dão verdadeiros sermões aos filhos. Mas não é ridicularizar, diminuir, depreciar ou humilhar. Não é dizer *você não presta, você não aprende nada, você é burro, você é tolo*. Muitos de nós crescemos em ambientes assim, mas o nosso Pai celestial **não nos trata dessa maneira**: ele traz palavras de consolo e de encorajamento."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Quando ele nos corrige, ele nos **edifica e nos constrói**: *isso não combina com a sua natureza, com a sua posição, com a nossa família. Você é meu filho.* Você é nobre, fale como nobre; é rei e sacerdote, ande como tal; é filho, não viva como escravo; é mais do que vencedor, não viva como derrotado."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Deus **não disciplina com pragas, com maldições, com falência, com miséria, nem com vírus**. Essas coisas não têm origem nele: Cristo levou sobre si as nossas doenças e enfermidades. Deus não vai ao baú do inferno pegar essas coisas para colocar em nós e nos ensinar uma lição. Ele já nos deu a sua Palavra e o seu Espírito para isso."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "1 João 3.8",
+          "texto": "Aquele que pratica o pecado procede do diabo, porque o diabo vive pecando desde o princípio. Para isto se manifestou o Filho de Deus: para desfazer as obras do diabo."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "O exemplo do filho pródigo"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O filho pródigo é uma parábola de **filhos**, e não de ímpios. Ele pediu a herança de forma antecipada, o que era extremamente desonroso, como se dissesse ao pai: *quero logo a parte que me cabe*. Gastou tudo dissolutamente e ficou **sozinho, sem amigos**."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Essa é uma das formas de perceber a disciplina. Às vezes você se vê sem ninguém e atribui isso ao maligno. Mas pode ser Deus removendo as amizades que o desviam do propósito, para que você **volte para casa**. Se você tem amigos que o desviam, e eles vão saindo da sua vida, pode ser disciplina."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Outra forma é pelas **portas fechadas**. O filho pródigo não achava emprego e acabou cuidando de porcos: ninguém lhe dava oportunidade, e ele foi obrigado a entrar naquela porta. Portas fechadas também são sinal da disciplina de Deus. Mas nenhuma porta se fecha definitivamente: às vezes ele fecha portas para que você responda a ele onde está. É como o criador de gado, que vai fechando as saídas e as outras possibilidades até o gado seguir o caminho que ele quer. Deus faz assim conosco: fecha portas porque quer que entremos no caminho dele."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Outra forma é pela **fome**. Deus não envia a fome, mas permite que ela venha para que percebamos que há **pão disponível**. Como comer pão se você não tem fome? Um coração satisfeito, acomodado, é como uma rã em água que vai esquentando aos poucos: ela se acostuma e acaba cozida sem perceber. Quem está satisfeito não se preocupa com as coisas do céu nem com os que estão perdidos lá fora. Por isso o Pai permite a fome espiritual: para que caiamos em nós e digamos o que o filho pródigo disse."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Lucas 15.17-18",
+          "texto": "Então, caindo em si, disse: Quantos empregados de meu pai têm pão com fartura, e eu aqui morro de fome! Levantar-me-ei, e irei ter com meu pai, e lhe direi: Pai, pequei contra o céu e diante de ti;"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Isso é disciplina, e ela nos ensina. Quando voltamos à resposta apropriada, somos **disciplinados e aprovados** de novo, porque Deus quer corrigir a resposta."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-3",
+      "numero": "3",
+      "titulo": "A Consequência de uma Escolha",
+      "sec_eyebrow": "3ª Circunstância",
+      "referencias": "2 Samuel 6.1-7 · Salmos 23.4",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Existe uma terceira coisa que acontece na vida: não é prova e nem é disciplina. É a **consequência natural de uma escolha**. Escolhas são como sementes: na medida em que escolhemos e tomamos decisões, semeamos."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Nem toda consequência é castigo de Deus: muitas são apenas a consequência natural da nossa escolha."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Um exemplo está em 2 Samuel 6, no dia em que Davi resolve levar de volta a Jerusalém a **arca da aliança**. A arca, sinal da presença de Deus, tinha ficado cerca de vinte anos na casa de Abinadabe. Uma das primeiras iniciativas de Davi como rei foi trazê-la de volta, porque o coração dele era **pela presença de Deus**."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Mas Davi usou a estratégia dos filisteus: colocou a arca em um **carro de bois**. Era uma boa intenção. Quando a arca ia cair, Uzá estendeu a mão e a segurou."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "2 Samuel 6.6-7",
+          "texto": "Chegando eles à eira de Nacom, estendeu Uzá a mão à arca de Deus e a segurou, porque os bois tropeçaram. Então, a ira do Senhor se acendeu contra Uzá, e Deus o feriu por esta irreverência; e morreu ali junto à arca de Deus."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O que era para ser um dia de glória e de avivamento acabou em morte. Por quê? Deus tinha dado **instruções claras** sobre como a arca deveria ser levada: carregada **apenas por sacerdotes**, nos ombros. Davi ignorou a instrução e imitou a estratégia dos filisteus. Os filisteus não conheciam as instruções divinas, e Deus tolera o tempo de ignorância: ele trata conosco **na medida da luz e da revelação** que temos. Mas, na hora em que Davi imitou o método de quem não tinha a instrução, o resultado foi esse."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Não foi Deus que tirou a vida dele como castigo, nem foi o diabo: foi uma **consequência natural**. Se você mexer na eletricidade sem luva, sem ferramenta apropriada, vai levar um choque. Não foi Deus, não foi o diabo. É como a terceira lei de Newton: toda ação tem uma reação de mesma intensidade e em sentido contrário. Você não pode colocar o dedo na tomada e não querer levar o choque, nem colocar a mão no fogo e não se queimar."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Por isso, cuidado com as escolhas: **você não é livre para escolher as consequências das suas escolhas**. Mas existe uma boa notícia: Deus não nos abandona no meio das consequências."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Salmos 23.4",
+          "texto": "Ainda que eu ande pelo vale da sombra da morte, não temerei mal nenhum, porque tu estás comigo; o teu bordão e o teu cajado me consolam."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Se você resolveu dar uma volta pelo vale da sombra da morte, **ele está com você**: você vai perceber a vara e o cajado. Deus permite que passemos pelas consequências, porque, senão, não crescemos. Você não está sozinho: ele o ama. Você fez a bagunça, ele vem ajudar a arrumar; você quebrou, ele vem restaurar. Deus continua **transformando morte em vida, água em vinho, maldição em bem**."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Ele não nos poupa da experiência da consequência, porque quer que **amadureçamos** e jamais repitamos aquelas escolhas. E se você pensa *eu já fiz, não deveria ter feito*: Deus não vai desistir de você. Ele permite as consequências para o seu bem."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-4",
+      "numero": "4",
+      "titulo": "A Colheita do Que Semeamos",
+      "sec_eyebrow": "4ª Circunstância",
+      "referencias": "2 Samuel 12.9-11 · Gálatas 3.13 · Lucas 6.38 · 2 Coríntios 9.6 · Gálatas 6.6",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "A quarta circunstância é a **semeadura e a colheita**. Davi viveu as duas: teve a consequência natural e teve a colheita. Em 2 Samuel 12, o profeta Natã traz a palavra do Senhor:"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "2 Samuel 12.9",
+          "texto": "Por que, pois, desprezaste a palavra do Senhor, fazendo o que era mau perante ele? A Urias, o heteu, feriste à espada, e a sua mulher tomaste por mulher, depois de o matares com a espada dos filhos de Amom."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "2 Samuel 12.10-11",
+          "texto": "Agora, pois, não se apartará a espada jamais da tua casa, porquanto me desprezaste e tomaste a mulher de Urias, o heteu, para que fosse tua mulher. Assim diz o Senhor: Eis que, da tua própria casa, suscitarei o mal sobre ti e tomarei tuas mulheres, à tua própria vista, e as darei a teu próximo, o qual se deitará com elas à luz deste sol."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Isso já não é apenas consequência natural. Qual é a diferença? Na **consequência natural**, a reação tem a mesma intensidade da ação. Na **semeadura e colheita**, vem uma reação muito maior que a ação. Davi lançou a espada sobre um homem, e agora a espada não sairia mais da sua casa. O nome disso é **colheita**. O outro nome é **maldição**."
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "contraste",
+          "dados": {
+            "lado_a": {
+              "label": "Consequência natural",
+              "titulo": "Ação e reação",
+              "texto": "A reação tem a **mesma intensidade** da ação."
+            },
+            "lado_b": {
+              "label": "Semeadura e colheita",
+              "titulo": "Maldição",
+              "texto": "A reação é **muito maior** que a ação e se prolonga na casa e nas gerações."
+            }
+          }
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Para ilustrar, o pastor diz que, se você rouba um objeto no supermercado, há uma consequência natural. Mas a maldição do ladrão é outra coisa: é uma consequência **desproporcional**, que atinge os seus filhos, que passam a não ter pão, e pode alcançar até a quarta geração."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Davi passou por isso. Mas **nós jamais passaremos**:"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Gálatas 3.13",
+          "texto": "Cristo nos resgatou da maldição da lei, fazendo-se ele próprio maldição em nosso lugar (porque está escrito: Maldito todo aquele que for pendurado em madeiro),"
+        },
+        {
+          "tipo": "callout",
+          "texto": "Não há mais maldição sobre nós."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Toda maldição foi quebrada, e o poder de Deus foi aplicado sobre você. O pastor ensina que isso vale para quem **nasceu de novo**, filho de Deus, enxertado em Cristo; sobre quem ainda não creu, ele não pode afirmar o mesmo. Se na sua família houve maldições que passaram de geração em geração, **elas acabam em você**: Cristo as conquistou por inteiro."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Semeadura e colheita no Novo Testamento"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Mas o Novo Testamento fala de semeadura e colheita? Fala. E é interessante: todas as vezes que o Novo Testamento fala disso, está falando de **finanças**, de **generosidade**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Lucas 6.38",
+          "texto": "Dai, e dar-se-vos-á; boa medida, recalcada, sacudida e transbordante generosamente vos darão; porque com a mesma medida com que tiverdes medido vos medirão também."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "2 Coríntios 9.6",
+          "texto": "E digo isto: aquele que semeia pouco pouco também ceifará; e o que semeia com generosidade com generosidade também ceifará."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Gálatas 6.6",
+          "texto": "Mas aquele que está sendo instruído na palavra faça participante de todas as boas coisas aquele que o instrui."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Pelo fato de você semear na vida de quem o instrui na Palavra, você colherá em abundância. A maldição foi removida: **a semeadura e a colheita permanecem**, e a bênção de Deus permanece na sua vida."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-5",
+      "numero": "5",
+      "titulo": "O Ataque Que Exige Resistência",
+      "sec_eyebrow": "5ª Circunstância",
+      "referencias": "Efésios 6.10-12 · Tiago 4.7 · 2 Coríntios 7.10",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "A quinta circunstância é o **ataque que exige resistência**. Existe um ataque do diabo, e há situações que precisam ser **resistidas espiritualmente**. Muitos têm medo de enxergar o diabo em tudo, mas quem enxerga de menos corre mais risco do que quem enxerga de mais. Precisamos ter uma **perspectiva espiritual** do que nos acontece, um diagnóstico espiritual."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A estratégia da serpente é a **camuflagem**: não ser vista, não ser percebida. Ela não ataca com a mandíbula do leão nem com a velocidade da onça: ela vem de repente. Você pode estar sofrendo um ataque espiritual e não se dar conta, e então não se posiciona espiritualmente, não assume as armas espirituais nem luta a batalha apropriada. O diabo produz **morte, destruição, roubo, opressão**, e nada disso é obra de Deus."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Ele é o tentador, o sedutor: nos seduz e, quando caímos, entra com a **acusação**. É uma forma de nos esmagar, de oprimir, de minar a nossa fé e a nossa autoridade, e vai nos paralisando aos poucos, até que estejamos completamente estagnados. A acusação do diabo, porém, não é a convicção do Espírito Santo: o Espírito nos leva à **tristeza segundo Deus**, que gera arrependimento."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "2 Coríntios 7.10",
+          "texto": "Porque a tristeza segundo Deus produz arrependimento para a salvação, da qual ninguém se arrepende; mas a tristeza do mundo produz morte."
+        },
+        {
+          "tipo": "pergunta",
+          "texto": "Como vou saber que é um ataque?"
+        },
+        {
+          "tipo": "resposta",
+          "texto": "As coisas do nosso adversário **não são difíceis de perceber** nem de detectar. Seu filho vai muito bem na escola e, de repente, muda completamente: começam a aparecer reações que não existiam antes. Seu casamento vai bem, vocês se divertem juntos, e de repente se estabelece uma confusão dentro de casa. Um tumulto no ambiente da sua casa de uma hora para a outra: é preciso **perceber, repreender e resistir**."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Com pessoas, falamos amorosamente; com o maligno, falamos com autoridade, firmeza e convicção."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Com as pessoas, falamos com mansidão e amor. E, quanto menos nos olhamos e mais contemplamos o Filho de Deus, mais somos **transformados**. Com o maligno, é diferente: falamos com **autoridade e firmeza**. Quando você entra em um lugar onde sabe que haverá confusão, repreenda, resista, posicione-se espiritualmente e comande com autoridade."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "**Não estamos em guerra contra pessoas.** A sua guerra não é contra o seu marido, contra a sua esposa, contra a sua sogra, contra o seu vizinho ou contra o seu chefe."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Efésios 6.10-12",
+          "texto": "Quanto ao mais, fortalecei-vos no Senhor e na força do seu poder. Revesti-vos de toda a armadura de Deus, para poderdes ficar firmes contra as ciladas do diabo; porque a nossa luta não é contra o sangue e a carne, mas contra os principados e potestades, contra os dominadores deste mundo tenebroso, contra as forças espirituais do mal, nas regiões celestiais."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A grande tática do diabo é fazer as pessoas **não acreditarem no mundo espiritual**. Mas ele existe e nos rodeia. Também é preciso **treinar**: usar a armadura espiritual e a espada do Espírito."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Tiago 4.7",
+          "texto": "Sujeitai-vos, pois, a Deus; mas resisti ao diabo, e ele fugirá de vós."
+        }
+      ],
+      "anotacoes": []
+    }
+  ],
+  "resumo_final": [
+    {
+      "ponto": "Deus nos prova para nos aprovar e promover: a prova amadurece a fé e gera realidade espiritual.",
+      "versiculo_ancora": "Tiago 1.2-4"
+    },
+    {
+      "ponto": "Provação é teste; disciplina é correção: o Pai disciplina quem ama, mas nunca com pragas ou maldições.",
+      "versiculo_ancora": "Provérbios 3.11-12"
+    },
+    {
+      "ponto": "Nem toda consequência é castigo: é ação e reação, e Deus permanece conosco no meio dela.",
+      "versiculo_ancora": "2 Samuel 6.6-7"
+    },
+    {
+      "ponto": "Semeadura e colheita é reação desproporcional; Cristo nos resgatou da maldição, e a semeadura generosa continua valendo.",
+      "versiculo_ancora": "Gálatas 3.13"
+    },
+    {
+      "ponto": "Existe ataque espiritual que exige resistência: amor com as pessoas, autoridade com o maligno.",
+      "versiculo_ancora": "Tiago 4.7"
+    }
+  ],
+  "resumo_curto": {
+    "frase_tema": "Existem cinco circunstâncias que acontecem com todo crente, e que confundimos: prova, disciplina, consequência, colheita e ataque.",
+    "pontos": [
+      "A prova é um teste: Deus nos prova para nos aprovar e nos promover. Ela treina, humilha, revela o coração e gera realidade espiritual; a resposta é gratidão e louvor, mesmo sem entender.",
+      "A disciplina é a correção da resposta errada. O Pai disciplina quem ama, por meio da Palavra, da remoção de amizades, de portas fechadas e de fome espiritual, como no filho pródigo, e nunca com pragas, doenças ou maldições.",
+      "A consequência de uma escolha é ação e reação, como no caso de Uzá e da arca. A semeadura e a colheita é uma reação desproporcional, como a que Davi viveu; Cristo nos resgatou da maldição, mas a semeadura generosa continua valendo.",
+      "O ataque exige resistência. Ele não é difícil de perceber: é a mudança repentina e o tumulto no filho, no casamento, no ambiente. Com as pessoas, falamos amorosamente; com o maligno, falamos com autoridade e firmeza."
+    ],
+    "versiculo_chave": {
+      "referencia": "Tiago 1.2-4",
+      "texto": "Meus irmãos, tende por motivo de toda alegria o passardes por várias provações, sabendo que a provação da vossa fé, uma vez confirmada, produz perseverança. Ora, a perseverança deve ter ação completa, para que sejais perfeitos e íntegros, em nada deficientes."
+    }
+  },
+  "nota_lacuna": [
+    {
+      "secao_id": "geral",
+      "texto": "Mensagem avulsa, pregada no culto da noite de 6 de dezembro de 2026 (18h). Título e as cinco circunstâncias vêm das anotações de Carlos. Usa o Estilo #9 (aquarela branca com faixas azul, vermelha, verde e rosa) via tema_override. Transcrição com muito ruído e trechos truncados (ex.: 'Libra, cheese, João' = João/Apocalipse; 'hipocalipse'; 'arca' em vários trechos). A transcrição termina no meio de uma frase, sem fechamento: o 'Finalizando' (Efésios 6.10-12 e Tiago 4.7) segue as anotações de Carlos. Versículos completados em ARA a partir da referência. Referências inferidas pelo contexto: Apocalipse 10.9-10 ('doce na boca, amargo no estômago'), Salmos 23.4 ('vara e cajado'), 2 Coríntios 7.10 ('tristeza segundo Deus'), Lucas 15.17-18 e 15.15 (filho pródigo), Lucas 6.38 ('boa medida, recalcada, sacudida'), 2 Coríntios 9.6 e Gálatas 6.6 (semeadura em finanças)."
+    },
+    {
+      "secao_id": "bloco-1",
+      "texto": "O título da 1ª circunstância no slide do telão é 'A prova que amadurece' (foto de Tiago 1.3); nas anotações de Carlos está 'A palavra que amadurece'. Foi usado o título do slide. O 'Tiago 1.3' do slide cita 'sabendo que a provação da vossa fé...'. A afirmação de que 'as provações vêm de Deus' é do pastor; Tiago 1.13 diz que Deus não tenta ninguém para o mal, então vale o líder distinguir 'prova' (teste, para aprovar) de 'tentação'. O pastor entende que Saul não era a escolha de Deus ('eu tenho para mim'): foi mantido como opinião atribuída a ele. Foram omitidas as histórias pessoais do pastor (seminário, início do casamento e igreja com vinte pessoas): a ideia foi trocada por uma versão genérica. O trecho da irmã que 'ficou conhecida' e 'ficou rica' é reconstituído de um trecho truncado."
+    },
+    {
+      "secao_id": "bloco-2",
+      "texto": "A frase 'Deus não disciplina com pragas, maldições, falência, miséria, vírus' e a de que Cristo levou as doenças são afirmações do pastor; Isaías 53.4 e Mateus 8.17 não foram citados. 1 João 3.8 foi lido pelo pastor ('para isto se manifestou o Filho de Deus'). O testemunho de um irmão que veio de uma igreja legalista foi omitido. A 'rã na água morna' é interpretação do trecho truncado ('colocada naquela água morna... é cozinhada'). 'Donos de gado' na transcrição aparece como 'donos de gatos'. As portas fechadas, citadas nas anotações de Carlos na parte final, foram colocadas aqui, onde o pastor as menciona."
+    },
+    {
+      "secao_id": "bloco-3",
+      "texto": "Uzá não é nomeado na transcrição ('Davi... cai morto'); o nome foi acrescentado a partir de 2 Samuel 6. O pastor diz 'livro de Levítico' para a instrução sobre quem carrega a arca; a instrução está em Números 4.15 e 7.9, e 1 Crônicas 15.2 a confirma. A menção a 'três leis de Newton' é do pastor ('terceira lei de Newton: ação e reação'). Um trecho truncado ('você traiu uma mulher') foi omitido."
+    },
+    {
+      "secao_id": "bloco-4",
+      "texto": "A frase de que 'todas as vezes que o Novo Testamento fala de semeadura e colheita é sobre finanças' é generalização do pastor; Gálatas 6.7-8 também é lido como semear no Espírito ou na carne. As referências a 'maldição até a quarta geração' e 'maldição geracional' são ensino do pastor (Êxodo 20.5 não foi citado). A ilustração do roubo no supermercado foi condensada. O trecho 'gente rica' e 'pecado e ação' foi reconstituído."
+    },
+    {
+      "secao_id": "bloco-5",
+      "texto": "'Quanto menos eu me vejo e mais contemplo o filho de Deus, mais eu sou transformado' vem das anotações de Carlos, e a transcrição está truncada; foi mantida como frase do pastor. A passagem sobre a 'serpente' e a camuflagem foi aproveitada do trecho em que o pastor fala do diabo. As menções a 'estratégia', 'armadura' e 'espada do Espírito' foram completadas por Efésios 6.10-17. Trechos finais (pastor falando de uma igreja em São José dos Campos e de seu temperamento) estão truncados e foram omitidos."
+    }
+  ],
+  "resumo_lider": {
+    "frase_tema": "Nem tudo o que acontece é ataque, nem tudo é obra de Deus: discernir as cinco circunstâncias — prova, disciplina, consequência, colheita e ataque — nos ensina a dar a resposta certa a cada uma.",
+    "pontos": [
+      {
+        "numero": 1,
+        "titulo": "A Prova Que Amadurece",
+        "resumo": "A provação é um teste que treina, humilha, revela o interior e gera realidade espiritual: Deus nos prova para nos aprovar e nos promover (Tiago 1.2-4). Favor não é ausência de dor, e nem toda dor é ataque: é preciso responder bem à prova.",
+        "frase_chave": "Deus não nos prova para nos reprovar, mas para nos aprovar e nos promover."
+      },
+      {
+        "numero": 2,
+        "titulo": "A Disciplina Que Corrige",
+        "resumo": "Provação é teste; disciplina é correção da resposta errada. O Pai disciplina quem ama, com palavra, remoção de amizades, portas fechadas e fome espiritual, como no filho pródigo, mas nunca com pragas, doenças ou maldições (Provérbios 3.11-12; Hebreus 12.5-6).",
+        "frase_chave": "Provação é teste; disciplina é correção."
+      },
+      {
+        "numero": 3,
+        "titulo": "A Consequência de uma Escolha",
+        "resumo": "Nem toda consequência é castigo: muitas são só ação e reação, como no caso de Uzá e da arca (2 Samuel 6). Deus não nos poupa da consequência, mas permanece conosco nela e a transforma para o nosso crescimento.",
+        "frase_chave": "Nem toda consequência é castigo de Deus: muitas são apenas a consequência natural da nossa escolha."
+      },
+      {
+        "numero": 4,
+        "titulo": "A Colheita do Que Semeamos",
+        "resumo": "Semeadura e colheita é uma reação desproporcional à ação, como a maldição que Davi viveu (2 Samuel 12.9-11). Cristo nos resgatou da maldição (Gálatas 3.13), e a semeadura generosa continua valendo, principalmente em finanças (Lucas 6.38; 2 Coríntios 9.6).",
+        "frase_chave": "Não há mais maldição sobre nós."
+      },
+      {
+        "numero": 5,
+        "titulo": "O Ataque Que Exige Resistência",
+        "resumo": "Existe ataque espiritual, e ele não é difícil de perceber: é a mudança repentina e o tumulto no filho, no casamento, no ambiente. Com pessoas falamos amorosamente; com o maligno, com autoridade e firmeza (Efésios 6.10-12; Tiago 4.7).",
+        "frase_chave": "Com pessoas, falamos amorosamente; com o maligno, falamos com autoridade, firmeza e convicção."
+      }
+    ],
+    "versiculo_chave": {
+      "referencia": "Tiago 1.2-4",
+      "texto": "Meus irmãos, tende por motivo de toda alegria o passardes por várias provações, sabendo que a provação da vossa fé, uma vez confirmada, produz perseverança. Ora, a perseverança deve ter ação completa, para que sejais perfeitos e íntegros, em nada deficientes."
+    }
+  }
+}
