@@ -76,7 +76,7 @@ describe('Estilo #8 — Vença a Ansiedade', () => {
     for (const fundo of ['bg', 'surface', 'surface2'] as const) {
       expect(contraste(t.cores.accent1, t.cores[fundo])).toBeGreaterThanOrEqual(4.5);
     }
-    expect(t.corDecorativa).toBe('#de2d57');
+    expect(t.corDecorativa).toBe('#e10600');
   });
 });
 

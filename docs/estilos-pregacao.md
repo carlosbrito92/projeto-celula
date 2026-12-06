@@ -429,13 +429,13 @@ Tema escuro. O fundo do app é mais escuro que o do telão (que é textura clara
 | `--border` | `#4d3b3e` | Bordas e separadores |
 | `--text` | `#f7dfe0` | Texto principal — rosa muito claro (amostrado) |
 | `--muted` | `#b99ea1` | Referências, metadados |
-| `--accent1` | `#de2d57` | Vermelho framboesa do numeral — **só decorativo e texto grande** (números, filetes, selo) |
+| `--accent1` | `#e10600` | Vermelho (substitui o framboesa `#DE2D57` amostrado, por pedido de Carlos) — **só decorativo e texto grande** (números, filetes, selo) |
 | `--accent-text` | `#f27a94` | Versão clareada do vermelho, para texto pequeno (referências, rótulos de componente) |
 | `--accent2` | `#ebc5c6` | Rosa da pincelada — destaques, bordas de versículo |
 | `--accent-dim` | `#4a1c28` | Fundos/bordas do acento vermelho |
 | `--tag-bg` | `#3d1f27` | Fundo do badge de série — sólido |
 
-**Contraste** (calculado, WCAG): `--text` 13,4:1 sobre `--bg` e 11,0:1 sobre `--surface2`; `--muted` 6,8:1 e 5,6:1; `--accent-text` 6,4:1 e 5,3:1; `--accent2` 10,8:1 e 8,8:1. `--accent1` dá **3,7:1** sobre `--bg` e **3,1:1** sobre `--surface2`: serve para numeral e título grande (mínimo 3:1), **não** para texto corrido. Sobre branco puro dá 4,5:1.
+**Contraste** (calculado, WCAG): `--text` 13,4:1 sobre `--bg` e 11,0:1 sobre `--surface2`; `--muted` 6,8:1 e 5,6:1; `--accent-text` 6,4:1 e 5,3:1; `--accent2` 10,8:1 e 8,8:1. o vermelho `#e10600` dá **3,4:1** sobre `--bg` e **2,8:1** sobre `--surface2`: serve só para filete e elemento decorativo, **não** para texto.
 
 ### Tipografia
 
@@ -460,7 +460,7 @@ Nenhum componente novo. A primeira mensagem usa `label_box` no header, `analogia
 ### Implementação
 
 - Tema `estilo-8-venca-a-ansiedade`, `tema_override: "Estilo #8"`. Fonte display: **Space Mono** 700 (a família do telão não foi confirmada).
-- O framboesa `#de2d57` (3,7:1) não passa como texto, e o app usa `--accent1` como cor de texto pequeno em dezenas de lugares. Por isso `cores.accent1` é o `#f27a94` (o `--accent-text` acima) e o framboesa original vai em `Theme.corDecorativa` → `--accent-decor`, usado hoje só no filete da seção. Teste em `registry.test.ts` cobre os 4,5:1.
+- O vermelho `#e10600` (3,4:1 sobre `--bg`, 2,8:1 sobre `--surface2`) não passa como texto, e o app usa `--accent1` como cor de texto pequeno em dezenas de lugares. Por isso `cores.accent1` é o `#f27a94` (o `--accent-text` acima) e o framboesa original vai em `Theme.corDecorativa` → `--accent-decor`, usado hoje só no filete da seção. Teste em `registry.test.ts` cobre os 4,5:1.
 - Grão de fundo e pincelada como divisor: não implementados (opcionais no briefing).
 
 

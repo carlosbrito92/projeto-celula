@@ -214,7 +214,7 @@ export const ESTILO_7_MARANATA: Theme = {
 
 // Tema escuro da mensagem avulsa "Vença a Ansiedade" (telão de 6/12/2026:
 // carvão quente, pincelada rosa, numeral framboesa — docs/estilos-pregacao.md
-// § Estilo #8). O framboesa do telão (#de2d57) só dá 3,7:1: fica em
+// § Estilo #8). O vermelho (#e10600, escolha de Carlos no lugar do framboesa amostrado do telão) só dá 3,4:1: fica em
 // `corDecorativa` (numerais), e `accent1` é a versão clareada, legível como texto.
 export const ESTILO_8_VENCA_ANSIEDADE: Theme = {
   key: 'estilo-8-venca-a-ansiedade',
@@ -232,7 +232,7 @@ export const ESTILO_8_VENCA_ANSIEDADE: Theme = {
     'accent-dim': '#4a1c28',
     'tag-bg': '#3d1f27',
   },
-  corDecorativa: '#de2d57',
+  corDecorativa: '#e10600',
   fonteDisplay: {
     family: "'Space Mono', ui-monospace, monospace",
     googleFontsUrl: `${GOOGLE_FONTS_BASE}?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap`,
