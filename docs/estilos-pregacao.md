@@ -415,27 +415,28 @@ Nenhum componente novo. A primeira mensagem usa `label_box` no header (os dois m
 **Origem:** print do telão/painel da igreja no culto de 6 de dezembro de 2026 (slide "5. Crie o hábito de ouvir a Palavra", Lucas 10.42): fundo carvão quente texturizado, pincelada rosa-claro rasgada, numeral em vermelho framboesa, lettering monoespaçado em rosa-claro, com a palavra-chave em negrito. Rodapé do slide: "Uma igreja na cidade, para a cidade — 2026".
 **Uso:** mensagem avulsa *Vença a Ansiedade* (`serie: "Avulsa"`, `tema_override: "Estilo #8"`). Reutilizável em outras mensagens avulsas com a mesma arte.
 
-> **Nota de origem:** o pedido inicial era "preto, branco e vermelho sangue". A arte real do painel ficou diferente: carvão quente, rosa-claro e framboesa. Os valores abaixo vêm de amostragem do print (fundo `#36292B`, texto `#F7DFE0`, numeral `#DE2D57`, pincelada `#EBC5C6`); o fundo do app foi escurecido e os demais tons foram derivados. **Validar no preview real**, como no Estilo #6.
+> **Nota de origem (superada pela paleta abaixo):** o pedido inicial era "preto, branco e vermelho sangue". A arte real do painel ficou diferente: carvão quente, rosa-claro e framboesa. Os valores abaixo vêm de amostragem do print (fundo `#36292B`, texto `#F7DFE0`, numeral `#DE2D57`, pincelada `#EBC5C6`); o fundo do app foi escurecido e os demais tons foram derivados. **Validar no preview real**, como no Estilo #6.
 
 ### Paleta
 
-Tema escuro. O fundo do app é mais escuro que o do telão (que é textura clara em média), para leitura longa.
+Tema escuro em **preto, branco e vermelho** (decisão de Carlos, 2026-12-06: mais simples e neutro, e a mensagem da noite pode ser outro avulso ou a continuação de Maranata). Os tons de grafite têm um traço quente, só para não ficar chapado. O rosa e o framboesa do telão não foram usados.
 
 | Variável | Valor | Origem / Uso |
 |---|---|---|
-| `--bg` | `#241a1c` | Fundo geral — carvão quente, derivado do fundo do telão |
-| `--surface` | `#2d2123` | Header, footer |
-| `--surface2` | `#36292b` | Cards, blocos de versículo, analogia — valor amostrado do telão |
-| `--border` | `#4d3b3e` | Bordas e separadores |
-| `--text` | `#f7dfe0` | Texto principal — rosa muito claro (amostrado) |
-| `--muted` | `#b99ea1` | Referências, metadados |
-| `--accent1` | `#de2d57` | Vermelho framboesa do numeral — **só decorativo e texto grande** (números, filetes, selo) |
-| `--accent-text` | `#f27a94` | Versão clareada do vermelho, para texto pequeno (referências, rótulos de componente) |
-| `--accent2` | `#ebc5c6` | Rosa da pincelada — destaques, bordas de versículo |
-| `--accent-dim` | `#4a1c28` | Fundos/bordas do acento vermelho |
-| `--tag-bg` | `#3d1f27` | Fundo do badge de série — sólido |
+| `--bg` | `#161313` | Fundo geral — preto quente |
+| `--surface` | `#1e1a1a` | Header, footer |
+| `--surface2` | `#282323` | Cards, blocos de versículo, analogia |
+| `--border` | `#3f3838` | Bordas e separadores |
+| `--text` | `#f5f2f2` | Texto principal — branco |
+| `--muted` | `#aea6a6` | Referências, metadados |
+| `--accent1` | `#ffffff` | Destaque de texto (referências, rótulos, números) — branco |
+| `--accent2` | `#d9d3d3` | Branco rebaixado — bordas de versículo |
+| `--accent-alert` | `#ff5a4d` | Erro |
+| `--accent-dim` | `#3d0d0a` | Fundos/bordas do acento vermelho |
+| `--tag-bg` | `#2b1210` | Fundo do badge de série — sólido |
+| `corDecorativa` → `--accent-decor` | `#e10600` | Vermelho, **só decorativo** (filete da seção). Não é cor de texto |
 
-**Contraste** (calculado, WCAG): `--text` 13,4:1 sobre `--bg` e 11,0:1 sobre `--surface2`; `--muted` 6,8:1 e 5,6:1; `--accent-text` 6,4:1 e 5,3:1; `--accent2` 10,8:1 e 8,8:1. `--accent1` dá **3,7:1** sobre `--bg` e **3,1:1** sobre `--surface2`: serve para numeral e título grande (mínimo 3:1), **não** para texto corrido. Sobre branco puro dá 4,5:1.
+**Contraste** (calculado, WCAG): `--text` 16,6:1 sobre `--bg` e 13,9:1 sobre `--surface2`; `--muted` 7,7:1 e 6,5:1; `--accent1` 18,5:1 e 15,5:1; `--accent2` 12,5:1 e 10,5:1. O vermelho `#e10600` dá 3,7:1 e 3,1:1: serve só para filete e elemento decorativo, **não** para texto.
 
 ### Tipografia
 
@@ -453,15 +454,72 @@ Nenhum componente novo. A primeira mensagem usa `label_box` no header, `analogia
 
 ### Decisões editoriais
 
-- O vermelho (`--accent1`) nunca vira cor de texto corrido (mesma regra do Estilo #6).
+- O vermelho (`--accent-decor`) nunca vira cor de texto (mesma regra do Estilo #6); o destaque de texto é branco.
 - Textura de fundo: grão sutil no `body::before`, como o carvão texturizado do telão, em baixa opacidade para não competir com o texto.
 - A pincelada rosa rasgada do telão pode virar divisor entre as seções, se o custo de implementação valer a pena. Não é obrigatória.
 
 ### Implementação
 
 - Tema `estilo-8-venca-a-ansiedade`, `tema_override: "Estilo #8"`. Fonte display: **Space Mono** 700 (a família do telão não foi confirmada).
-- O framboesa `#de2d57` (3,7:1) não passa como texto, e o app usa `--accent1` como cor de texto pequeno em dezenas de lugares. Por isso `cores.accent1` é o `#f27a94` (o `--accent-text` acima) e o framboesa original vai em `Theme.corDecorativa` → `--accent-decor`, usado hoje só no filete da seção. Teste em `registry.test.ts` cobre os 4,5:1.
+- O vermelho `#e10600` não passa como texto, e o app usa `--accent1` como cor de texto pequeno em dezenas de lugares. Por isso `cores.accent1` é branco e o vermelho vai em `Theme.corDecorativa` → `--accent-decor`, usado hoje só no filete da seção. Teste em `registry.test.ts` cobre os 4,5:1.
 - Grão de fundo e pincelada como divisor: não implementados (opcionais no briefing).
+
+
+---
+
+## Tema: Estilo #9 — Como Discernir as Circunstâncias da Vida
+
+**Origem:** pedido de Carlos para a mensagem da noite de 6 de dezembro de 2026 (*Como Discernir as Circunstâncias da Vida*): arte do telão em aquarela sobre fundo branco, com faixas coloridas (azul, vermelho, verde, rosa) e tipografia serifada.
+**Estado: RASCUNHO.** Os hex são **estimados** a partir da descrição da arte, não amostrados. Pelo que aconteceu com o Estilo #8, a foto do telão pode não representar bem as cores: Carlos corrige no preview. Quando houver os hex reais, trocar só a tabela de paleta.
+**Uso:** mensagem avulsa *Como Discernir as Circunstâncias da Vida* (`serie: "Avulsa"`, `tema_override: "Estilo #9"`). O JSON já usa `tema_override: "Estilo #9"`.
+
+### Paleta
+
+Tema **claro**: papel branco quente, texto em azul-petróleo quase preto. As quatro cores das faixas aparecem como acentos e correspondem às cinco circunstâncias (ver decisões editoriais).
+
+| Variável | Valor | Origem / Uso |
+|---|---|---|
+| `--bg` | `#fbfaf7` | Fundo geral, branco quente (papel de aquarela) |
+| `--surface` | `#ffffff` | Header, footer, cards |
+| `--surface2` | `#f3f0ea` | Blocos de versículo, analogia, contraste |
+| `--border` | `#e2ddd3` | Bordas e separadores |
+| `--text` | `#1f2430` | Texto principal |
+| `--muted` | `#5b6070` | Referências, metadados |
+| `--accent1` | `#2a5f9e` | Azul — acento principal: numerais, filetes, botões, badge de série |
+| `--accent-red` | `#b8322a` | Vermelho — rótulos e destaques secundários |
+| `--accent-green` | `#3f7a4f` | Verde — destaques secundários |
+| `--accent-pink` | `#b84a67` | Rosa — destaques secundários |
+| `--accent-dim` | `#e8eef6` | Fundo suave do azul (callout, badge) |
+| `--tag-bg` | `#e8eef6` | Fundo do badge de série |
+
+**Contraste** (calculado, WCAG, sobre `--bg` / `--surface2`): `--text` 14,9:1 / 13,6:1; `--muted` 6,0:1 / 5,5:1; `--accent1` 6,2:1 / 5,7:1; `--accent-red` 5,7:1 / 5,2:1; `--accent-green` 4,9:1 / 4,5:1; `--accent-pink` 4,8:1 / 4,4:1. Todos passam em texto normal sobre `--bg`. Sobre `--surface2`, verde fica no limite (4,5) e rosa em 4,4: usar só em rótulos curtos e em negrito, nunca em texto corrido. Os tons "de aquarela" mais claros (azul `#4a86c5`, rosa `#e07a95`) **não** passam como texto (3,7:1 e 2,7:1): ficam restritos a filetes, faixas e fundos.
+
+### Tipografia
+
+| Função | Família | Pesos |
+|---|---|---|
+| Display (título, numeral das seções, callouts) | serifada, tipo `Playfair Display` (**confirmar a família do telão**) | 500, 700 |
+| Corpo | `Inter` | 400–700 |
+| Rótulos | `JetBrains Mono` | 400, 500 |
+
+Texto corrido em sans (Inter); a serifada vale para títulos, numerais e callouts. Palavra-chave em negrito.
+
+### Componentes e variantes específicas deste tema
+
+Nenhum componente novo. A primeira mensagem usa `label_box` no header, `timeline`, `contraste`, `lista` e `pergunta`/`resposta`.
+
+### Decisões editoriais
+
+- **Faixa de cor por circunstância (opcional):** 1ª azul, 2ª vermelho, 3ª verde, 4ª rosa, 5ª volta ao azul. Só se as faixas do telão seguirem essa ordem (**confirmar**). Se não, usar só `--accent1`.
+- Textura de aquarela: opcional, em baixa opacidade, apenas nas bordas do header e do footer, nunca atrás do texto.
+- Não usar as cores das faixas como fundo de bloco de texto corrido.
+- Variante escura fica como possibilidade futura; não está implementada.
+
+### Implementação
+
+- Tema `estilo-9-circunstancias-da-vida`, `tema_override: "Estilo #9"`. Display Playfair Display 700 (o 500 está carregado, mas `pesoDisplay` é 700).
+- `--accent-red`, `--accent-green` e `--accent-pink` **não** existem no app (os slots de cor são fixos). `accent2` ficou com o vermelho; verde e rosa e a faixa por circunstância não foram implementados.
+- Textura de aquarela não implementada. Hex ainda estimados: validar no preview.
 
 
 ---

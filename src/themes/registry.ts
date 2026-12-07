@@ -212,30 +212,57 @@ export const ESTILO_7_MARANATA: Theme = {
   pesoDisplay: 400, // Gloock só existe em 400
 };
 
-// Tema escuro da mensagem avulsa "Vença a Ansiedade" (telão de 6/12/2026:
-// carvão quente, pincelada rosa, numeral framboesa — docs/estilos-pregacao.md
-// § Estilo #8). O framboesa do telão (#de2d57) só dá 3,7:1: fica em
-// `corDecorativa` (numerais), e `accent1` é a versão clareada, legível como texto.
+// Tema escuro da mensagem avulsa "Vença a Ansiedade": preto, branco e vermelho
+// (docs/estilos-pregacao.md § Estilo #8). O vermelho #e10600 só dá 3,7:1 sobre o
+// fundo, então fica em `corDecorativa` (filetes) e o destaque de texto é branco.
 export const ESTILO_8_VENCA_ANSIEDADE: Theme = {
   key: 'estilo-8-venca-a-ansiedade',
   nome: 'Estilo #8 — Vença a Ansiedade',
   cores: {
-    bg: '#241a1c',
-    surface: '#2d2123',
-    surface2: '#36292b',
-    border: '#4d3b3e',
-    text: '#f7dfe0',
-    muted: '#b99ea1',
-    accent1: '#f27a94', // framboesa clareado (6,4:1); o original fica em corDecorativa
-    accent2: '#ebc5c6', // rosa da pincelada
-    'accent-alert': '#ff6b6b',
-    'accent-dim': '#4a1c28',
-    'tag-bg': '#3d1f27',
+    bg: '#161313',
+    surface: '#1e1a1a',
+    surface2: '#282323',
+    border: '#3f3838',
+    text: '#f5f2f2',
+    muted: '#aea6a6',
+    accent1: '#ffffff', // destaque em branco; o vermelho fica só nos elementos decorativos
+    accent2: '#d9d3d3',
+    'accent-alert': '#ff5a4d',
+    'accent-dim': '#3d0d0a',
+    'tag-bg': '#2b1210',
   },
-  corDecorativa: '#de2d57',
+  corDecorativa: '#e10600',
   fonteDisplay: {
     family: "'Space Mono', ui-monospace, monospace",
     googleFontsUrl: `${GOOGLE_FONTS_BASE}?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap`,
+  },
+  fonteCorpo: { family: "'Inter', system-ui, sans-serif", googleFontsUrl: '' },
+  fonteMono: { family: "'JetBrains Mono', monospace", googleFontsUrl: '' },
+  pesoDisplay: 700,
+};
+
+// Tema claro da mensagem avulsa "Como Discernir as Circunstâncias da Vida":
+// aquarela sobre papel branco, azul como acento (docs/estilos-pregacao.md
+// § Estilo #9). RASCUNHO: hex estimados da descrição da arte, não amostrados.
+export const ESTILO_9_CIRCUNSTANCIAS: Theme = {
+  key: 'estilo-9-circunstancias-da-vida',
+  nome: 'Estilo #9 — Circunstâncias da Vida',
+  cores: {
+    bg: '#fbfaf7',
+    surface: '#ffffff',
+    surface2: '#f3f0ea',
+    border: '#e2ddd3',
+    text: '#1f2430',
+    muted: '#5b6070',
+    accent1: '#2a5f9e',
+    accent2: '#b8322a', // vermelho da faixa, para rótulos secundários
+    'accent-alert': '#b8322a',
+    'accent-dim': '#e8eef6',
+    'tag-bg': '#e8eef6',
+  },
+  fonteDisplay: {
+    family: "'Playfair Display', Georgia, serif",
+    googleFontsUrl: `${GOOGLE_FONTS_BASE}?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap`,
   },
   fonteCorpo: { family: "'Inter', system-ui, sans-serif", googleFontsUrl: '' },
   fonteMono: { family: "'JetBrains Mono', monospace", googleFontsUrl: '' },
@@ -252,6 +279,7 @@ export const THEMES: Record<string, Theme> = {
   [ESTILO_6_UMA_VEZ_SALVO.key]: ESTILO_6_UMA_VEZ_SALVO,
   [ESTILO_7_MARANATA.key]: ESTILO_7_MARANATA,
   [ESTILO_8_VENCA_ANSIEDADE.key]: ESTILO_8_VENCA_ANSIEDADE,
+  [ESTILO_9_CIRCUNSTANCIAS.key]: ESTILO_9_CIRCUNSTANCIAS,
 };
 
 // Mapeamento Série -> tema (docs/estilos-pregacao.md). Séries sem entrada
@@ -279,6 +307,7 @@ const TEMA_OVERRIDE_PARA_CHAVE: Record<string, string> = {
   'Estilo #6': ESTILO_6_UMA_VEZ_SALVO.key,
   'Estilo #7': ESTILO_7_MARANATA.key,
   'Estilo #8': ESTILO_8_VENCA_ANSIEDADE.key,
+  'Estilo #9': ESTILO_9_CIRCUNSTANCIAS.key,
 };
 
 /** Séries que já têm tema visual próprio (sugestões no editor do Painel Editorial). */
