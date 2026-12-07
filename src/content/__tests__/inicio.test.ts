@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capituloCurto, daSerie, dataCurta, montarInicio, pregadorCurto, seriesDoFiltro } from '../inicio';
+import { capituloCurto, daSerie, dataCurta, montarInicio, pregadorCurto, seriesDoFiltro, tituloDoDia } from '../inicio';
 import { ordenarPregacoes } from '../usePregacoes';
 import type { PregacaoRow } from '../types';
 
@@ -21,18 +21,75 @@ const lista = ordenarPregacoes([
 describe('montarInicio', () => {
   const inicio = montarInicio(lista);
 
-  it('destaque é a mais recente', () => {
-    expect(inicio.destaque?.id).toBe('maranata-1');
+  it('destaque é a mais recente, e o dia dela é a data do bloco', () => {
+    expect(inicio.destaques.map((x) => x.id)).toEqual(['maranata-1']);
+    expect(inicio.dia).toBe('2026-11-08');
   });
 
-  it('séries com 2+ mensagens viram faixa, pela mais recente, com capítulos em ordem de leitura', () => {
-    expect(inicio.series.map((s) => s.nome)).toEqual(['Uma Vez Salvo', 'Religião Tóxica']);
-    expect(inicio.series[0].itens.map((x) => x.id)).toEqual(['salvo-1', 'salvo-2']);
-    expect(inicio.series[1].itens.map((x) => x.id)).toEqual(['toxica-1', 'toxica-2']);
+  it('faixas: séries com 2+ mensagens (capítulos em ordem) e avulsas, na ordem da mensagem mais nova de cada uma', () => {
+    expect(inicio.faixas.map((f) => f.nome)).toEqual(['Mensagens avulsas', 'Uma Vez Salvo', 'Religião Tóxica']);
+    const salvo = inicio.faixas.find((f) => f.nome === 'Uma Vez Salvo');
+    expect(salvo?.itens.map((x) => x.id)).toEqual(['salvo-1', 'salvo-2']);
+    expect(salvo?.avulsas).toBeFalsy();
   });
 
-  it('o resto vai para "Outras", sem repetir o destaque', () => {
-    expect(inicio.outras.map((x) => x.id)).toEqual(['escola', 'avulsa', 'avulsa-sem-data']);
+  it('avulsas reúne avulsas e séries de uma mensagem só, da mais nova para a mais antiga, sem repetir o destaque', () => {
+    const avulsas = inicio.faixas.find((f) => f.avulsas);
+    expect(avulsas?.itens.map((x) => x.id)).toEqual(['escola', 'avulsa', 'avulsa-sem-data']);
+  });
+
+  it('sem avulsas sobrando, a faixa de avulsas não existe', () => {
+    const so = montarInicio(ordenarPregacoes([p('m1', 'Maranata', '2026-11-08'), p('m2', 'Maranata', '2026-11-15')]));
+    expect(so.faixas.map((f) => f.nome)).toEqual(['Maranata']);
+  });
+});
+
+describe('montarInicio com várias mensagens no mesmo dia', () => {
+  const dia = ordenarPregacoes([
+    p('noite', 'Avulsa', '2026-12-06T00:00:00.000Z'),
+    p('manha', 'Avulsa', '2026-12-06T00:00:00.000Z'),
+    p('maranata-1', 'Maranata', '2026-11-08T00:00:00.000Z'),
+    p('avulsa-antiga', 'Avulsa', '2026-04-21T00:00:00.000Z'),
+  ]);
+
+  it('todas as mensagens do dia mais recente viram destaque, e só elas', () => {
+    const inicio = montarInicio(dia);
+    expect(inicio.destaques.map((x) => x.id)).toEqual(['noite', 'manha']);
+    expect(inicio.dia).toBe('2026-12-06');
+    expect(inicio.faixas.flatMap((f) => f.itens.map((x) => x.id))).toEqual(['maranata-1', 'avulsa-antiga']);
+  });
+
+  it('mesma data com horários diferentes no timestamp conta como o mesmo dia', () => {
+    const inicio = montarInicio(
+      ordenarPregacoes([p('a', 'Avulsa', '2026-12-06T03:00:00.000Z'), p('b', 'Avulsa', '2026-12-06')]),
+    );
+    expect(inicio.destaques).toHaveLength(2);
+  });
+
+  it('no máximo 3 destaques: o que passar disso cai nas faixas', () => {
+    const cinco = ordenarPregacoes(['a', 'b', 'c', 'd'].map((id) => p(id, 'Avulsa', '2026-12-06')));
+    const inicio = montarInicio(cinco);
+    expect(inicio.destaques).toHaveLength(3);
+    expect(inicio.faixas.flatMap((f) => f.itens.map((x) => x.id))).toEqual(['d']);
+  });
+
+  it('sem data na mais recente, só ela é destaque e não há dia', () => {
+    const inicio = montarInicio([p('sem-data', 'Avulsa', null), p('outra-sem-data', 'Avulsa', null)]);
+    expect(inicio.destaques.map((x) => x.id)).toEqual(['sem-data']);
+    expect(inicio.dia).toBeNull();
+  });
+
+  it('lista vazia não quebra', () => {
+    expect(montarInicio([])).toEqual({ destaques: [], dia: null, faixas: [] });
+  });
+});
+
+describe('tituloDoDia', () => {
+  it('dia da semana e data por extenso; ano só quando não é o corrente', () => {
+    const hoje = new Date('2026-12-07T12:00:00Z');
+    expect(tituloDoDia('2026-12-06', hoje)).toBe('Domingo, 6 de dezembro');
+    expect(tituloDoDia('2026-11-08T00:00:00.000Z', hoje)).toBe('Domingo, 8 de novembro');
+    expect(tituloDoDia('2025-09-28', hoje)).toBe('Domingo, 28 de setembro de 2025');
   });
 });
 

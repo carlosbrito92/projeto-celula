@@ -149,6 +149,21 @@
   min-width: 0;
 }
 
+/* O título do bloco é a data ("Domingo, 6 de dezembro"): vale mais que a etiqueta mono de antes. */
+.tituloDia {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.destaques {
+  display: grid;
+  gap: 16px;
+}
+
 .secao {
   display: flex;
   flex-direction: column;
@@ -343,6 +358,10 @@
   .topo {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     align-items: start;
+  }
+
+  .destaquesVarios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .trilho {
