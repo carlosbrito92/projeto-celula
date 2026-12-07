@@ -10,9 +10,10 @@ import {
   pregadorCurto,
   SERIE_AVULSA,
   seriesDoFiltro,
+  tituloDoDia,
   type Serie,
 } from '../../content/inicio';
-import { lerUltimaLeitura, marcarRetomar, PROGRESSO_LIDO } from '../../content/ultimaLeitura';
+import { lerUltimaLeitura, marcarRetomar, PROGRESSO_LIDO, type UltimaLeitura } from '../../content/ultimaLeitura';
 import type { PregacaoRow } from '../../content/types';
 import { SermonCard } from './SermonCard';
 import { Link } from '../../router/Router';
@@ -20,9 +21,10 @@ import { Icon } from '../../icons/Icon';
 import { EsqueletoBiblioteca } from '../esqueleto/Esqueleto';
 import styles from './Library.module.css';
 
-// Página inicial (rework 2026-11-12, mock aprovado por Carlos): destaque com o
-// tema completo da série, "Continuar lendo", séries agrupadas com os capítulos
-// em ordem e "Outras mensagens". Fora do destaque, os cards usam uma
+// Página inicial (rework 2026-11-12, mock aprovado por Carlos; destaque por dia
+// e faixa de avulsas em 2026-12-07): as mensagens do dia mais recente juntas, com
+// o tema completo de cada uma; "Continuar lendo"; séries com os capítulos em
+// ordem; e uma faixa de mensagens avulsas. Fora do destaque, os cards usam uma
 // tipografia só; o tema de cada série aparece só na faixa de cor.
 
 const cor = (c: string) => ({ '--cor': c }) as CSSProperties;
@@ -35,11 +37,13 @@ function nomeSerie(serie: string): string {
   return serie === SERIE_AVULSA ? 'Avulsas' : serie;
 }
 
-function CardSerie({ p, corSerie }: { p: PregacaoRow; corSerie: string }) {
+function CardSerie({ p, corSerie, comSerie = false }: { p: PregacaoRow; corSerie: string; comSerie?: boolean }) {
+  const serie = comSerie && p.serie && p.serie !== SERIE_AVULSA ? p.serie : null;
+  const rotulo = [serie, capituloCurto(p)].filter(Boolean).join(' · ');
   return (
     <Link to={`/pregacoes/${p.id}`} className={styles.cardSerie}>
       <span className={styles.faixa} style={cor(corSerie)} aria-hidden="true" />
-      {capituloCurto(p) && <span className={styles.rotulo}>{capituloCurto(p)}</span>}
+      {rotulo && <span className={styles.rotulo}>{rotulo}</span>}
       <span className={styles.cardTitulo}>{p.tema}</span>
       <span className={styles.meta}>{meta(p)}</span>
     </Link>
@@ -65,29 +69,37 @@ function Linha({ p, comSerie = true }: { p: PregacaoRow; comSerie?: boolean }) {
 function FaixaSerie({ serie, verTodas }: { serie: Serie; verTodas: () => void }) {
   // aria-labelledby é lista de ids separada por espaço: o nome da série não pode ir cru.
   const idTitulo = `serie-${serie.nome.normalize('NFD').replace(/[^A-Za-z0-9]+/g, '-')}`;
+  // Faixa de avulsas: cada card tem a cor do próprio tema; sem "ver todas" (o chip "Avulsa" não cobre as séries de uma mensagem só).
+  const avulsas = serie.avulsas === true;
   return (
     <section className={styles.secao} aria-labelledby={idTitulo}>
       <div className={styles.secaoTopo}>
         <h2 id={idTitulo} className={styles.secaoTitulo}>
           {serie.nome}
         </h2>
-        <button type="button" className={styles.verTodas} onClick={verTodas}>
-          {serie.itens.length} mensagens →
-        </button>
+        {!avulsas && (
+          <button type="button" className={styles.verTodas} onClick={verTodas}>
+            {serie.itens.length} mensagens →
+          </button>
+        )}
       </div>
       <div className={styles.trilho}>
         {serie.itens.map((p) => (
-          <CardSerie key={p.id} p={p} corSerie={serie.cor} />
+          <CardSerie key={p.id} p={p} corSerie={avulsas ? corDaPregacao(p) : serie.cor} comSerie={avulsas} />
         ))}
       </div>
     </section>
   );
 }
 
-function ContinuarLendo({ pregacoes }: { pregacoes: PregacaoRow[] }) {
+/** A leitura em andamento neste aparelho, se ainda existe e não terminou. */
+function useLeituraEmAndamento(pregacoes: PregacaoRow[] | null): { ultima: UltimaLeitura; p: PregacaoRow } | null {
   const ultima = useMemo(() => lerUltimaLeitura(), []);
-  const p = ultima && ultima.progresso < PROGRESSO_LIDO ? pregacoes.find((x) => x.id === ultima.id) : undefined;
-  if (!ultima || !p) return null;
+  const p = ultima && ultima.progresso < PROGRESSO_LIDO ? pregacoes?.find((x) => x.id === ultima.id) : undefined;
+  return ultima && p ? { ultima, p } : null;
+}
+
+function ContinuarLendo({ p, ultima }: { p: PregacaoRow; ultima: UltimaLeitura }) {
   const cap = capituloCurto(p);
   const serie = p.serie && p.serie !== SERIE_AVULSA ? p.serie : null;
   return (
@@ -126,6 +138,7 @@ export function Library() {
 
   const filtros = useMemo(() => (pregacoes ? seriesDoFiltro(pregacoes) : []), [pregacoes]);
   const inicio = useMemo(() => (pregacoes ? montarInicio(pregacoes) : null), [pregacoes]);
+  const emAndamento = useLeituraEmAndamento(pregacoes);
 
   const escolherSerie = (s: string | null) => {
     setSerie(s);
@@ -166,31 +179,35 @@ export function Library() {
       corpo = (
         <>
           <div className={styles.topo}>
-            {inicio.destaque && (
+            {inicio.destaques.length > 0 && (
               <section className={styles.destaque} aria-labelledby="mais-recente">
-                <h2 id="mais-recente" className={styles.sobretitulo}>
-                  Mais recente
+                <h2 id="mais-recente" className={styles.tituloDia}>
+                  {inicio.dia ? tituloDoDia(inicio.dia) : 'Mais recente'}
                 </h2>
-                <SermonCard pregacao={inicio.destaque} destaque />
+                <div className={`${styles.destaques} ${inicio.destaques.length > 1 ? styles.destaquesVarios : ''}`}>
+                  {inicio.destaques.map((p) => {
+                    const lendo = emAndamento?.p.id === p.id ? emAndamento.ultima : null;
+                    return (
+                      <SermonCard
+                        key={p.id}
+                        pregacao={p}
+                        destaque
+                        resumida={inicio.destaques.length > 1}
+                        progresso={lendo ? { valor: lendo.progresso, ponto: lendo.ponto, total: lendo.totalPontos } : undefined}
+                        aoAbrir={lendo ? () => marcarRetomar(p.id) : undefined}
+                      />
+                    );
+                  })}
+                </div>
               </section>
             )}
-            <ContinuarLendo pregacoes={pregacoes} />
+            {emAndamento && !inicio.destaques.some((d) => d.id === emAndamento.p.id) && (
+              <ContinuarLendo p={emAndamento.p} ultima={emAndamento.ultima} />
+            )}
           </div>
-          {inicio.series.map((s) => (
-            <FaixaSerie key={s.nome} serie={s} verTodas={() => escolherSerie(s.nome)} />
+          {inicio.faixas.map((f) => (
+            <FaixaSerie key={f.nome} serie={f} verTodas={() => escolherSerie(f.nome)} />
           ))}
-          {inicio.outras.length > 0 && (
-            <section className={styles.secao} aria-labelledby="outras-mensagens">
-              <h2 id="outras-mensagens" className={styles.secaoTitulo}>
-                Outras mensagens
-              </h2>
-              <div className={styles.lista}>
-                {inicio.outras.map((p) => (
-                  <Linha key={p.id} p={p} />
-                ))}
-              </div>
-            </section>
-          )}
         </>
       );
     }

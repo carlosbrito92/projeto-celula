@@ -58,6 +58,7 @@ Também entregue nesta fase, fora do checklist original: router mínimo próprio
 - [x] Série Maranata, cap. 1 ("A Volta de Jesus", Pastor Pedro Estrella, 8/11/2026) calibrada pelo terminal + tema novo **Estilo #7 — Maranata**, o primeiro tema claro (`estilos-pregacao.md`). `ThemeScope` passou a definir `color: var(--text)`.
 - [x] Mensagem avulsa "Vença a Ansiedade" (6/12/2026, Pastor Pedro Estrella) calibrada + tema novo **Estilo #8** (`estilos-pregacao.md`). Pendente: validar cores e fonte no preview real; o seed pós-merge é automático.
 - [x] Mensagem avulsa "Como Discernir as Circunstâncias da Vida" (6/12/2026, culto da noite) calibrada + tema **Estilo #9**, claro e em rascunho (`estilos-pregacao.md`). Pendente: hex reais e fonte do telão.
+- [x] Página inicial: destaque por dia (várias mensagens do mesmo dia juntas), progresso de leitura dentro do card e faixa "Mensagens avulsas" no lugar de "Outras mensagens" (`CLAUDE.md`, 2026-12-07).
 - [x] Página inicial nova (2026-11-12): destaque, continuar lendo, séries agrupadas com capítulos em ordem, filtro por série, grade no PC. Mock aprovado por Carlos antes do código.
 
 ## Fase 3 — Módulo de Quebra-gelos + Utilitários (concluída)

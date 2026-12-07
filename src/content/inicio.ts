@@ -13,12 +13,26 @@ export interface Serie {
   cor: string;
   /** Capítulos em ordem de leitura (data asc; sem data por último). */
   itens: PregacaoRow[];
+  /** Faixa das mensagens soltas (avulsas e séries de uma mensagem só), da mais nova para a mais antiga. */
+  avulsas?: true;
 }
 
 export interface Inicio {
-  destaque: PregacaoRow | null;
-  series: Serie[];
-  outras: PregacaoRow[];
+  /** Mensagens do dia mais recente (até 3). Com uma só, é o "mais recente" de sempre. */
+  destaques: PregacaoRow[];
+  /** "YYYY-MM-DD" do dia dos destaques; null quando a mais recente não tem data. */
+  dia: string | null;
+  /** Faixas abaixo do destaque, na ordem da mensagem mais nova de cada uma. */
+  faixas: Serie[];
+}
+
+export const NOME_AVULSAS = 'Mensagens avulsas';
+const MAX_DESTAQUES = 3;
+
+/** "2026-12-06T03:00:00.000Z" ou "2026-12-06" -> "2026-12-06"; sem data válida, null. */
+function diaDe(iso: string | null | undefined): string | null {
+  const m = iso ? /^(\d{4}-\d{2}-\d{2})(?:$|T)/.exec(iso) : null;
+  return m ? m[1] : null;
 }
 
 export function corDaPregacao(p: PregacaoRow): string {
@@ -44,12 +58,44 @@ export function agruparPorSerie(pregacoes: PregacaoRow[]): Serie[] {
   return [...grupos.entries()].map(([nome, itens]) => ({ nome, cor: corDaPregacao(itens[0]), itens: emOrdemDeLeitura(itens) }));
 }
 
-/** Séries com 2+ mensagens viram faixa; o resto (avulsas e séries de uma mensagem só) vai para "Outras". */
+/**
+ * Destaque = todas as mensagens do dia mais recente (duas avulsas no mesmo domingo
+ * não disputam o lugar). Abaixo: uma faixa por série com 2+ mensagens e uma de
+ * mensagens avulsas, ordenadas pela mensagem mais nova de cada uma.
+ */
 export function montarInicio(pregacoes: PregacaoRow[]): Inicio {
-  const [destaque = null, ...resto] = pregacoes;
+  const dia = diaDe(pregacoes[0]?.data);
+  const destaques = dia
+    ? pregacoes.filter((p) => diaDe(p.data) === dia).slice(0, MAX_DESTAQUES)
+    : pregacoes.slice(0, 1);
+  const idsDestaque = new Set(destaques.map((p) => p.id));
+
   const series = agruparPorSerie(pregacoes).filter((s) => s.itens.length >= 2);
-  const emFaixa = new Set(series.flatMap((s) => s.itens.map((p) => p.id)));
-  return { destaque, series, outras: resto.filter((p) => !emFaixa.has(p.id)) };
+  const idsEmSerie = new Set(series.flatMap((s) => s.itens.map((p) => p.id)));
+  const soltas = pregacoes.filter((p) => !idsDestaque.has(p.id) && !idsEmSerie.has(p.id));
+
+  const posicao = (p: PregacaoRow) => pregacoes.indexOf(p);
+  const faixas = [
+    ...series.map((s) => ({ faixa: s, pos: Math.min(...s.itens.map(posicao)) })),
+    ...(soltas.length > 0
+      ? [{ faixa: { nome: NOME_AVULSAS, cor: corDaPregacao(soltas[0]), itens: soltas, avulsas: true as const }, pos: posicao(soltas[0]) }]
+      : []),
+  ]
+    .sort((a, b) => a.pos - b.pos)
+    .map((x) => x.faixa);
+
+  return { destaques, dia: dia && destaques.length > 0 ? dia : null, faixas };
+}
+
+const DIAS_SEMANA = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+const MESES_EXTENSO = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+/** "2026-12-06" (ou timestamp) -> "Domingo, 6 de dezembro" (com o ano só quando não é o corrente). */
+export function tituloDoDia(dia: string, hoje: Date = new Date()): string {
+  const [ano, mes, d] = (diaDe(dia) ?? dia).split('-').map(Number);
+  const semana = DIAS_SEMANA[new Date(Date.UTC(ano, mes - 1, d)).getUTCDay()];
+  const sufixo = ano === hoje.getFullYear() ? '' : ` de ${ano}`;
+  return `${semana}, ${d} de ${MESES_EXTENSO[mes - 1]}${sufixo}`;
 }
 
 /** Nomes para os chips de filtro: séries por recência, "Avulsa" por último se existir. */
