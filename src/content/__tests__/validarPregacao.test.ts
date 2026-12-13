@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validarPregacao } from '../validarPregacao';
+import { DIAGRAMA_SVG_MAX, validarPregacao } from '../validarPregacao';
 
 const minima = () => ({
   metadados: { serie: 'Igrejar', tema: 'Uma Igreja de Joelhos', data: '26 de julho de 2026' },
@@ -141,6 +141,46 @@ describe('validarPregacao', () => {
 
     it.each(casos)('%s é válido', (arquivo, dado) => {
       expect(caminhos(validarPregacao(dado))).toEqual(PENDENCIAS_CONHECIDAS[arquivo] ?? []);
+    });
+  });
+
+  describe('bloco diagrama', () => {
+    const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200"><defs><clipPath id="c"><rect width="10" height="10"/></clipPath></defs><g clip-path="url(#c)"><rect width="400" height="200" fill="#222"/><text x="10" y="20" textLength="100" lengthAdjust="spacingAndGlyphs">PAINEL</text></g></svg>';
+    const comDiagrama = (extra: Record<string, unknown> = {}) => {
+      const p = minima();
+      (p.secoes[0].corpo as unknown[]).push({ tipo: 'diagrama', titulo: 'Painel', descricao: 'Um painel.', svg: SVG, ...extra });
+      return p;
+    };
+    const errosSvg = (svg: string) => validarPregacao(comDiagrama({ svg })).erros.filter((e) => e.caminho.endsWith('.svg'));
+
+    it('aceita um diagrama válido', () => {
+      expect(validarPregacao(comDiagrama()).erros).toEqual([]);
+      expect(validarPregacao(comDiagrama({ colapsado: false })).erros).toEqual([]);
+    });
+
+    it('exige titulo e descricao', () => {
+      expect(caminhos(validarPregacao(comDiagrama({ titulo: '', descricao: undefined })))).toEqual(
+        expect.arrayContaining(['secoes[0].corpo[2].titulo', 'secoes[0].corpo[2].descricao']),
+      );
+    });
+
+    it('rejeita colapsado que não é boolean', () => {
+      expect(caminhos(validarPregacao(comDiagrama({ colapsado: 'sim' })))).toContain('secoes[0].corpo[2].colapsado');
+    });
+
+    it.each([
+      ['<script>', SVG.replace('<defs>', '<defs><script>alert(1)</script>')],
+      ['onload=', SVG.replace('<rect width="400"', '<rect onload="x()" width="400"')],
+      ['<foreignObject>', SVG.replace('</g>', '<foreignObject/></g>')],
+      ['href', SVG.replace('<text ', '<text href="x" ')],
+      ['style=', SVG.replace('<text ', '<text style="fill:red" ')],
+      ['url() externo', SVG.replace('fill="#222"', 'fill="url(http://x.com/a)"')],
+      ['elemento fora da lista', SVG.replace('</g>', '<marker/></g>')],
+      ['sem viewBox', SVG.replace(' viewBox="0 0 400 200"', '')],
+      ['vazio', ''],
+      ['grande demais', SVG + ' '.repeat(DIAGRAMA_SVG_MAX)],
+    ])('rejeita svg com %s', (_, svg) => {
+      expect(errosSvg(svg).length).toBeGreaterThan(0);
     });
   });
 });

@@ -173,6 +173,73 @@ function validarComponenteTema(c: Coletor, o: Obj, base: string) {
   }
 }
 
+// ---- bloco `diagrama` (SVG) ----
+// Fonte de verdade das listas: reaproveitadas pelo renderer (sanitização no
+// render, defesa em profundidade) e pelos testes. Comparação por regex, sem
+// parser, para manter este arquivo sem dependências.
+export const DIAGRAMA_SVG_MAX = 120_000;
+export const DIAGRAMA_ELEMENTOS = [
+  'svg', 'g', 'defs', 'clipPath', 'linearGradient', 'radialGradient', 'stop', 'rect', 'circle', 'ellipse',
+  'path', 'polygon', 'polyline', 'line', 'text', 'tspan', 'title', 'desc',
+] as const;
+export const DIAGRAMA_ATRIBUTOS = [
+  'xmlns', 'viewBox', 'role', 'aria-labelledby', 'font-family', 'id', 'x', 'y', 'x1', 'y1', 'x2', 'y2',
+  'cx', 'cy', 'r', 'rx', 'ry', 'width', 'height', 'd', 'points', 'transform', 'fill', 'stroke',
+  'stroke-width', 'stroke-opacity', 'opacity', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray',
+  'paint-order', 'offset', 'stop-color', 'stop-opacity', 'font-size', 'font-weight', 'text-anchor',
+  'textLength', 'lengthAdjust', 'clip-path',
+] as const;
+const ELEMENTOS_OK = new Set<string>(DIAGRAMA_ELEMENTOS.map((e) => e.toLowerCase()));
+const ATRIBUTOS_OK = new Set<string>(DIAGRAMA_ATRIBUTOS.map((a) => a.toLowerCase()));
+/** Redundância deliberada com as allowlists acima. */
+const DIAGRAMA_PROIBIDO: [RegExp, string][] = [
+  [/<\s*script/i, '<script>'],
+  [/<\s*foreignObject/i, '<foreignObject>'],
+  [/<\s*style/i, '<style>'],
+  [/<\s*image/i, '<image>'],
+  [/<\s*use\b/i, '<use>'],
+  [/<\s*a[\s>/]/i, 'link <a>'],
+  [/href\s*=/i, 'href'],
+  [/xlink:/i, 'xlink:'],
+  [/style\s*=/i, 'style='],
+  [/\son[a-z]+\s*=/i, 'atributo on*='],
+  [/javascript:/i, 'javascript:'],
+  [/url\((?!#[\w-]+\))/i, 'url() externo'],
+];
+
+/** Problemas de um SVG de bloco `diagrama` (lista vazia = aceito). */
+export function problemasSvgDiagrama(svg: string): string[] {
+  const p: string[] = [];
+  const t = svg.trim();
+  if (!t.startsWith('<svg')) p.push('deve começar com <svg');
+  if (svg.length > DIAGRAMA_SVG_MAX) p.push(`passa de ${DIAGRAMA_SVG_MAX} caracteres`);
+  if (!/^<svg\b[^>]*\sviewBox\s*=/i.test(t)) p.push('o <svg> raiz precisa de viewBox');
+  for (const [re, nome] of DIAGRAMA_PROIBIDO) if (re.test(svg)) p.push(`contém ${nome}`);
+  for (const tag of svg.match(/<[^>]*>/g) ?? []) {
+    const nome = /^<\s*\/?\s*([A-Za-z][\w:-]*)/.exec(tag)?.[1];
+    if (!nome) continue;
+    if (!ELEMENTOS_OK.has(nome.toLowerCase())) p.push(`elemento fora da lista: <${nome}>`);
+    if (tag.startsWith('</')) continue;
+    for (const m of tag.matchAll(/\s([A-Za-z_:][\w:.-]*)\s*=/g)) {
+      if (!ATRIBUTOS_OK.has(m[1].toLowerCase())) p.push(`atributo fora da lista: ${m[1]}`);
+    }
+  }
+  return [...new Set(p)];
+}
+
+function validarDiagrama(c: Coletor, bloco: Obj, base: string) {
+  c.texto(bloco, 'titulo', base);
+  c.texto(bloco, 'descricao', base);
+  if (bloco.colapsado !== undefined && typeof bloco.colapsado !== 'boolean') {
+    c.erro(`${base}.colapsado`, 'deve ser true ou false');
+  }
+  if (typeof bloco.svg !== 'string') {
+    c.erro(`${base}.svg`, bloco.svg === undefined ? 'campo obrigatório ausente' : 'deve ser texto');
+    return;
+  }
+  for (const problema of problemasSvgDiagrama(bloco.svg)) c.erro(`${base}.svg`, problema);
+}
+
 function validarBloco(c: Coletor, bloco: Obj, base: string) {
   switch (bloco.tipo) {
     case 'paragrafo':
@@ -203,6 +270,9 @@ function validarBloco(c: Coletor, bloco: Obj, base: string) {
       break;
     case 'componente_tema':
       validarComponenteTema(c, bloco, base);
+      break;
+    case 'diagrama':
+      validarDiagrama(c, bloco, base);
       break;
     default:
       // Diferente de variante de componente_tema: BlockRenderer não tem
