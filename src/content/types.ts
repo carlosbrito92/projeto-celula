@@ -209,7 +209,25 @@ export type Bloco =
   | BlocoGlossario
   | BlocoPergunta
   | BlocoResposta
-  | BlocoComponenteTema;
+  | BlocoComponenteTema
+  | BlocoDiagrama;
+
+/**
+ * Painel visual (ex: telão da pregação) redesenhado em SVG, exibido recolhido
+ * por padrão. O texto do painel também precisa existir no corpo (ex: timeline):
+ * o SVG não é pesquisável nem anotável. Ver docs/geracao-pregacao.md.
+ */
+export interface BlocoDiagrama {
+  tipo: 'diagrama';
+  /** Rótulo do botão recolhido. */
+  titulo: string;
+  /** Texto alternativo (leitor de tela): descreve o painel em uma frase. */
+  descricao: string;
+  /** Padrão true (começa recolhido). */
+  colapsado?: boolean;
+  /** Um `<svg>` completo com viewBox, só elementos/atributos da allowlist de validarPregacao.ts. */
+  svg: string;
+}
 
 export interface Anotacao {
   autor: string;

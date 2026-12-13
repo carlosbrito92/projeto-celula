@@ -1,0 +1,840 @@
+{
+  "metadados": {
+    "serie": "Maranata",
+    "capitulo": "Capítulo 5",
+    "tema": "Discernindo os Sinais do Tempo",
+    "data": "13 de dezembro de 2026",
+    "pregador": "Pastor Pedro Estrella",
+    "texto_base": "Mateus 16.1-3",
+    "modo_origem": "A"
+  },
+  "banner_intro": {
+    "contextualizacao": "Último capítulo da série Maranata, pregado em 13 de dezembro de 2026. Depois de capítulos como Os Três Julgamentos e Primeiro a Salvação, Depois a Recompensa do Reino, o pastor apresenta a linha do tempo dos eventos da volta de Jesus e ensina a discernir os sinais dos tempos. A série também está sendo transformada em livro.",
+    "componente_tema": {
+      "variante": "label_box",
+      "dados": {
+        "titulo": "Os Sinais do Tempo",
+        "campos": [
+          {
+            "campo": "1a profecia",
+            "valor": "Israel, o relógio profético de Deus"
+          },
+          {
+            "campo": "2a profecia",
+            "valor": "O governo mundial do anticristo"
+          },
+          {
+            "campo": "Como nos dias de Noé",
+            "valor": "Invocação, aparências, longevidade, entretenimento e família"
+          }
+        ]
+      }
+    },
+    "versiculo_ancora": {
+      "referencia": "Mateus 16.3",
+      "texto": "Sabeis discernir o aspecto do céu e não podeis discernir os sinais dos tempos?"
+    },
+    "frase_sintese": "Discernir os sinais dos tempos é saber ler Israel, a preparação do anticristo e os dias de Noé: Jesus está às portas."
+  },
+  "mapa_pontos": [
+    {
+      "id": "bloco-1",
+      "numero": "1",
+      "titulo": "A Linha do Tempo da Volta de Jesus"
+    },
+    {
+      "id": "bloco-2",
+      "numero": "2",
+      "titulo": "Discernir os Sinais dos Tempos"
+    },
+    {
+      "id": "bloco-3",
+      "numero": "3",
+      "titulo": "A Primeira Profecia: Israel, o Relógio de Deus"
+    },
+    {
+      "id": "bloco-4",
+      "numero": "4",
+      "titulo": "A Segunda Profecia: O Governo Mundial do Anticristo"
+    },
+    {
+      "id": "bloco-5",
+      "numero": "5",
+      "titulo": "Como Nos Dias de Noé"
+    },
+    {
+      "id": "bloco-6",
+      "numero": "6",
+      "titulo": "A Mensagem Escondida nos Nomes"
+    }
+  ],
+  "secoes": [
+    {
+      "id": "bloco-1",
+      "numero": "1",
+      "titulo": "A Linha do Tempo da Volta de Jesus",
+      "sec_eyebrow": "1o Ponto",
+      "referencias": "Apocalipse 22.17 · Apocalipse 21.1-2",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Este é o último capítulo da série Maranata. Antes de pregar, o pastor cumpre a promessa de mostrar uma **linha do tempo** com os principais eventos da volta de Jesus, para que possamos enxergar o quadro inteiro. É um assunto muito discutido, com várias linhas teológicas, e uma linha do tempo nunca será tão precisa quanto parece: ela serve para dar clareza, não para encerrar o debate."
+        },
+        {
+          "tipo": "diagrama",
+          "titulo": "Painel: a linha do tempo da volta de Jesus",
+          "descricao": "Painel vertical exibido no telão, com sete etapas: arrebatamento dos vencedores; a besta e o falso profeta; Israel faz aliança com o anticristo (3 anos e meio de paz); o anticristo profana o templo (3 anos e meio da grande tribulação); a volta do Senhor nos ares (reino milenar); a batalha de Gogue e Magogue; o novo céu e a nova terra (a eternidade futura).",
+          "colapsado": true,
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 2381\" role=\"img\" aria-labelledby=\"t d\" font-family=\"'Oswald','Bebas Neue','Arial Narrow','Liberation Sans Narrow',Arial,sans-serif\">\n<title id=\"t\">A linha do tempo da volta de Jesus</title>\n<desc id=\"d\">Painel vertical com sete etapas: arrebatamento dos vencedores; a besta e o falso profeta; Israel faz aliança com o anticristo (3 anos e meio de paz); o anticristo profana o templo (3 anos e meio da grande tribulação); a volta do Senhor nos ares (reino milenar); a batalha de Gogue e Magogue; o novo céu e a nova terra (a eternidade futura).</desc>\n<defs>\n<clipPath id=\"ill\"><rect width=\"340\" height=\"168\" rx=\"12\"/></clipPath>\n<linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#4d432a\"/><stop offset=\"1\" stop-color=\"#2a2417\"/></linearGradient>\n<linearGradient id=\"gold\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe9a0\"/><stop offset=\"0.5\" stop-color=\"#f0c24a\"/><stop offset=\"1\" stop-color=\"#a87414\"/></linearGradient>\n<linearGradient id=\"goldH\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#a87414\"/><stop offset=\"0.45\" stop-color=\"#ffe9a0\"/><stop offset=\"1\" stop-color=\"#b8841c\"/></linearGradient>\n<radialGradient id=\"skyglow\" cx=\"0.5\" cy=\"0.15\" r=\"0.9\"><stop offset=\"0\" stop-color=\"#fffdf0\"/><stop offset=\"0.35\" stop-color=\"#dfe6f3\"/><stop offset=\"1\" stop-color=\"#55668a\"/></radialGradient>\n<linearGradient id=\"ray\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.75\"/><stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\"0\"/></linearGradient>\n<linearGradient id=\"robe\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbf3dc\"/><stop offset=\"1\" stop-color=\"#b19c6e\"/></linearGradient>\n<radialGradient id=\"redbg\" cx=\"0.5\" cy=\"0.45\" r=\"0.75\"><stop offset=\"0\" stop-color=\"#d9442a\"/><stop offset=\"0.55\" stop-color=\"#8e1d12\"/><stop offset=\"1\" stop-color=\"#2a0705\"/></radialGradient>\n<linearGradient id=\"cloak\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#7d1710\"/><stop offset=\"0.5\" stop-color=\"#c02e1f\"/><stop offset=\"1\" stop-color=\"#4a0b07\"/></linearGradient>\n<linearGradient id=\"skin\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e8bf98\"/><stop offset=\"1\" stop-color=\"#b98259\"/></linearGradient>\n<linearGradient id=\"sky3\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c98a3d\"/><stop offset=\"0.5\" stop-color=\"#f2cf86\"/><stop offset=\"1\" stop-color=\"#d9a560\"/></linearGradient>\n<radialGradient id=\"sun\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fff4c4\"/><stop offset=\"1\" stop-color=\"#fff4c4\" stop-opacity=\"0\"/></radialGradient>\n<radialGradient id=\"fire\" cx=\"0.5\" cy=\"0.6\" r=\"0.6\"><stop offset=\"0\" stop-color=\"#ffd27a\"/><stop offset=\"0.45\" stop-color=\"#e5742b\" stop-opacity=\"0.85\"/><stop offset=\"1\" stop-color=\"#5a1b0c\" stop-opacity=\"0\"/></radialGradient>\n<linearGradient id=\"sky4\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#150a07\"/><stop offset=\"0.7\" stop-color=\"#5a1b0c\"/><stop offset=\"1\" stop-color=\"#b8461a\"/></linearGradient>\n<linearGradient id=\"col\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#fbf0cf\"/><stop offset=\"0.6\" stop-color=\"#e2cf9c\"/><stop offset=\"1\" stop-color=\"#9c8756\"/></linearGradient>\n<linearGradient id=\"flame\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#ffe27a\"/><stop offset=\"0.5\" stop-color=\"#ff8a1f\"/><stop offset=\"1\" stop-color=\"#c62a0c\"/></linearGradient>\n<linearGradient id=\"sky5\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#14203d\"/><stop offset=\"0.55\" stop-color=\"#6a4a5a\"/><stop offset=\"1\" stop-color=\"#f0a14a\"/></linearGradient>\n<linearGradient id=\"horse\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#cfd3dc\"/></linearGradient>\n<linearGradient id=\"sky6\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#241c36\"/><stop offset=\"0.6\" stop-color=\"#7a3d2c\"/><stop offset=\"1\" stop-color=\"#d98a3c\"/></linearGradient>\n<linearGradient id=\"sky7\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3f8fd6\"/><stop offset=\"0.7\" stop-color=\"#bfe0f3\"/><stop offset=\"1\" stop-color=\"#fff3cc\"/></linearGradient>\n<linearGradient id=\"water\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8fd3f4\"/><stop offset=\"1\" stop-color=\"#2a7fc0\"/></linearGradient>\n<linearGradient id=\"pBlue\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3b8be0\"/><stop offset=\"1\" stop-color=\"#123a78\"/></linearGradient>\n<linearGradient id=\"pRed\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e2453a\"/><stop offset=\"1\" stop-color=\"#85130e\"/></linearGradient>\n<linearGradient id=\"pGreen\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#4a9a50\"/><stop offset=\"1\" stop-color=\"#1b4a22\"/></linearGradient>\n<linearGradient id=\"pGold\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6e561c\"/><stop offset=\"1\" stop-color=\"#34280b\"/></linearGradient>\n</defs>\n<rect width=\"400\" height=\"2381\" rx=\"20\" fill=\"url(#bg)\"/>\n<rect x=\"6\" y=\"6\" width=\"388\" height=\"2369\" rx=\"15\" fill=\"none\" stroke=\"#e8dcb4\" stroke-opacity=\".25\"/>\n<rect x=\"52\" y=\"38\" width=\"9\" height=\"9\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"48\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"start\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">ARREBATAMENTO DOS VENCEDORES</text>\n<g transform=\"translate(52 62)\" clip-path=\"url(#ill)\"><rect width=\"340\" height=\"168\" fill=\"url(#skyglow)\"/><polygon points=\"170,-10 -300,168 -159,168\" fill=\"url(#ray)\" opacity=\".7\"/><polygon points=\"170,-10 -73,168 -13,168\" fill=\"url(#ray)\" opacity=\".7\"/><polygon points=\"170,-10 32,168 69,168\" fill=\"url(#ray)\" opacity=\".7\"/><polygon points=\"170,-10 101,168 130,168\" fill=\"url(#ray)\" opacity=\".7\"/><polygon points=\"170,-10 157,168 183,168\" fill=\"url(#ray)\" opacity=\".7\"/><polygon points=\"170,-10 210,168 239,168\" fill=\"url(#ray)\" opacity=\".7\"/><polygon points=\"170,-10 271,168 308,168\" fill=\"url(#ray)\" opacity=\".7\"/><polygon points=\"170,-10 353,168 413,168\" fill=\"url(#ray)\" opacity=\".7\"/><polygon points=\"170,-10 499,168 640,168\" fill=\"url(#ray)\" opacity=\".7\"/><circle cx=\"170\" cy=\"8\" r=\"46\" fill=\"#fff\" opacity=\".85\"/><ellipse cx=\"20\" cy=\"150\" rx=\"70\" ry=\"22\" fill=\"#9fb0cc\" opacity=\".55\"/><ellipse cx=\"32\" cy=\"142\" rx=\"49\" ry=\"16\" fill=\"#eef2fa\" opacity=\".6\"/><ellipse cx=\"300\" cy=\"146\" rx=\"80\" ry=\"22\" fill=\"#9fb0cc\" opacity=\".55\"/><ellipse cx=\"312\" cy=\"138\" rx=\"56\" ry=\"16\" fill=\"#eef2fa\" opacity=\".6\"/><ellipse cx=\"90\" cy=\"160\" rx=\"60\" ry=\"22\" fill=\"#9fb0cc\" opacity=\".55\"/><ellipse cx=\"102\" cy=\"152\" rx=\"42\" ry=\"16\" fill=\"#eef2fa\" opacity=\".6\"/><ellipse cx=\"250\" cy=\"162\" rx=\"70\" ry=\"22\" fill=\"#9fb0cc\" opacity=\".55\"/><ellipse cx=\"262\" cy=\"154\" rx=\"49\" ry=\"16\" fill=\"#eef2fa\" opacity=\".6\"/><ellipse cx=\"170\" cy=\"166\" rx=\"90\" ry=\"22\" fill=\"#9fb0cc\" opacity=\".55\"/><ellipse cx=\"182\" cy=\"158\" rx=\"63\" ry=\"16\" fill=\"#eef2fa\" opacity=\".6\"/><g transform=\"translate(120 40) scale(0.8)\"><circle r=\"16\" fill=\"#fff\" opacity=\"0.35\"/><path d=\"M-3 -6 L-11 -20 M3 -6 L11 -20\" stroke=\"#f4e8c8\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-8\" r=\"4.5\" fill=\"#f1d9b8\"/><path d=\"M-6 -2 Q0 -5 6 -2 L9 18 Q0 22 -9 18Z\" fill=\"url(#robe)\"/><path d=\"M-3 18 L-5 26 M3 18 L5 26\" stroke=\"#f1d9b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g><g transform=\"translate(168 26) scale(0.7)\"><circle r=\"16\" fill=\"#fff\" opacity=\"0.35\"/><path d=\"M-3 -6 L-11 -20 M3 -6 L11 -20\" stroke=\"#f4e8c8\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-8\" r=\"4.5\" fill=\"#f1d9b8\"/><path d=\"M-6 -2 Q0 -5 6 -2 L9 18 Q0 22 -9 18Z\" fill=\"url(#robe)\"/><path d=\"M-3 18 L-5 26 M3 18 L5 26\" stroke=\"#f1d9b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g><g transform=\"translate(214 44) scale(0.85)\"><circle r=\"16\" fill=\"#fff\" opacity=\"0.35\"/><path d=\"M-3 -6 L-11 -20 M3 -6 L11 -20\" stroke=\"#f4e8c8\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-8\" r=\"4.5\" fill=\"#f1d9b8\"/><path d=\"M-6 -2 Q0 -5 6 -2 L9 18 Q0 22 -9 18Z\" fill=\"url(#robe)\"/><path d=\"M-3 18 L-5 26 M3 18 L5 26\" stroke=\"#f1d9b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g><g transform=\"translate(86 76) scale(0.8)\"><circle r=\"16\" fill=\"#fff\" opacity=\"0.35\"/><path d=\"M-3 -6 L-11 -20 M3 -6 L11 -20\" stroke=\"#f4e8c8\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-8\" r=\"4.5\" fill=\"#f1d9b8\"/><path d=\"M-6 -2 Q0 -5 6 -2 L9 18 Q0 22 -9 18Z\" fill=\"url(#robe)\"/><path d=\"M-3 18 L-5 26 M3 18 L5 26\" stroke=\"#f1d9b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g><g transform=\"translate(252 80) scale(0.8)\"><circle r=\"16\" fill=\"#fff\" opacity=\"0.35\"/><path d=\"M-3 -6 L-11 -20 M3 -6 L11 -20\" stroke=\"#f4e8c8\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-8\" r=\"4.5\" fill=\"#f1d9b8\"/><path d=\"M-6 -2 Q0 -5 6 -2 L9 18 Q0 22 -9 18Z\" fill=\"url(#robe)\"/><path d=\"M-3 18 L-5 26 M3 18 L5 26\" stroke=\"#f1d9b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g><g transform=\"translate(150 62) scale(0.95)\"><circle r=\"16\" fill=\"#fff\" opacity=\"0.35\"/><path d=\"M-3 -6 L-11 -20 M3 -6 L11 -20\" stroke=\"#f4e8c8\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-8\" r=\"4.5\" fill=\"#f1d9b8\"/><path d=\"M-6 -2 Q0 -5 6 -2 L9 18 Q0 22 -9 18Z\" fill=\"url(#robe)\"/><path d=\"M-3 18 L-5 26 M3 18 L5 26\" stroke=\"#f1d9b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g><g transform=\"translate(196 70) scale(0.9)\"><circle r=\"16\" fill=\"#fff\" opacity=\"0.35\"/><path d=\"M-3 -6 L-11 -20 M3 -6 L11 -20\" stroke=\"#f4e8c8\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-8\" r=\"4.5\" fill=\"#f1d9b8\"/><path d=\"M-6 -2 Q0 -5 6 -2 L9 18 Q0 22 -9 18Z\" fill=\"url(#robe)\"/><path d=\"M-3 18 L-5 26 M3 18 L5 26\" stroke=\"#f1d9b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g><path d=\"M56 168 Q56 112 80 104 Q100 98 120 104 Q144 112 144 168Z\" fill=\"url(#robe)\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"1.5\"/><path d=\"M72 168 Q74 128 86 112 M104 168 Q106 130 102 110 M128 168 Q126 130 116 112\" stroke=\"#8d7a50\" stroke-opacity=\".55\" stroke-width=\"2\" fill=\"none\"/><rect x=\"94\" y=\"94\" width=\"12\" height=\"12\" rx=\"4\" fill=\"#d9b08a\"/><path d=\"M81 84 Q74 118 84 126 Q92 120 96 126 Q102 118 108 126 Q122 118 119 84 Q100 62 81 84Z\" fill=\"#6b3b22\"/><path d=\"M88 80 Q84 104 88 118 M100 72 Q98 100 102 120 M112 80 Q115 104 112 118\" stroke=\"#a8683a\" stroke-width=\"2\" fill=\"none\" opacity=\".8\"/><path d=\"M200 168 Q200 112 224 104 Q244 98 264 104 Q288 112 288 168Z\" fill=\"url(#robe)\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"1.5\"/><path d=\"M216 168 Q218 128 230 112 M248 168 Q250 130 246 110 M272 168 Q270 130 260 112\" stroke=\"#8d7a50\" stroke-opacity=\".55\" stroke-width=\"2\" fill=\"none\"/><rect x=\"238\" y=\"94\" width=\"12\" height=\"12\" rx=\"4\" fill=\"#d9b08a\"/><path d=\"M226 88 Q224 66 244 64 Q264 66 262 88 Q254 80 244 80 Q234 80 226 88Z\" fill=\"#2b1a10\"/><circle cx=\"244\" cy=\"86\" r=\"17\" fill=\"#2b1a10\"/></g>\n<rect x=\"52\" y=\"62\" width=\"340\" height=\"168\" rx=\"12\" fill=\"none\" stroke=\"#e8dcb4\" stroke-opacity=\".45\" stroke-width=\"1.5\"/>\n<rect x=\"52\" y=\"280\" width=\"9\" height=\"9\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"290\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"start\" textLength=\"275\" lengthAdjust=\"spacingAndGlyphs\">A BESTA E O FALSO PROFETA</text>\n<g transform=\"translate(52 304)\" clip-path=\"url(#ill)\"><rect width=\"340\" height=\"168\" fill=\"url(#redbg)\"/><ellipse cx=\"60\" cy=\"40\" rx=\"50\" ry=\"16\" fill=\"#000\" opacity=\".16\"/><ellipse cx=\"260\" cy=\"30\" rx=\"60\" ry=\"14\" fill=\"#000\" opacity=\".16\"/><ellipse cx=\"170\" cy=\"70\" rx=\"90\" ry=\"18\" fill=\"#000\" opacity=\".16\"/><path d=\"M196 168 Q196 112 232 98 Q268 112 270 168Z\" fill=\"#3a0907\"/><path d=\"M214 168 Q216 122 232 108 M246 168 Q246 124 236 108\" stroke=\"#1e0403\" stroke-width=\"2\" fill=\"none\"/><path d=\"M256 112 L292 62\" stroke=\"#3a0907\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"294\" cy=\"58\" r=\"7\" fill=\"#b07c58\"/><path d=\"M290 52 l-3 -8 M294 51 l0 -9 M298 52 l3 -8\" stroke=\"#b07c58\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M214 88 Q232 64 250 88 L248 100 Q232 108 216 100Z\" fill=\"#2a0705\"/><circle cx=\"232\" cy=\"90\" r=\"12\" fill=\"#a8764f\"/><path d=\"M222 96 Q232 106 242 96\" stroke=\"#2a1409\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"228\" cy=\"88\" r=\"1.6\" fill=\"#1a0a05\"/><circle cx=\"237\" cy=\"88\" r=\"1.6\" fill=\"#1a0a05\"/><path d=\"M20 168 Q18 108 70 92 Q96 86 122 92 Q172 108 170 168Z\" fill=\"url(#cloak)\"/><path d=\"M44 168 Q50 124 76 100 M96 168 Q96 130 96 98 M146 168 Q138 126 116 100\" stroke=\"#3a0907\" stroke-width=\"2.4\" fill=\"none\" opacity=\".75\"/><path d=\"M54 98 Q96 112 138 98\" stroke=\"url(#gold)\" stroke-width=\"5\" fill=\"none\"/><rect x=\"86\" y=\"76\" width=\"20\" height=\"18\" rx=\"6\" fill=\"#c3926a\"/><ellipse cx=\"96\" cy=\"60\" rx=\"24\" ry=\"28\" fill=\"url(#skin)\"/><path d=\"M72 62 Q74 94 96 98 Q118 94 120 62 Q112 84 96 84 Q80 84 72 62Z\" fill=\"#241309\"/><path d=\"M80 54 L90 56 M112 54 L102 56\" stroke=\"#2a1409\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"85\" cy=\"59\" rx=\"3\" ry=\"2\" fill=\"#150a04\"/><ellipse cx=\"107\" cy=\"59\" rx=\"3\" ry=\"2\" fill=\"#150a04\"/><path d=\"M96 60 L94 70 L99 70\" stroke=\"#9a6a46\" stroke-width=\"2\" fill=\"none\"/><path d=\"M88 76 Q96 80 104 76\" stroke=\"#3a1a10\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M70 38 L72 14 L84 28 L96 8 L108 28 L120 14 L122 38 Z\" fill=\"url(#gold)\" stroke=\"#7a520c\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"36\" width=\"52\" height=\"8\" fill=\"url(#gold)\" stroke=\"#7a520c\" stroke-width=\"1.5\"/><circle cx=\"96\" cy=\"40\" r=\"3.4\" fill=\"#d8231a\"/><circle cx=\"80\" cy=\"40\" r=\"2.6\" fill=\"#2a63c4\"/><circle cx=\"112\" cy=\"40\" r=\"2.6\" fill=\"#2a63c4\"/><circle cx=\"96\" cy=\"19\" r=\"2.6\" fill=\"#d8231a\"/><circle cx=\"6\" cy=\"146\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"-2\" y=\"152\" width=\"16\" height=\"22\" rx=\"6\" fill=\"#0f0403\"/><path d=\"M12 156 L19 138\" stroke=\"#0f0403\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"139\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"12\" y=\"145\" width=\"16\" height=\"29\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"34\" cy=\"144\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"26\" y=\"150\" width=\"16\" height=\"24\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"48\" cy=\"137\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"40\" y=\"143\" width=\"16\" height=\"31\" rx=\"6\" fill=\"#0f0403\"/><path d=\"M54 147 L61 129\" stroke=\"#0f0403\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"58\" cy=\"142\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"50\" y=\"148\" width=\"16\" height=\"26\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"72\" cy=\"135\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"64\" y=\"141\" width=\"16\" height=\"33\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"86\" cy=\"140\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"78\" y=\"146\" width=\"16\" height=\"28\" rx=\"6\" fill=\"#0f0403\"/><path d=\"M92 150 L99 132\" stroke=\"#0f0403\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"145\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"92\" y=\"151\" width=\"16\" height=\"23\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"110\" cy=\"138\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"102\" y=\"144\" width=\"16\" height=\"30\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"124\" cy=\"143\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"116\" y=\"149\" width=\"16\" height=\"25\" rx=\"6\" fill=\"#0f0403\"/><path d=\"M130 153 L137 135\" stroke=\"#0f0403\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"138\" cy=\"136\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"130\" y=\"142\" width=\"16\" height=\"32\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"152\" cy=\"141\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"144\" y=\"147\" width=\"16\" height=\"27\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"162\" cy=\"146\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"154\" y=\"152\" width=\"16\" height=\"22\" rx=\"6\" fill=\"#0f0403\"/><path d=\"M168 156 L175 138\" stroke=\"#0f0403\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"176\" cy=\"139\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"168\" y=\"145\" width=\"16\" height=\"29\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"190\" cy=\"144\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"182\" y=\"150\" width=\"16\" height=\"24\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"204\" cy=\"137\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"196\" y=\"143\" width=\"16\" height=\"31\" rx=\"6\" fill=\"#0f0403\"/><path d=\"M210 147 L217 129\" stroke=\"#0f0403\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"214\" cy=\"142\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"206\" y=\"148\" width=\"16\" height=\"26\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"228\" cy=\"135\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"220\" y=\"141\" width=\"16\" height=\"33\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"242\" cy=\"140\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"234\" y=\"146\" width=\"16\" height=\"28\" rx=\"6\" fill=\"#0f0403\"/><path d=\"M248 150 L255 132\" stroke=\"#0f0403\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"256\" cy=\"145\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"248\" y=\"151\" width=\"16\" height=\"23\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"266\" cy=\"138\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"258\" y=\"144\" width=\"16\" height=\"30\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"280\" cy=\"143\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"272\" y=\"149\" width=\"16\" height=\"25\" rx=\"6\" fill=\"#0f0403\"/><path d=\"M286 153 L293 135\" stroke=\"#0f0403\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"294\" cy=\"136\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"286\" y=\"142\" width=\"16\" height=\"32\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"308\" cy=\"141\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"300\" y=\"147\" width=\"16\" height=\"27\" rx=\"6\" fill=\"#0f0403\"/><circle cx=\"318\" cy=\"146\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"310\" y=\"152\" width=\"16\" height=\"22\" rx=\"6\" fill=\"#0f0403\"/><path d=\"M324 156 L331 138\" stroke=\"#0f0403\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"332\" cy=\"139\" r=\"6.5\" fill=\"#0f0403\"/><rect x=\"324\" y=\"145\" width=\"16\" height=\"29\" rx=\"6\" fill=\"#0f0403\"/></g>\n<rect x=\"52\" y=\"304\" width=\"340\" height=\"168\" rx=\"12\" fill=\"none\" stroke=\"#e8dcb4\" stroke-opacity=\".45\" stroke-width=\"1.5\"/>\n<rect x=\"52\" y=\"522\" width=\"9\" height=\"9\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"532\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"start\" textLength=\"198\" lengthAdjust=\"spacingAndGlyphs\">ISRAEL FAZ ALIANÇA</text>\n<text x=\"70\" y=\"558\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"start\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">COM O ANTICRISTO</text>\n<g transform=\"translate(52 572)\" clip-path=\"url(#ill)\"><rect width=\"340\" height=\"168\" fill=\"url(#sky3)\"/><circle cx=\"170\" cy=\"72\" r=\"86\" fill=\"url(#sun)\"/><path d=\"M0 112 V84 H18 V70 H40 V90 H58 V78 H84 V96 H110 V82 H230 V96 H256 V76 H282 V92 H304 V72 H340 V112Z\" fill=\"#b8884e\"/><rect x=\"8\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"30\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"52\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"74\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"96\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"118\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"140\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"162\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"184\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"206\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"228\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"250\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"272\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"294\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"316\" y=\"92\" width=\"4\" height=\"7\" fill=\"#7a5226\" opacity=\".8\"/><rect x=\"44\" y=\"38\" width=\"8\" height=\"64\" fill=\"#d9bd86\"/><rect x=\"41\" y=\"58\" width=\"14\" height=\"4\" fill=\"#b8975c\"/><path d=\"M43 38 Q48 22 53 38Z\" fill=\"url(#gold)\"/><rect x=\"296\" y=\"38\" width=\"8\" height=\"64\" fill=\"#d9bd86\"/><rect x=\"293\" y=\"58\" width=\"14\" height=\"4\" fill=\"#b8975c\"/><path d=\"M295 38 Q300 22 305 38Z\" fill=\"url(#gold)\"/><polygon points=\"116,112 124,86 216,86 224,112\" fill=\"#e8d6a8\"/><rect x=\"122\" y=\"86\" width=\"96\" height=\"26\" fill=\"#2c64a6\"/><path d=\"M130 112 V100 Q135 92 140 100 V112\" fill=\"#183f78\" stroke=\"#8fb6e6\" stroke-width=\"1\"/><path d=\"M144 112 V100 Q149 92 154 100 V112\" fill=\"#183f78\" stroke=\"#8fb6e6\" stroke-width=\"1\"/><path d=\"M158 112 V100 Q163 92 168 100 V112\" fill=\"#183f78\" stroke=\"#8fb6e6\" stroke-width=\"1\"/><path d=\"M172 112 V100 Q177 92 182 100 V112\" fill=\"#183f78\" stroke=\"#8fb6e6\" stroke-width=\"1\"/><path d=\"M186 112 V100 Q191 92 196 100 V112\" fill=\"#183f78\" stroke=\"#8fb6e6\" stroke-width=\"1\"/><path d=\"M200 112 V100 Q205 92 210 100 V112\" fill=\"#183f78\" stroke=\"#8fb6e6\" stroke-width=\"1\"/><rect x=\"122\" y=\"82\" width=\"96\" height=\"5\" fill=\"#f4ead0\"/><path d=\"M132 82 Q132 52 170 40 Q208 52 208 82Z\" fill=\"url(#goldH)\"/><path d=\"M146 80 Q146 58 168 48\" stroke=\"#fff6c8\" stroke-width=\"3\" fill=\"none\" opacity=\".7\"/><rect x=\"168\" y=\"22\" width=\"3\" height=\"18\" fill=\"#f1d28a\"/><circle cx=\"169.5\" cy=\"21\" r=\"3\" fill=\"#f1d28a\"/><rect x=\"0\" y=\"112\" width=\"340\" height=\"56\" fill=\"#8a5a2e\"/><path d=\"M0 112 H340\" stroke=\"#e8c78a\" stroke-width=\"2\"/><path d=\"M0 122 H340\" stroke=\"#5c3a1a\" stroke-width=\"1.6\" opacity=\".7\"/><path d=\"M0 134 H340\" stroke=\"#5c3a1a\" stroke-width=\"1.6\" opacity=\".7\"/><path d=\"M0 146 H340\" stroke=\"#5c3a1a\" stroke-width=\"1.6\" opacity=\".7\"/><path d=\"M14 112 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M44 112 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M74 112 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M104 112 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M134 112 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M164 112 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M194 112 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M224 112 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M254 112 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M284 112 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M314 112 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M0 122 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M30 122 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M60 122 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M90 122 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M120 122 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M150 122 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M180 122 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M210 122 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M240 122 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M270 122 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M300 122 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M330 122 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M14 134 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M44 134 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M74 134 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M104 134 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M134 134 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M164 134 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M194 134 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M224 134 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M254 134 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M284 134 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M314 134 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M0 146 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M30 146 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M60 146 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M90 146 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M120 146 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M150 146 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M180 146 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M210 146 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M240 146 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M270 146 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M300 146 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><path d=\"M330 146 v10\" stroke=\"#5c3a1a\" stroke-width=\"1.4\" opacity=\".55\"/><g transform=\"rotate(-14 90 140)\"><rect x=\"-10\" y=\"124\" width=\"112\" height=\"34\" rx=\"9\" fill=\"#2e3440\"/><rect x=\"92\" y=\"126\" width=\"16\" height=\"30\" rx=\"3\" fill=\"#f3f3f3\"/></g><g transform=\"rotate(14 250 140)\"><rect x=\"238\" y=\"124\" width=\"112\" height=\"34\" rx=\"9\" fill=\"#6d7886\"/><rect x=\"232\" y=\"126\" width=\"16\" height=\"30\" rx=\"3\" fill=\"#f3f3f3\"/></g><path d=\"M120 128 Q150 112 190 120 Q222 124 226 140 Q226 158 196 162 Q150 166 124 156 Q112 142 120 128Z\" fill=\"#dfae88\"/><path d=\"M150 120 Q176 108 206 124 Q214 134 206 140 Q180 130 150 134Z\" fill=\"#c78f69\"/><path d=\"M136 138 Q150 134 160 140 M140 148 Q154 144 166 150 M146 157 Q160 153 174 158\" stroke=\"#a46f4a\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M188 124 Q202 118 214 126\" stroke=\"#a46f4a\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/></g>\n<rect x=\"52\" y=\"572\" width=\"340\" height=\"168\" rx=\"12\" fill=\"none\" stroke=\"#e8dcb4\" stroke-opacity=\".45\" stroke-width=\"1.5\"/>\n<rect x=\"106\" y=\"748\" width=\"232\" height=\"46\" rx=\"23\" fill=\"url(#pBlue)\" stroke=\"#bcd7f5\" stroke-width=\"3\"/>\n<text x=\"222\" y=\"778\" font-size=\"21\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"202\" lengthAdjust=\"spacingAndGlyphs\">3 ANOS E MEIO DE PAZ</text>\n<rect x=\"52\" y=\"836\" width=\"9\" height=\"9\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"846\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"start\" textLength=\"319\" lengthAdjust=\"spacingAndGlyphs\">O ANTICRISTO PROFANA O TEMPLO</text>\n<g transform=\"translate(52 860)\" clip-path=\"url(#ill)\"><rect width=\"340\" height=\"168\" fill=\"url(#sky4)\"/><circle cx=\"170\" cy=\"96\" r=\"120\" fill=\"url(#fire)\"/><ellipse cx=\"40\" cy=\"30\" rx=\"50\" ry=\"14\" fill=\"#000\" opacity=\".3\"/><ellipse cx=\"300\" cy=\"26\" rx=\"56\" ry=\"14\" fill=\"#000\" opacity=\".3\"/><ellipse cx=\"170\" cy=\"16\" rx=\"80\" ry=\"14\" fill=\"#000\" opacity=\".3\"/><polygon points=\"70,66 170,22 270,66\" fill=\"#eadbae\" stroke=\"#a89560\" stroke-width=\"2\"/><polygon points=\"92,64 170,30 248,64\" fill=\"#d6c38f\"/><rect x=\"64\" y=\"66\" width=\"212\" height=\"12\" fill=\"#f3e6bf\"/><path d=\"M70 72 H270\" stroke=\"#a89560\" stroke-width=\"1.5\"/><rect x=\"75\" y=\"78\" width=\"22\" height=\"66\" fill=\"url(#col)\"/><rect x=\"72\" y=\"74\" width=\"28\" height=\"7\" fill=\"#f3e6bf\"/><rect x=\"72\" y=\"142\" width=\"28\" height=\"7\" fill=\"#c9b684\"/><path d=\"M82 82 V140 M89 82 V140\" stroke=\"#9c8756\" stroke-width=\"1\" opacity=\".5\"/><rect x=\"111\" y=\"78\" width=\"22\" height=\"66\" fill=\"url(#col)\"/><rect x=\"108\" y=\"74\" width=\"28\" height=\"7\" fill=\"#f3e6bf\"/><rect x=\"108\" y=\"142\" width=\"28\" height=\"7\" fill=\"#c9b684\"/><path d=\"M118 82 V140 M125 82 V140\" stroke=\"#9c8756\" stroke-width=\"1\" opacity=\".5\"/><rect x=\"147\" y=\"78\" width=\"22\" height=\"66\" fill=\"url(#col)\"/><rect x=\"144\" y=\"74\" width=\"28\" height=\"7\" fill=\"#f3e6bf\"/><rect x=\"144\" y=\"142\" width=\"28\" height=\"7\" fill=\"#c9b684\"/><path d=\"M154 82 V140 M161 82 V140\" stroke=\"#9c8756\" stroke-width=\"1\" opacity=\".5\"/><rect x=\"183\" y=\"78\" width=\"22\" height=\"66\" fill=\"url(#col)\"/><rect x=\"180\" y=\"74\" width=\"28\" height=\"7\" fill=\"#f3e6bf\"/><rect x=\"180\" y=\"142\" width=\"28\" height=\"7\" fill=\"#c9b684\"/><path d=\"M190 82 V140 M197 82 V140\" stroke=\"#9c8756\" stroke-width=\"1\" opacity=\".5\"/><rect x=\"219\" y=\"78\" width=\"22\" height=\"66\" fill=\"url(#col)\"/><rect x=\"216\" y=\"74\" width=\"28\" height=\"7\" fill=\"#f3e6bf\"/><rect x=\"216\" y=\"142\" width=\"28\" height=\"7\" fill=\"#c9b684\"/><path d=\"M226 82 V140 M233 82 V140\" stroke=\"#9c8756\" stroke-width=\"1\" opacity=\".5\"/><rect x=\"251\" y=\"78\" width=\"22\" height=\"66\" fill=\"url(#col)\"/><rect x=\"248\" y=\"74\" width=\"28\" height=\"7\" fill=\"#f3e6bf\"/><rect x=\"248\" y=\"142\" width=\"28\" height=\"7\" fill=\"#c9b684\"/><path d=\"M258 82 V140 M265 82 V140\" stroke=\"#9c8756\" stroke-width=\"1\" opacity=\".5\"/><rect x=\"130\" y=\"84\" width=\"80\" height=\"58\" fill=\"#1a0c06\"/><rect x=\"134\" y=\"88\" width=\"72\" height=\"54\" fill=\"url(#fire)\" opacity=\".9\"/><rect x=\"56\" y=\"149\" width=\"228\" height=\"8\" fill=\"#cdb988\"/><rect x=\"46\" y=\"157\" width=\"248\" height=\"11\" fill=\"#a89560\"/><g transform=\"translate(34 150) scale(1.05)\"><path d=\"M0 0 Q-22 -22 -10 -52 Q-6 -34 4 -40 Q2 -64 18 -86 Q16 -56 30 -40 Q40 -22 22 0Z\" fill=\"url(#flame)\"/><path d=\"M4 0 Q-6 -14 2 -30 Q8 -18 14 -24 Q18 -8 10 0Z\" fill=\"#fff0a0\" opacity=\".9\"/></g><g transform=\"translate(306 150) scale(1.05)\"><path d=\"M0 0 Q-22 -22 -10 -52 Q-6 -34 4 -40 Q2 -64 18 -86 Q16 -56 30 -40 Q40 -22 22 0Z\" fill=\"url(#flame)\"/><path d=\"M4 0 Q-6 -14 2 -30 Q8 -18 14 -24 Q18 -8 10 0Z\" fill=\"#fff0a0\" opacity=\".9\"/></g><g transform=\"translate(60 150) scale(0.7)\"><path d=\"M0 0 Q-22 -22 -10 -52 Q-6 -34 4 -40 Q2 -64 18 -86 Q16 -56 30 -40 Q40 -22 22 0Z\" fill=\"url(#flame)\"/><path d=\"M4 0 Q-6 -14 2 -30 Q8 -18 14 -24 Q18 -8 10 0Z\" fill=\"#fff0a0\" opacity=\".9\"/></g><g transform=\"translate(282 150) scale(0.7)\"><path d=\"M0 0 Q-22 -22 -10 -52 Q-6 -34 4 -40 Q2 -64 18 -86 Q16 -56 30 -40 Q40 -22 22 0Z\" fill=\"url(#flame)\"/><path d=\"M4 0 Q-6 -14 2 -30 Q8 -18 14 -24 Q18 -8 10 0Z\" fill=\"#fff0a0\" opacity=\".9\"/></g><rect x=\"292\" y=\"40\" width=\"3\" height=\"20\" fill=\"#a89560\"/><path d=\"M270 58 H306 V118 L288 128 L270 118Z\" fill=\"#b3231a\" stroke=\"url(#gold)\" stroke-width=\"3\"/><circle cx=\"288\" cy=\"86\" r=\"13\" fill=\"none\" stroke=\"url(#gold)\" stroke-width=\"3\"/><ellipse cx=\"301.0\" cy=\"86.0\" rx=\"3.4\" ry=\"1.8\" transform=\"rotate(0 301.0 86.0)\" fill=\"#e8c76a\"/><ellipse cx=\"297.2\" cy=\"95.2\" rx=\"3.4\" ry=\"1.8\" transform=\"rotate(45 297.2 95.2)\" fill=\"#e8c76a\"/><ellipse cx=\"288.0\" cy=\"99.0\" rx=\"3.4\" ry=\"1.8\" transform=\"rotate(90 288.0 99.0)\" fill=\"#e8c76a\"/><ellipse cx=\"278.8\" cy=\"95.2\" rx=\"3.4\" ry=\"1.8\" transform=\"rotate(135 278.8 95.2)\" fill=\"#e8c76a\"/><ellipse cx=\"275.0\" cy=\"86.0\" rx=\"3.4\" ry=\"1.8\" transform=\"rotate(180 275.0 86.0)\" fill=\"#e8c76a\"/><ellipse cx=\"278.8\" cy=\"76.8\" rx=\"3.4\" ry=\"1.8\" transform=\"rotate(225 278.8 76.8)\" fill=\"#e8c76a\"/><ellipse cx=\"288.0\" cy=\"73.0\" rx=\"3.4\" ry=\"1.8\" transform=\"rotate(270 288.0 73.0)\" fill=\"#e8c76a\"/><ellipse cx=\"297.2\" cy=\"76.8\" rx=\"3.4\" ry=\"1.8\" transform=\"rotate(315 297.2 76.8)\" fill=\"#e8c76a\"/><path d=\"M282 100 L288 112 L294 100\" stroke=\"#e8c76a\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M10 168 Q10 118 52 102 Q74 98 96 102 Q138 118 140 168Z\" fill=\"url(#cloak)\" stroke=\"#2a0705\" stroke-width=\"1.5\"/><path d=\"M34 168 Q38 126 56 108 M72 168 Q72 128 74 104 M110 168 Q106 128 94 108\" stroke=\"#3a0907\" stroke-width=\"2.2\" fill=\"none\" opacity=\".8\"/><path d=\"M34 108 Q74 122 114 108\" stroke=\"url(#gold)\" stroke-width=\"5\" fill=\"none\"/><circle cx=\"74\" cy=\"86\" r=\"18\" fill=\"#2a1a10\"/><path d=\"M58 80 Q74 70 90 80\" stroke=\"#4a3020\" stroke-width=\"2\" fill=\"none\"/><path d=\"M58 72 L60 52 L68 64 L74 48 L80 64 L88 52 L90 72 Z\" fill=\"url(#gold)\" stroke=\"#7a520c\" stroke-width=\"1.4\"/><rect x=\"58\" y=\"70\" width=\"32\" height=\"6\" fill=\"url(#gold)\" stroke=\"#7a520c\" stroke-width=\"1.2\"/></g>\n<rect x=\"52\" y=\"860\" width=\"340\" height=\"168\" rx=\"12\" fill=\"none\" stroke=\"#e8dcb4\" stroke-opacity=\".45\" stroke-width=\"1.5\"/>\n<rect x=\"97\" y=\"1036\" width=\"250\" height=\"62\" rx=\"31\" fill=\"url(#pRed)\" stroke=\"#f6b9b3\" stroke-width=\"3\"/>\n<text x=\"222\" y=\"1062\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"146\" lengthAdjust=\"spacingAndGlyphs\">3 ANOS E MEIO DA</text>\n<text x=\"222\" y=\"1084\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"155\" lengthAdjust=\"spacingAndGlyphs\">GRANDE TRIBULAÇÃO</text>\n<rect x=\"52\" y=\"1140\" width=\"9\" height=\"9\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"1150\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"start\" textLength=\"286\" lengthAdjust=\"spacingAndGlyphs\">A VOLTA DO SENHOR NOS ARES</text>\n<g transform=\"translate(52 1164)\" clip-path=\"url(#ill)\"><rect width=\"340\" height=\"168\" fill=\"url(#sky5)\"/><polygon points=\"170,40 -95,168 -44,168\" fill=\"url(#ray)\" opacity=\".28\"/><polygon points=\"170,40 8,168 40,168\" fill=\"url(#ray)\" opacity=\".28\"/><polygon points=\"170,40 77,168 101,168\" fill=\"url(#ray)\" opacity=\".28\"/><polygon points=\"170,40 131,168 153,168\" fill=\"url(#ray)\" opacity=\".28\"/><polygon points=\"170,40 180,168 202,168\" fill=\"url(#ray)\" opacity=\".28\"/><polygon points=\"170,40 231,168 255,168\" fill=\"url(#ray)\" opacity=\".28\"/><polygon points=\"170,40 290,168 321,168\" fill=\"url(#ray)\" opacity=\".28\"/><polygon points=\"170,40 370,168 417,168\" fill=\"url(#ray)\" opacity=\".28\"/><ellipse cx=\"40\" cy=\"28\" rx=\"60\" ry=\"13\" fill=\"#f0c9a0\" opacity=\".18\"/><ellipse cx=\"48\" cy=\"22\" rx=\"36\" ry=\"9\" fill=\"#3a2a4a\" opacity=\".5\"/><ellipse cx=\"290\" cy=\"36\" rx=\"70\" ry=\"13\" fill=\"#f0c9a0\" opacity=\".18\"/><ellipse cx=\"298\" cy=\"30\" rx=\"42\" ry=\"9\" fill=\"#3a2a4a\" opacity=\".5\"/><ellipse cx=\"170\" cy=\"14\" rx=\"90\" ry=\"13\" fill=\"#f0c9a0\" opacity=\".18\"/><ellipse cx=\"178\" cy=\"8\" rx=\"54\" ry=\"9\" fill=\"#3a2a4a\" opacity=\".5\"/><ellipse cx=\"110\" cy=\"60\" rx=\"50\" ry=\"13\" fill=\"#f0c9a0\" opacity=\".18\"/><ellipse cx=\"118\" cy=\"54\" rx=\"30\" ry=\"9\" fill=\"#3a2a4a\" opacity=\".5\"/><ellipse cx=\"250\" cy=\"66\" rx=\"50\" ry=\"13\" fill=\"#f0c9a0\" opacity=\".18\"/><ellipse cx=\"258\" cy=\"60\" rx=\"30\" ry=\"9\" fill=\"#3a2a4a\" opacity=\".5\"/><circle cx=\"4\" cy=\"130\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"-1\" y=\"134\" width=\"11\" height=\"16\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M10 137 V106\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"19\" cy=\"124\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"14\" y=\"128\" width=\"11\" height=\"22\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M25 131 V100\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"34\" cy=\"125\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"29\" y=\"130\" width=\"11\" height=\"21\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M40 132 V102\" stroke=\"#3a2733\" stroke-width=\"2\"/><path d=\"M40 102 h14 l-3 5 l3 5 h-14Z\" fill=\"#a8281f\"/><circle cx=\"49\" cy=\"127\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"44\" y=\"132\" width=\"11\" height=\"19\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M56 134 V104\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"129\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"59\" y=\"133\" width=\"11\" height=\"17\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M71 136 V106\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"79\" cy=\"123\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"74\" y=\"127\" width=\"11\" height=\"23\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M86 130 V99\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"124\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"89\" y=\"129\" width=\"11\" height=\"22\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M101 132 V101\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"126\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"104\" y=\"131\" width=\"11\" height=\"20\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M116 133 V103\" stroke=\"#3a2733\" stroke-width=\"2\"/><path d=\"M116 103 h14 l-3 5 l3 5 h-14Z\" fill=\"#2a5fa8\"/><circle cx=\"125\" cy=\"128\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"119\" y=\"132\" width=\"11\" height=\"18\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M131 135 V105\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"130\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"134\" y=\"134\" width=\"11\" height=\"16\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M146 137 V106\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"124\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"150\" y=\"128\" width=\"11\" height=\"22\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M161 131 V100\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"125\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"165\" y=\"130\" width=\"11\" height=\"21\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M176 132 V102\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"127\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"180\" y=\"132\" width=\"11\" height=\"19\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M191 134 V104\" stroke=\"#3a2733\" stroke-width=\"2\"/><path d=\"M191 104 h14 l-3 5 l3 5 h-14Z\" fill=\"#a8281f\"/><circle cx=\"200\" cy=\"129\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"195\" y=\"133\" width=\"11\" height=\"17\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M206 136 V106\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"215\" cy=\"123\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"210\" y=\"127\" width=\"11\" height=\"23\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M222 130 V99\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"230\" cy=\"124\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"225\" y=\"129\" width=\"11\" height=\"22\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M237 132 V101\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"126\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"240\" y=\"131\" width=\"11\" height=\"20\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M252 133 V103\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"261\" cy=\"128\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"255\" y=\"132\" width=\"11\" height=\"18\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M267 135 V105\" stroke=\"#3a2733\" stroke-width=\"2\"/><path d=\"M267 105 h14 l-3 5 l3 5 h-14Z\" fill=\"#2a5fa8\"/><circle cx=\"276\" cy=\"130\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"270\" y=\"134\" width=\"11\" height=\"16\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M282 137 V106\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"291\" cy=\"124\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"285\" y=\"128\" width=\"11\" height=\"22\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M297 131 V100\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"306\" cy=\"125\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"300\" y=\"130\" width=\"11\" height=\"21\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M312 132 V102\" stroke=\"#3a2733\" stroke-width=\"2\"/><circle cx=\"321\" cy=\"127\" r=\"4.7\" fill=\"#3a2733\"/><rect x=\"316\" y=\"132\" width=\"11\" height=\"19\" rx=\"4\" fill=\"#3a2733\"/><path d=\"M327 134 V104\" stroke=\"#3a2733\" stroke-width=\"2\"/><g transform=\"translate(170 14)\"><path d=\"M-30 74 Q-58 60 -62 86 Q-52 84 -44 92Z\" fill=\"#e6e9f0\"/><path d=\"M-46 58 Q-56 70 -70 96 Q-52 78 -40 84Z\" fill=\"#dfe3ec\"/><ellipse cx=\"-2\" cy=\"70\" rx=\"42\" ry=\"22\" fill=\"url(#horse)\"/><path d=\"M-30 60 Q-2 52 30 62\" stroke=\"#aeb4c4\" stroke-width=\"2\" fill=\"none\"/><path d=\"M24 62 Q38 38 46 22 L62 18 Q70 22 66 32 L58 36 Q54 46 48 68Z\" fill=\"url(#horse)\"/><path d=\"M62 18 Q74 18 76 28 Q70 36 62 32Z\" fill=\"#f1f3f8\"/><circle cx=\"62\" cy=\"22\" r=\"1.8\" fill=\"#1a1a22\"/><path d=\"M74 26 q2 2 0 4\" stroke=\"#8d92a0\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M52 18 L56 8 L60 18Z\" fill=\"#e6e9f0\"/><path d=\"M44 22 Q30 28 26 46 Q34 36 46 34 Q34 40 30 56 Q40 46 50 40Z\" fill=\"#cfd4e0\"/><path d=\"M22 86 Q16 104 24 120 M34 88 Q42 100 36 114 M-26 88 Q-34 104 -26 122 M-14 90 Q-8 104 -16 116\" stroke=\"url(#horse)\" stroke-width=\"9\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M22 118 l-6 6 M36 112 l4 6 M-26 120 l-6 6 M-16 114 l2 8\" stroke=\"#6a5a4a\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M-14 56 Q-52 30 -66 58 Q-44 56 -30 70Z\" fill=\"url(#cloak)\"/><path d=\"M-10 54 Q-40 34 -54 44\" stroke=\"#3a0907\" stroke-width=\"1.6\" fill=\"none\" opacity=\".7\"/><path d=\"M-14 62 Q-14 28 4 26 Q22 28 20 62Z\" fill=\"#f4efe4\"/><path d=\"M-12 40 Q4 52 20 40\" stroke=\"url(#gold)\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"4\" cy=\"14\" r=\"11\" fill=\"url(#skin)\"/><path d=\"M-6 12 Q4 2 14 12 Q12 24 4 28 Q-4 24 -6 12Z\" fill=\"#3a2414\" opacity=\".9\"/><circle cx=\"4\" cy=\"14\" r=\"9.6\" fill=\"url(#skin)\"/><path d=\"M-7 8 L-6 -6 L-1 2 L4 -9 L9 2 L14 -6 L15 8Z\" fill=\"url(#gold)\" stroke=\"#7a520c\" stroke-width=\"1.2\"/><path d=\"M12 36 L40 -8\" stroke=\"#f4efe4\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M40 -8 L46 -30\" stroke=\"#fff\" stroke-width=\"3.4\" stroke-linecap=\"round\"/><circle cx=\"46\" cy=\"-30\" r=\"9\" fill=\"#fff\" opacity=\".5\"/><path d=\"M33 4 L47 8\" stroke=\"url(#gold)\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><circle cx=\"4\" cy=\"140\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"-3\" y=\"146\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M12 149 V112\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"132\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"13\" y=\"138\" width=\"13\" height=\"28\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M28 141 V104\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"36\" cy=\"135\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"29\" y=\"140\" width=\"13\" height=\"25\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M43 144 V106\" stroke=\"#1a1220\" stroke-width=\"2\"/><path d=\"M43 106 h16 l-3 5 l3 5 h-16Z\" fill=\"#c9342a\"/><circle cx=\"46\" cy=\"137\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"40\" y=\"142\" width=\"13\" height=\"23\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M54 146 V108\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"62\" cy=\"139\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"56\" y=\"145\" width=\"13\" height=\"21\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M70 148 V110\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"73\" cy=\"131\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"67\" y=\"137\" width=\"13\" height=\"29\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M81 140 V103\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"89\" cy=\"134\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"82\" y=\"139\" width=\"13\" height=\"26\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M97 142 V105\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"136\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"98\" y=\"141\" width=\"13\" height=\"24\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M113 145 V107\" stroke=\"#1a1220\" stroke-width=\"2\"/><path d=\"M113 107 h16 l-3 5 l3 5 h-16Z\" fill=\"#d98a3c\"/><circle cx=\"116\" cy=\"138\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"109\" y=\"144\" width=\"13\" height=\"22\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M123 147 V109\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"132\" cy=\"140\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"125\" y=\"146\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M139 149 V112\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"132\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"136\" y=\"138\" width=\"13\" height=\"28\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M150 141 V104\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"158\" cy=\"135\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"152\" y=\"140\" width=\"13\" height=\"25\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M166 144 V106\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"174\" cy=\"137\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"167\" y=\"142\" width=\"13\" height=\"23\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M182 146 V108\" stroke=\"#1a1220\" stroke-width=\"2\"/><path d=\"M182 108 h16 l-3 5 l3 5 h-16Z\" fill=\"#c9342a\"/><circle cx=\"185\" cy=\"139\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"178\" y=\"145\" width=\"13\" height=\"21\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M193 148 V110\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"201\" cy=\"131\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"194\" y=\"137\" width=\"13\" height=\"29\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M208 140 V103\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"212\" cy=\"134\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"205\" y=\"139\" width=\"13\" height=\"26\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M219 142 V105\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"227\" cy=\"136\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"221\" y=\"141\" width=\"13\" height=\"24\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M235 145 V107\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"243\" cy=\"138\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"237\" y=\"144\" width=\"13\" height=\"22\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M251 147 V109\" stroke=\"#1a1220\" stroke-width=\"2\"/><path d=\"M251 109 h16 l-3 5 l3 5 h-16Z\" fill=\"#d98a3c\"/><circle cx=\"254\" cy=\"140\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"247\" y=\"146\" width=\"13\" height=\"20\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M262 149 V112\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"132\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"263\" y=\"138\" width=\"13\" height=\"28\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M278 141 V104\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"281\" cy=\"135\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"274\" y=\"140\" width=\"13\" height=\"25\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M288 144 V106\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"296\" cy=\"137\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"290\" y=\"142\" width=\"13\" height=\"23\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M304 146 V108\" stroke=\"#1a1220\" stroke-width=\"2\"/><circle cx=\"312\" cy=\"139\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"306\" y=\"145\" width=\"13\" height=\"21\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M320 148 V110\" stroke=\"#1a1220\" stroke-width=\"2\"/><path d=\"M320 110 h16 l-3 5 l3 5 h-16Z\" fill=\"#c9342a\"/><circle cx=\"323\" cy=\"131\" r=\"5.7\" fill=\"#1a1220\"/><rect x=\"317\" y=\"137\" width=\"13\" height=\"29\" rx=\"4\" fill=\"#1a1220\"/><path d=\"M331 140 V103\" stroke=\"#1a1220\" stroke-width=\"2\"/></g>\n<rect x=\"52\" y=\"1164\" width=\"340\" height=\"168\" rx=\"12\" fill=\"none\" stroke=\"#e8dcb4\" stroke-opacity=\".45\" stroke-width=\"1.5\"/>\n<rect x=\"106\" y=\"1340\" width=\"232\" height=\"46\" rx=\"23\" fill=\"url(#pGold)\" stroke=\"#e8c76a\" stroke-width=\"3\"/>\n<text x=\"222\" y=\"1370\" font-size=\"21\" font-weight=\"700\" fill=\"#ffe08a\" text-anchor=\"middle\" textLength=\"131\" lengthAdjust=\"spacingAndGlyphs\">REINO MILENAR</text>\n<rect x=\"54\" y=\"1398\" width=\"6\" height=\"6\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"1406\" font-size=\"17\" font-weight=\"600\" fill=\"#fff\" text-anchor=\"start\" textLength=\"264\" lengthAdjust=\"spacingAndGlyphs\">A RESSURREIÇÃO DE TODOS OS SANTOS</text>\n<rect x=\"54\" y=\"1423\" width=\"6\" height=\"6\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"1431\" font-size=\"17\" font-weight=\"600\" fill=\"#fff\" text-anchor=\"start\" textLength=\"160\" lengthAdjust=\"spacingAndGlyphs\">O TRIBUNAL DE CRISTO</text>\n<rect x=\"54\" y=\"1448\" width=\"6\" height=\"6\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"1456\" font-size=\"17\" font-weight=\"600\" fill=\"#fff\" text-anchor=\"start\" textLength=\"144\" lengthAdjust=\"spacingAndGlyphs\">A CEIA DO CORDEIRO</text>\n<rect x=\"54\" y=\"1473\" width=\"6\" height=\"6\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"1481\" font-size=\"17\" font-weight=\"600\" fill=\"#fff\" text-anchor=\"start\" textLength=\"176\" lengthAdjust=\"spacingAndGlyphs\">A BATALHA DO ARMAGEDOM</text>\n<rect x=\"54\" y=\"1498\" width=\"6\" height=\"6\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"1506\" font-size=\"17\" font-weight=\"600\" fill=\"#fff\" text-anchor=\"start\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">A BESTA E O FALSO PROFETA</text>\n<text x=\"70\" y=\"1528\" font-size=\"17\" font-weight=\"600\" fill=\"#fff\" text-anchor=\"start\" textLength=\"200\" lengthAdjust=\"spacingAndGlyphs\">SERÃO LANÇADOS NO INFERNO</text>\n<rect x=\"54\" y=\"1545\" width=\"6\" height=\"6\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"1553\" font-size=\"17\" font-weight=\"600\" fill=\"#fff\" text-anchor=\"start\" textLength=\"184\" lengthAdjust=\"spacingAndGlyphs\">O JULGAMENTO DAS NAÇÕES</text>\n<rect x=\"54\" y=\"1570\" width=\"6\" height=\"6\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"1578\" font-size=\"17\" font-weight=\"600\" fill=\"#fff\" text-anchor=\"start\" textLength=\"120\" lengthAdjust=\"spacingAndGlyphs\">SATANÁS É PRESO</text>\n<rect x=\"52\" y=\"1629\" width=\"9\" height=\"9\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"1639\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"start\" textLength=\"308\" lengthAdjust=\"spacingAndGlyphs\">A BATALHA DE GOGUE E MAGOGUE</text>\n<g transform=\"translate(52 1653)\" clip-path=\"url(#ill)\"><rect width=\"340\" height=\"168\" fill=\"url(#sky6)\"/><circle cx=\"170\" cy=\"98\" r=\"90\" fill=\"url(#sun)\" opacity=\".55\"/><path d=\"M0 96 L46 44 L86 84 L132 30 L184 88 L230 46 L282 90 L340 52 V168 H0Z\" fill=\"#5a4658\"/><path d=\"M0 120 L56 76 L108 112 L168 70 L226 116 L280 80 L340 110 V168 H0Z\" fill=\"#3e3446\"/><path d=\"M132 30 L124 44 L136 40 L142 48Z M46 44 L40 54 L50 52Z\" fill=\"#e8dfe8\" opacity=\".6\"/><circle cx=\"4\" cy=\"118\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"-1\" y=\"122\" width=\"10\" height=\"14\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M10 124 V97\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"112\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"13\" y=\"116\" width=\"10\" height=\"20\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M24 118 V91\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"27\" cy=\"114\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"22\" y=\"118\" width=\"10\" height=\"18\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M33 120 V93\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><path d=\"M33 93 h12 l-3 5 l3 5 h-12Z\" fill=\"#a8281f\"/><circle cx=\"41\" cy=\"115\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"36\" y=\"119\" width=\"10\" height=\"17\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M47 122 V94\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"117\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"45\" y=\"121\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M56 123 V96\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"59\" cy=\"111\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"55\" y=\"115\" width=\"10\" height=\"21\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M65 118 V90\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"73\" cy=\"113\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"69\" y=\"117\" width=\"10\" height=\"19\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M79 119 V92\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"114\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"78\" y=\"118\" width=\"10\" height=\"18\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M88 121 V94\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><path d=\"M88 94 h12 l-3 5 l3 5 h-12Z\" fill=\"#a8281f\"/><circle cx=\"97\" cy=\"116\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"92\" y=\"120\" width=\"10\" height=\"16\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M102 122 V95\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"106\" cy=\"118\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"101\" y=\"122\" width=\"10\" height=\"14\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M111 124 V97\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"115\" cy=\"112\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"110\" y=\"116\" width=\"10\" height=\"20\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M120 118 V91\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"129\" cy=\"114\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"124\" y=\"118\" width=\"10\" height=\"18\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M134 120 V93\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"138\" cy=\"115\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"133\" y=\"119\" width=\"10\" height=\"17\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M143 122 V94\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><path d=\"M143 94 h12 l-3 5 l3 5 h-12Z\" fill=\"#a8281f\"/><circle cx=\"152\" cy=\"117\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"147\" y=\"121\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M157 123 V96\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"161\" cy=\"111\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"156\" y=\"115\" width=\"10\" height=\"21\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M167 118 V90\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"113\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"165\" y=\"117\" width=\"10\" height=\"19\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M176 119 V92\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"184\" cy=\"114\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"179\" y=\"118\" width=\"10\" height=\"18\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M190 121 V94\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"193\" cy=\"116\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"188\" y=\"120\" width=\"10\" height=\"16\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M199 122 V95\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><path d=\"M199 95 h12 l-3 5 l3 5 h-12Z\" fill=\"#a8281f\"/><circle cx=\"207\" cy=\"118\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"202\" y=\"122\" width=\"10\" height=\"14\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M213 124 V97\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"216\" cy=\"112\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"211\" y=\"116\" width=\"10\" height=\"20\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M222 118 V91\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"114\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"221\" y=\"118\" width=\"10\" height=\"18\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M231 120 V93\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"239\" cy=\"115\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"235\" y=\"119\" width=\"10\" height=\"17\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M245 122 V94\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"248\" cy=\"117\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"244\" y=\"121\" width=\"10\" height=\"15\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M254 123 V96\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><path d=\"M254 96 h12 l-3 5 l3 5 h-12Z\" fill=\"#a8281f\"/><circle cx=\"263\" cy=\"111\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"258\" y=\"115\" width=\"10\" height=\"21\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M268 118 V90\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"272\" cy=\"113\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"267\" y=\"117\" width=\"10\" height=\"19\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M277 119 V92\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"281\" cy=\"114\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"276\" y=\"118\" width=\"10\" height=\"18\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M286 121 V94\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"295\" cy=\"116\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"290\" y=\"120\" width=\"10\" height=\"16\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M300 122 V95\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"304\" cy=\"118\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"299\" y=\"122\" width=\"10\" height=\"14\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M309 124 V97\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><path d=\"M309 97 h12 l-3 5 l3 5 h-12Z\" fill=\"#a8281f\"/><circle cx=\"318\" cy=\"112\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"313\" y=\"116\" width=\"10\" height=\"20\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M323 118 V91\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"327\" cy=\"114\" r=\"4.2\" fill=\"#2a1f2c\"/><rect x=\"322\" y=\"118\" width=\"10\" height=\"18\" rx=\"4\" fill=\"#2a1f2c\"/><path d=\"M333 120 V93\" stroke=\"#2a1f2c\" stroke-width=\"2\"/><circle cx=\"4\" cy=\"132\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"-2\" y=\"137\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#150d17\"/><path d=\"M11 140 V106\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"125\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"12\" y=\"130\" width=\"12\" height=\"25\" rx=\"4\" fill=\"#150d17\"/><path d=\"M25 133 V99\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"32\" cy=\"127\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"26\" y=\"132\" width=\"12\" height=\"23\" rx=\"4\" fill=\"#150d17\"/><path d=\"M39 135 V101\" stroke=\"#150d17\" stroke-width=\"2\"/><path d=\"M39 101 h15 l-3 5 l3 5 h-15Z\" fill=\"#c9342a\"/><circle cx=\"45\" cy=\"129\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"39\" y=\"134\" width=\"12\" height=\"21\" rx=\"4\" fill=\"#150d17\"/><path d=\"M52 137 V103\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"59\" cy=\"131\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"53\" y=\"136\" width=\"12\" height=\"19\" rx=\"4\" fill=\"#150d17\"/><path d=\"M66 139 V105\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"68\" cy=\"124\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"62\" y=\"129\" width=\"12\" height=\"26\" rx=\"4\" fill=\"#150d17\"/><path d=\"M75 132 V98\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"126\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"76\" y=\"131\" width=\"12\" height=\"24\" rx=\"4\" fill=\"#150d17\"/><path d=\"M89 134 V100\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"128\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"89\" y=\"133\" width=\"12\" height=\"22\" rx=\"4\" fill=\"#150d17\"/><path d=\"M102 136 V102\" stroke=\"#150d17\" stroke-width=\"2\"/><path d=\"M102 102 h15 l-3 5 l3 5 h-15Z\" fill=\"#2a5fa8\"/><circle cx=\"109\" cy=\"130\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"103\" y=\"135\" width=\"12\" height=\"20\" rx=\"4\" fill=\"#150d17\"/><path d=\"M116 138 V104\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"123\" cy=\"132\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"117\" y=\"137\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#150d17\"/><path d=\"M130 140 V106\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"132\" cy=\"125\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"126\" y=\"130\" width=\"12\" height=\"25\" rx=\"4\" fill=\"#150d17\"/><path d=\"M139 133 V99\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"145\" cy=\"127\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"139\" y=\"132\" width=\"12\" height=\"23\" rx=\"4\" fill=\"#150d17\"/><path d=\"M152 135 V101\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"159\" cy=\"129\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"153\" y=\"134\" width=\"12\" height=\"21\" rx=\"4\" fill=\"#150d17\"/><path d=\"M166 137 V103\" stroke=\"#150d17\" stroke-width=\"2\"/><path d=\"M166 103 h15 l-3 5 l3 5 h-15Z\" fill=\"#c9342a\"/><circle cx=\"173\" cy=\"131\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"167\" y=\"136\" width=\"12\" height=\"19\" rx=\"4\" fill=\"#150d17\"/><path d=\"M180 139 V105\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"187\" cy=\"124\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"181\" y=\"129\" width=\"12\" height=\"26\" rx=\"4\" fill=\"#150d17\"/><path d=\"M194 132 V98\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"196\" cy=\"126\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"190\" y=\"131\" width=\"12\" height=\"24\" rx=\"4\" fill=\"#150d17\"/><path d=\"M203 134 V100\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"209\" cy=\"128\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"203\" y=\"133\" width=\"12\" height=\"22\" rx=\"4\" fill=\"#150d17\"/><path d=\"M216 136 V102\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"223\" cy=\"130\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"217\" y=\"135\" width=\"12\" height=\"20\" rx=\"4\" fill=\"#150d17\"/><path d=\"M230 138 V104\" stroke=\"#150d17\" stroke-width=\"2\"/><path d=\"M230 104 h15 l-3 5 l3 5 h-15Z\" fill=\"#2a5fa8\"/><circle cx=\"237\" cy=\"132\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"231\" y=\"137\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#150d17\"/><path d=\"M244 140 V106\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"251\" cy=\"125\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"245\" y=\"130\" width=\"12\" height=\"25\" rx=\"4\" fill=\"#150d17\"/><path d=\"M258 133 V99\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"259\" cy=\"127\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"253\" y=\"132\" width=\"12\" height=\"23\" rx=\"4\" fill=\"#150d17\"/><path d=\"M266 135 V101\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"273\" cy=\"129\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"267\" y=\"134\" width=\"12\" height=\"21\" rx=\"4\" fill=\"#150d17\"/><path d=\"M280 137 V103\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"287\" cy=\"131\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"281\" y=\"136\" width=\"12\" height=\"19\" rx=\"4\" fill=\"#150d17\"/><path d=\"M294 139 V105\" stroke=\"#150d17\" stroke-width=\"2\"/><path d=\"M294 105 h15 l-3 5 l3 5 h-15Z\" fill=\"#c9342a\"/><circle cx=\"301\" cy=\"124\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"295\" y=\"129\" width=\"12\" height=\"26\" rx=\"4\" fill=\"#150d17\"/><path d=\"M308 132 V98\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"314\" cy=\"126\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"308\" y=\"131\" width=\"12\" height=\"24\" rx=\"4\" fill=\"#150d17\"/><path d=\"M321 134 V100\" stroke=\"#150d17\" stroke-width=\"2\"/><circle cx=\"323\" cy=\"128\" r=\"5.2\" fill=\"#150d17\"/><rect x=\"317\" y=\"133\" width=\"12\" height=\"22\" rx=\"4\" fill=\"#150d17\"/><path d=\"M330 136 V102\" stroke=\"#150d17\" stroke-width=\"2\"/><path d=\"M104 168 Q108 124 136 116 Q170 108 204 116 Q232 124 236 168Z\" fill=\"#6a6258\"/><path d=\"M130 130 Q170 120 210 130\" stroke=\"#8c8478\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M118 150 Q140 142 150 156\" stroke=\"#4a443c\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"170\" cy=\"100\" r=\"44\" fill=\"url(#sun)\"/><path d=\"M126 118 L134 82 L152 104 L170 70 L188 104 L206 82 L214 118Z\" fill=\"url(#gold)\" stroke=\"#7a520c\" stroke-width=\"2.4\"/><path d=\"M126 118 Q170 128 214 118 L214 126 Q170 136 126 126Z\" fill=\"#c8941e\" stroke=\"#7a520c\" stroke-width=\"2\"/><path d=\"M140 100 L146 88 M170 96 L170 80 M200 100 L194 88\" stroke=\"#fff6c8\" stroke-width=\"2\" opacity=\".7\"/><circle cx=\"170\" cy=\"112\" r=\"5\" fill=\"#d8231a\" stroke=\"#fff3b0\" stroke-width=\"1\"/><circle cx=\"148\" cy=\"116\" r=\"3.8\" fill=\"#2a63c4\"/><circle cx=\"192\" cy=\"116\" r=\"3.8\" fill=\"#2a63c4\"/></g>\n<rect x=\"52\" y=\"1653\" width=\"340\" height=\"168\" rx=\"12\" fill=\"none\" stroke=\"#e8dcb4\" stroke-opacity=\".45\" stroke-width=\"1.5\"/>\n<rect x=\"54\" y=\"1841\" width=\"6\" height=\"6\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"1849\" font-size=\"17\" font-weight=\"600\" fill=\"#fff\" text-anchor=\"start\" textLength=\"168\" lengthAdjust=\"spacingAndGlyphs\">O GRANDE TRONO BRANCO</text>\n<rect x=\"54\" y=\"1866\" width=\"6\" height=\"6\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"1874\" font-size=\"17\" font-weight=\"600\" fill=\"#fff\" text-anchor=\"start\" textLength=\"128\" lengthAdjust=\"spacingAndGlyphs\">A NOVA JERUSALÉM</text>\n<rect x=\"52\" y=\"1925\" width=\"9\" height=\"9\" fill=\"#e8c76a\"/>\n<text x=\"70\" y=\"1935\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"start\" textLength=\"275\" lengthAdjust=\"spacingAndGlyphs\">O NOVO CÉU E A NOVA TERRA</text>\n<g transform=\"translate(52 1949)\" clip-path=\"url(#ill)\"><rect width=\"340\" height=\"168\" fill=\"url(#sky7)\"/><ellipse cx=\"50\" cy=\"30\" rx=\"40\" ry=\"10\" fill=\"#fff\" opacity=\".8\"/><ellipse cx=\"64\" cy=\"23\" rx=\"24\" ry=\"9\" fill=\"#fff\" opacity=\".85\"/><ellipse cx=\"290\" cy=\"24\" rx=\"46\" ry=\"10\" fill=\"#fff\" opacity=\".8\"/><ellipse cx=\"304\" cy=\"17\" rx=\"28\" ry=\"9\" fill=\"#fff\" opacity=\".85\"/><ellipse cx=\"200\" cy=\"40\" rx=\"34\" ry=\"10\" fill=\"#fff\" opacity=\".8\"/><ellipse cx=\"214\" cy=\"33\" rx=\"20\" ry=\"9\" fill=\"#fff\" opacity=\".85\"/><path d=\"M60 112 Q120 70 170 78 Q230 70 290 112Z\" fill=\"#7bb25a\"/><circle cx=\"170\" cy=\"60\" r=\"62\" fill=\"url(#sun)\"/><rect x=\"112.0\" y=\"70\" width=\"16\" height=\"42\" fill=\"url(#gold)\" stroke=\"#a87414\" stroke-width=\"1\"/><polygon points=\"112.0,70 128.0,70 120,46\" fill=\"#f6d36a\" stroke=\"#a87414\" stroke-width=\"1\"/><rect x=\"118\" y=\"84\" width=\"4\" height=\"8\" fill=\"#fff6c8\" opacity=\".8\"/><rect x=\"129.0\" y=\"54\" width=\"18\" height=\"58\" fill=\"url(#gold)\" stroke=\"#a87414\" stroke-width=\"1\"/><polygon points=\"129.0,54 147.0,54 138,30\" fill=\"#f6d36a\" stroke=\"#a87414\" stroke-width=\"1\"/><rect x=\"136\" y=\"68\" width=\"4\" height=\"8\" fill=\"#fff6c8\" opacity=\".8\"/><rect x=\"144.0\" y=\"40\" width=\"20\" height=\"72\" fill=\"url(#gold)\" stroke=\"#a87414\" stroke-width=\"1\"/><polygon points=\"144.0,40 164.0,40 154,16\" fill=\"#f6d36a\" stroke=\"#a87414\" stroke-width=\"1\"/><rect x=\"152\" y=\"54\" width=\"4\" height=\"8\" fill=\"#fff6c8\" opacity=\".8\"/><rect x=\"158.0\" y=\"28\" width=\"24\" height=\"84\" fill=\"url(#gold)\" stroke=\"#a87414\" stroke-width=\"1\"/><polygon points=\"158.0,28 182.0,28 170,4\" fill=\"#f6d36a\" stroke=\"#a87414\" stroke-width=\"1\"/><rect x=\"168\" y=\"42\" width=\"4\" height=\"8\" fill=\"#fff6c8\" opacity=\".8\"/><rect x=\"178.0\" y=\"40\" width=\"20\" height=\"72\" fill=\"url(#gold)\" stroke=\"#a87414\" stroke-width=\"1\"/><polygon points=\"178.0,40 198.0,40 188,16\" fill=\"#f6d36a\" stroke=\"#a87414\" stroke-width=\"1\"/><rect x=\"186\" y=\"54\" width=\"4\" height=\"8\" fill=\"#fff6c8\" opacity=\".8\"/><rect x=\"195.0\" y=\"56\" width=\"18\" height=\"56\" fill=\"url(#gold)\" stroke=\"#a87414\" stroke-width=\"1\"/><polygon points=\"195.0,56 213.0,56 204,32\" fill=\"#f6d36a\" stroke=\"#a87414\" stroke-width=\"1\"/><rect x=\"202\" y=\"70\" width=\"4\" height=\"8\" fill=\"#fff6c8\" opacity=\".8\"/><rect x=\"212.0\" y=\"72\" width=\"16\" height=\"40\" fill=\"url(#gold)\" stroke=\"#a87414\" stroke-width=\"1\"/><polygon points=\"212.0,72 228.0,72 220,48\" fill=\"#f6d36a\" stroke=\"#a87414\" stroke-width=\"1\"/><rect x=\"218\" y=\"86\" width=\"4\" height=\"8\" fill=\"#fff6c8\" opacity=\".8\"/><path d=\"M150 112 V100 Q170 80 190 100 V112Z\" fill=\"#f6d36a\" stroke=\"#a87414\" stroke-width=\"1.2\"/><path d=\"M160 112 V102 Q170 92 180 102 V112Z\" fill=\"#fff3c0\"/><path d=\"M0 108 Q60 96 120 112 T240 108 T340 100 V168 H0Z\" fill=\"#4f9a47\"/><path d=\"M0 134 Q80 118 170 136 T340 126 V168 H0Z\" fill=\"#2f7a3a\"/><path d=\"M236 70 L252 70 L256 120 Q246 126 232 120Z\" fill=\"#9aa0a8\"/><path d=\"M242 70 L246 118 M250 72 L252 116\" stroke=\"#e6f4ff\" stroke-width=\"3\" opacity=\".85\"/><path d=\"M240 120 Q214 134 186 138 Q150 142 142 156 Q136 166 150 168 H214 Q198 156 224 148 Q262 138 262 124Z\" fill=\"url(#water)\"/><path d=\"M160 148 Q180 142 200 146 M216 140 Q232 134 248 130\" stroke=\"#e6f4ff\" stroke-width=\"2\" fill=\"none\" opacity=\".8\"/><g transform=\"translate(30 150) scale(1.0)\"><path d=\"M-3 0 L-4 -40 L4 -40 L3 0Z\" fill=\"#5a3a1c\"/><circle cx=\"0\" cy=\"-56\" r=\"22\" fill=\"#2e8a3a\"/><circle cx=\"-16\" cy=\"-44\" r=\"16\" fill=\"#3a9a46\"/><circle cx=\"16\" cy=\"-44\" r=\"16\" fill=\"#276f30\"/><circle cx=\"-4\" cy=\"-62\" r=\"12\" fill=\"#52b05a\" opacity=\".8\"/></g><g transform=\"translate(70 142) scale(0.75)\"><path d=\"M-3 0 L-4 -40 L4 -40 L3 0Z\" fill=\"#5a3a1c\"/><circle cx=\"0\" cy=\"-56\" r=\"22\" fill=\"#2e8a3a\"/><circle cx=\"-16\" cy=\"-44\" r=\"16\" fill=\"#3a9a46\"/><circle cx=\"16\" cy=\"-44\" r=\"16\" fill=\"#276f30\"/><circle cx=\"-4\" cy=\"-62\" r=\"12\" fill=\"#52b05a\" opacity=\".8\"/></g><g transform=\"translate(310 148) scale(1.0)\"><path d=\"M-3 0 L-4 -40 L4 -40 L3 0Z\" fill=\"#5a3a1c\"/><circle cx=\"0\" cy=\"-56\" r=\"22\" fill=\"#2e8a3a\"/><circle cx=\"-16\" cy=\"-44\" r=\"16\" fill=\"#3a9a46\"/><circle cx=\"16\" cy=\"-44\" r=\"16\" fill=\"#276f30\"/><circle cx=\"-4\" cy=\"-62\" r=\"12\" fill=\"#52b05a\" opacity=\".8\"/></g><g transform=\"translate(280 140) scale(0.7)\"><path d=\"M-3 0 L-4 -40 L4 -40 L3 0Z\" fill=\"#5a3a1c\"/><circle cx=\"0\" cy=\"-56\" r=\"22\" fill=\"#2e8a3a\"/><circle cx=\"-16\" cy=\"-44\" r=\"16\" fill=\"#3a9a46\"/><circle cx=\"16\" cy=\"-44\" r=\"16\" fill=\"#276f30\"/><circle cx=\"-4\" cy=\"-62\" r=\"12\" fill=\"#52b05a\" opacity=\".8\"/></g><circle cx=\"100\" cy=\"150\" r=\"2.6\" fill=\"#e8559a\"/><circle cx=\"110\" cy=\"158\" r=\"2.6\" fill=\"#ffd23a\"/><circle cx=\"120\" cy=\"152\" r=\"2.6\" fill=\"#fff\"/><circle cx=\"262\" cy=\"156\" r=\"2.6\" fill=\"#e8559a\"/><circle cx=\"274\" cy=\"160\" r=\"2.6\" fill=\"#ffd23a\"/><path d=\"M120 30 q4 -4 8 0 q4 -4 8 0 M200 20 q3 -3 6 0 q3 -3 6 0\" stroke=\"#33445a\" stroke-width=\"1.6\" fill=\"none\"/></g>\n<rect x=\"52\" y=\"1949\" width=\"340\" height=\"168\" rx=\"12\" fill=\"none\" stroke=\"#e8dcb4\" stroke-opacity=\".45\" stroke-width=\"1.5\"/>\n<rect x=\"100\" y=\"2125\" width=\"244\" height=\"46\" rx=\"23\" fill=\"url(#pGreen)\" stroke=\"#bfe3b8\" stroke-width=\"3\"/>\n<text x=\"222\" y=\"2155\" font-size=\"21\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" textLength=\"192\" lengthAdjust=\"spacingAndGlyphs\">A ETERNIDADE FUTURA</text>\n<line x1=\"26\" y1=\"46\" x2=\"26\" y2=\"1933\" stroke=\"#e8dcb4\" stroke-opacity=\".85\" stroke-width=\"3\"/>\n<line x1=\"26\" y1=\"1933\" x2=\"26\" y2=\"2203\" stroke=\"#e8dcb4\" stroke-opacity=\".4\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/>\n<path d=\"M14 46h9M14 54h5M14 62h5M14 70h5M14 78h5M14 86h9M14 94h5M14 102h5M14 110h5M14 118h5M14 126h9M14 134h5M14 142h5M14 150h5M14 158h5M14 166h9M14 174h5M14 182h5M14 190h5M14 198h5M14 206h9M14 214h5M14 222h5M14 230h5M14 238h5M14 246h9M14 254h5M14 262h5M14 270h5M14 278h5M14 286h9M14 294h5M14 302h5M14 310h5M14 318h5M14 326h9M14 334h5M14 342h5M14 350h5M14 358h5M14 366h9M14 374h5M14 382h5M14 390h5M14 398h5M14 406h9M14 414h5M14 422h5M14 430h5M14 438h5M14 446h9M14 454h5M14 462h5M14 470h5M14 478h5M14 486h9M14 494h5M14 502h5M14 510h5M14 518h5M14 526h9M14 534h5M14 542h5M14 550h5M14 558h5M14 566h9M14 574h5M14 582h5M14 590h5M14 598h5M14 606h9M14 614h5M14 622h5M14 630h5M14 638h5M14 646h9M14 654h5M14 662h5M14 670h5M14 678h5M14 686h9M14 694h5M14 702h5M14 710h5M14 718h5M14 726h9M14 734h5M14 742h5M14 750h5M14 758h5M14 766h9M14 774h5M14 782h5M14 790h5M14 798h5M14 806h9M14 814h5M14 822h5M14 830h5M14 838h5M14 846h9M14 854h5M14 862h5M14 870h5M14 878h5M14 886h9M14 894h5M14 902h5M14 910h5M14 918h5M14 926h9M14 934h5M14 942h5M14 950h5M14 958h5M14 966h9M14 974h5M14 982h5M14 990h5M14 998h5M14 1006h9M14 1014h5M14 1022h5M14 1030h5M14 1038h5M14 1046h9M14 1054h5M14 1062h5M14 1070h5M14 1078h5M14 1086h9M14 1094h5M14 1102h5M14 1110h5M14 1118h5M14 1126h9M14 1134h5M14 1142h5M14 1150h5M14 1158h5M14 1166h9M14 1174h5M14 1182h5M14 1190h5M14 1198h5M14 1206h9M14 1214h5M14 1222h5M14 1230h5M14 1238h5M14 1246h9M14 1254h5M14 1262h5M14 1270h5M14 1278h5M14 1286h9M14 1294h5M14 1302h5M14 1310h5M14 1318h5M14 1326h9M14 1334h5M14 1342h5M14 1350h5M14 1358h5M14 1366h9M14 1374h5M14 1382h5M14 1390h5M14 1398h5M14 1406h9M14 1414h5M14 1422h5M14 1430h5M14 1438h5M14 1446h9M14 1454h5M14 1462h5M14 1470h5M14 1478h5M14 1486h9M14 1494h5M14 1502h5M14 1510h5M14 1518h5M14 1526h9M14 1534h5M14 1542h5M14 1550h5M14 1558h5M14 1566h9M14 1574h5M14 1582h5M14 1590h5M14 1598h5M14 1606h9M14 1614h5M14 1622h5M14 1630h5M14 1638h5M14 1646h9M14 1654h5M14 1662h5M14 1670h5M14 1678h5M14 1686h9M14 1694h5M14 1702h5M14 1710h5M14 1718h5M14 1726h9M14 1734h5M14 1742h5M14 1750h5M14 1758h5M14 1766h9M14 1774h5M14 1782h5M14 1790h5M14 1798h5M14 1806h9M14 1814h5M14 1822h5M14 1830h5M14 1838h5M14 1846h9M14 1854h5M14 1862h5M14 1870h5M14 1878h5M14 1886h9M14 1894h5M14 1902h5M14 1910h5M14 1918h5M14 1926h9M14 1934h5M14 1942h5M14 1950h5M14 1958h5M14 1966h9M14 1974h5M14 1982h5M14 1990h5M14 1998h5M14 2006h9M14 2014h5M14 2022h5M14 2030h5M14 2038h5M14 2046h9M14 2054h5M14 2062h5M14 2070h5M14 2078h5M14 2086h9M14 2094h5M14 2102h5M14 2110h5M14 2118h5M14 2126h9M14 2134h5M14 2142h5M14 2150h5M14 2158h5M14 2166h9M14 2174h5M14 2182h5M14 2190h5M14 2198h5\" stroke=\"#e8dcb4\" stroke-opacity=\".35\" stroke-width=\"1.4\"/>\n<circle cx=\"26\" cy=\"46\" r=\"9\" fill=\"#fff6e0\" stroke=\"#7b6a3c\" stroke-width=\"2.5\"/>\n<circle cx=\"26\" cy=\"288\" r=\"9\" fill=\"#fff6e0\" stroke=\"#7b6a3c\" stroke-width=\"2.5\"/>\n<circle cx=\"26\" cy=\"530\" r=\"9\" fill=\"#fff6e0\" stroke=\"#7b6a3c\" stroke-width=\"2.5\"/>\n<circle cx=\"26\" cy=\"844\" r=\"9\" fill=\"#fff6e0\" stroke=\"#7b6a3c\" stroke-width=\"2.5\"/>\n<circle cx=\"26\" cy=\"1148\" r=\"9\" fill=\"#fff6e0\" stroke=\"#7b6a3c\" stroke-width=\"2.5\"/>\n<circle cx=\"26\" cy=\"1637\" r=\"9\" fill=\"#fff6e0\" stroke=\"#7b6a3c\" stroke-width=\"2.5\"/>\n<circle cx=\"26\" cy=\"1933\" r=\"9\" fill=\"#fff6e0\" stroke=\"#7b6a3c\" stroke-width=\"2.5\"/>\n<line x1=\"52\" y1=\"2193\" x2=\"392\" y2=\"2193\" stroke=\"#e8dcb4\" stroke-opacity=\".45\" stroke-width=\"1.5\"/>\n<text x=\"222\" y=\"2223\" font-size=\"16\" font-weight=\"400\" fill=\"#efe6c8\" text-anchor=\"middle\" textLength=\"302\" lengthAdjust=\"spacingAndGlyphs\">Não sabemos o dia, nem a hora, mas conhecemos</text>\n<text x=\"222\" y=\"2246\" font-size=\"16\" font-weight=\"400\" fill=\"#efe6c8\" text-anchor=\"middle\" textLength=\"276\" lengthAdjust=\"spacingAndGlyphs\">a promessa. Enquanto os sinais anunciam o</text>\n<text x=\"222\" y=\"2269\" font-size=\"16\" font-weight=\"400\" fill=\"#efe6c8\" text-anchor=\"middle\" textLength=\"309\" lengthAdjust=\"spacingAndGlyphs\">cumprimento das Escrituras, a igreja é chamada</text>\n<text x=\"222\" y=\"2292\" font-size=\"16\" font-weight=\"400\" fill=\"#efe6c8\" text-anchor=\"middle\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">a permanecer vigilante, com os olhos na</text>\n<text x=\"222\" y=\"2315\" font-size=\"16\" font-weight=\"400\" fill=\"#efe6c8\" text-anchor=\"middle\" textLength=\"262\" lengthAdjust=\"spacingAndGlyphs\">eternidade e o coração preparado para o</text>\n<text x=\"222\" y=\"2338\" font-size=\"16\" font-weight=\"400\" fill=\"#efe6c8\" text-anchor=\"middle\" textLength=\"222\" lengthAdjust=\"spacingAndGlyphs\">encontro com o Rei que há de vir.</text>\n</svg>"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A pergunta que divide as linhas é se o arrebatamento acontece antes ou depois da grande tribulação. A nossa leitura é que será **antes**, mas o essencial vem primeiro:"
+        },
+        {
+          "tipo": "callout",
+          "texto": "O essencial é crer que Jesus voltará e que a igreja será arrebatada."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A nossa forma de interpretar a Bíblia é simples: **exatamente como está escrito**. Se a Bíblia diz que Jesus pisará no monte das Oliveiras, em Jerusalém, cremos que ele pisará ali. Se diz que ele reinará por mil anos, cremos num reino **literal** de mil anos na terra, um reino de paz e de justiça."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Antes da grande tribulação"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Para ser salvo e desfrutar da vida eterna, basta crer em Jesus. Já o **livramento da grande tribulação** é uma promessa que vem com condições: vigiar e orar, guardar a palavra da perseverança e manter o coração aceso, com o anseio pela volta de Cristo de uma noiva apaixonada."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Apocalipse 22.17",
+          "texto": "O Espírito e a noiva dizem: Vem! Aquele que ouve diga: Vem! Aquele que tem sede venha, e quem quiser receba de graça a água da vida."
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "timeline",
+          "dados": {
+            "itens": [
+              {
+                "icon": "1",
+                "titulo": "Arrebatamento",
+                "desc": "A igreja vencedora é **levada** ao encontro de Cristo. É o evento que **inicia** toda a sequência."
+              },
+              {
+                "icon": "2",
+                "titulo": "Surge o anticristo",
+                "desc": "A Bíblia o chama de **besta**, e o **falso profeta** o acompanha. Não sabemos com precisão quanto tempo depois do arrebatamento ele se manifesta."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Os sete anos"
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "timeline",
+          "dados": {
+            "itens": [
+              {
+                "icon": "3",
+                "titulo": "Acordo de sete anos",
+                "desc": "O anticristo firma um acordo com **Israel**. Será alguém de grande autoridade e influência."
+              },
+              {
+                "icon": "4",
+                "titulo": "Três anos e meio de paz",
+                "desc": "Ele consegue permissão para **reconstruir o templo**, num lugar que hoje está sob domínio muçulmano."
+              },
+              {
+                "icon": "5",
+                "titulo": "A profanação",
+                "desc": "Ele coloca a **própria imagem** no templo e exige adoração: é a abominação da desolação. O acordo se rompe."
+              },
+              {
+                "icon": "6",
+                "titulo": "Grande tribulação",
+                "desc": "Três anos e meio de **perseguição** a cristãos e judeus, com muito derramamento de sangue. Quem foi arrebatado antes não passa por ela."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "A volta de Jesus"
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "timeline",
+          "dados": {
+            "itens": [
+              {
+                "icon": "7",
+                "titulo": "Volta nos ares",
+                "desc": "Jesus volta nos ares e os que morreram em Cristo **ressuscitam**."
+              },
+              {
+                "icon": "8",
+                "titulo": "Tribunal de Cristo",
+                "desc": "As nossas obras são **testadas** e recebemos o galardão e a recompensa."
+              },
+              {
+                "icon": "9",
+                "titulo": "Ceia do Cordeiro",
+                "desc": "A celebração, também nos ares."
+              },
+              {
+                "icon": "10",
+                "titulo": "Armagedom",
+                "desc": "Jesus não volta com anjinhos tocando harpa: as nações se voltam contra ele, com um exército de **200 milhões** de soldados. É a batalha do **vale de Megido**."
+              },
+              {
+                "icon": "11",
+                "titulo": "Julgamento das nações",
+                "desc": "A besta e o falso profeta são lançados no **inferno**, as nações são julgadas e **Satanás é preso**."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "O reino e a eternidade"
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "timeline",
+          "dados": {
+            "itens": [
+              {
+                "icon": "12",
+                "titulo": "O Milênio",
+                "desc": "Cristo reina em Jerusalém sobre toda a terra por **mil anos**. Os vencedores reinam com ele, uns sobre nações, outros sobre cidades. Os demais crentes participam, mas **sem posição de autoridade**."
+              },
+              {
+                "icon": "13",
+                "titulo": "Gogue e Magogue",
+                "desc": "Satanás é solto, seduz muitos e provoca a **última rebelião**."
+              },
+              {
+                "icon": "14",
+                "titulo": "Grande Trono Branco",
+                "desc": "É a segunda ressurreição, a dos que morreram **sem Cristo**, para um julgamento de condenação. Para quem está em Cristo, **já não há condenação**."
+              },
+              {
+                "icon": "15",
+                "titulo": "Novos céus e nova terra",
+                "desc": "A nova Jerusalém **desce** do céu e tudo é restaurado."
+              },
+              {
+                "icon": "16",
+                "titulo": "Eternidade futura",
+                "desc": "Reinamos e vivemos com Cristo **para sempre**."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Apocalipse 21.1-2",
+          "texto": "Vi novo céu e nova terra, pois o primeiro céu e a primeira terra passaram, e o mar já não existe. Vi também a santa cidade, a nova Jerusalém, que descia do céu, da parte de Deus, ataviada como noiva adornada para o seu esposo."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O que Apocalipse 21 descreve não é irmos embora para o céu, e sim o **céu descendo à terra**. Tudo o que existe hoje está reservado para o fogo, mas haverá novos céus e nova terra, e tudo será feito novo."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-2",
+      "numero": "2",
+      "titulo": "Discernir os Sinais dos Tempos",
+      "sec_eyebrow": "2o Ponto",
+      "referencias": "Mateus 16.1-3",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "O texto-base está em Mateus 16. Os fariseus e os saduceus pedem a Jesus um sinal vindo do céu, e ele responde com uma pergunta."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Mateus 16.1-3",
+          "texto": "Aproximando-se os fariseus e os saduceus, tentando-o, pediram-lhe que lhes mostrasse um sinal vindo do céu. Ele, porém, lhes respondeu: Chegada a tarde, dizeis: Haverá bom tempo, porque o céu está avermelhado; e pela manhã: Hoje haverá tempestade, porque o céu está de um vermelho sombrio. Sabeis discernir o aspecto do céu e não podeis discernir os sinais dos tempos?"
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "contraste",
+          "dados": {
+            "lado_a": {
+              "label": "Tempo do clima",
+              "titulo": "Sabemos ler",
+              "texto": "Olhamos o céu e sabemos quando vem **chuva**, seca, calor ou frio."
+            },
+            "lado_b": {
+              "label": "Tempo espiritual",
+              "titulo": "Não discernimos",
+              "texto": "Mas não conseguimos ler os **sinais dos tempos** espirituais."
+            }
+          }
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Esta é uma advertência para todos nós. Há muitos sinais proféticos na nossa época e muitos acontecimentos históricos que aparecem nos noticiários."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Não podemos ser cegos para as coisas espirituais: precisamos discernir os sinais dos tempos."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Isso não é misticismo e nem teoria da conspiração: é a **Palavra de Deus**. Dá tristeza ver algo tão sério acontecendo no mundo espiritual sem que muitos crentes percebam que Jesus está às portas. A expressão *sinais dos tempos* foi usada pelo próprio Jesus, por isso precisa ser familiar a cada um de nós."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Para discernir, a mensagem destaca as **duas principais profecias** sobre a volta de Jesus, o que o pastor chama de **relógio da última hora**. A primeira diz respeito a **Israel**; a segunda, ao **governo mundial do anticristo**. Precisamos conhecê-las, compreendê-las e ter revelação delas."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-3",
+      "numero": "3",
+      "titulo": "A Primeira Profecia: Israel, o Relógio de Deus",
+      "sec_eyebrow": "3o Ponto",
+      "referencias": "Mateus 24.32-35 · Lucas 21.24 · Isaías 27.6 · Mateus 24.15,21",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Em Mateus 24, Jesus conversa com judeus religiosos e faz um alerta: prestem atenção à **figueira**. A leitura tradicional, e a nossa, é que a figueira representa **Israel**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Mateus 24.32-35",
+          "texto": "Aprendei, pois, a parábola da figueira: quando já os seus ramos se renovam e as folhas brotam, sabeis que está próximo o verão. Assim também vós: quando virdes todas estas coisas, sabei que está próximo, às portas. Em verdade vos digo que não passará esta geração sem que tudo isto aconteça. Passará o céu e a terra, porém as minhas palavras não passarão."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "No inverno a figueira está seca, e Israel esteve assim por séculos. Quando as folhas **brotam e se renovam**, sabemos que o verão se aproxima. O verão aponta para a volta de Jesus: é a estação em que o sol brilha mais forte, e Cristo é o **sol da justiça**, que virá com toda a glória."
+        },
+        {
+          "tipo": "callout",
+          "texto": "Israel, para nós, é o relógio profético de Deus."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Israel, o maior milagre da nossa geração"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Uma nação que **não existia há quase dois mil anos** passou a existir de novo, com a mesma cultura, a mesma religião e a mesma língua. Povos da Antiguidade, como moabitas e amalequitas, desapareceram; Israel permanece. E o **hebraico**, que só aparecia em cerimônias especiais, voltou a ser falado no dia a dia."
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "timeline",
+          "dados": {
+            "itens": [
+              {
+                "icon": "1",
+                "titulo": "Ano 70",
+                "desc": "O general Tito, filho do imperador Vespasiano, invade Israel e o povo judeu é **espalhado** pelo mundo."
+              },
+              {
+                "icon": "2",
+                "titulo": "1948",
+                "desc": "Um país **nasce em um único dia**."
+              },
+              {
+                "icon": "3",
+                "titulo": "1967",
+                "desc": "Na Guerra dos Seis Dias, Israel enfrenta Egito, Síria e Jordânia ao mesmo tempo e **vence**. Jerusalém volta a ser sua capital."
+              },
+              {
+                "icon": "4",
+                "titulo": "Ainda por vir",
+                "desc": "A parte mais sagrada da cidade, o **monte do templo**, continua sob domínio muçulmano. Os tempos dos gentios ainda não se completaram."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Israel é um país pequeníssimo, do tamanho de Sergipe, o menor estado do Brasil, com boa parte do território em deserto. Mesmo assim, aparece no noticiário todos os dias. É um país de tecnologia de ponta e referência em tratamento de água e irrigação: o deserto floresceu, como anuncia a profecia de Isaías."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Isaías 27.6",
+          "texto": "Dias virão em que Jacó lançará raízes, Israel florescerá e brotará, e se encherá o mundo de fruto."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Há cem anos, a ideia de que Israel voltaria a ser um país era quase impossível. Os estudiosos antigos olhavam para esses textos e não entendiam como se cumpririam. Nós vimos a profecia se cumprir diante dos nossos olhos: só não percebe quem não quer enxergar."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Lucas 21.24",
+          "texto": "Cairão a fio de espada e serão levados cativos para todas as nações; e Jerusalém será pisada por gentios, até que os tempos dos gentios se completem."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Em 1948 a nação foi restaurada e em 1967 Jerusalém foi reconquistada, mas o tempo dos gentios ainda não acabou por completo, porque o monte do templo está nas mãos dos muçulmanos. Hoje parece difícil imaginar que os judeus retomem a esplanada e reconstruam o templo. Mas, como era impensável há cem anos que Israel voltasse a existir, a convicção do pastor é que isso vai acontecer. Como, ninguém sabe."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Por que o templo importa"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O templo reconstruído será o **gatilho** da grande tribulação. Jesus disse que ela começa quando o lugar santo for profanado pelo abominável da desolação:"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Mateus 24.15,21",
+          "texto": "Quando, pois, virdes o abominável da desolação de que falou o profeta Daniel, no lugar santo (quem lê entenda), [...] porque nesse tempo haverá grande tribulação, como desde o princípio do mundo até agora não tem havido e nem haverá jamais."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A profanação é o anticristo colocando a **própria imagem** dentro do templo, o lugar mais sagrado para qualquer judeu. A Bíblia diz que a imagem será capaz de falar e que ele vai exigir ser adorado: autoriza a reconstrução e depois exige que todos se curvem diante dele. Os judeus se recusarão, e começa a grande tribulação de três anos e meio."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A Bíblia **não diz** que o templo será reconstruído antes do arrebatamento, e não é necessário que isso aconteça para sermos arrebatados. É possível até que nem vejamos a reconstrução. Tudo o que precisamos saber é que cada profecia bíblica vai se cumprir. Por isso, **olhe para Israel**: quando a figueira brota, o verão está próximo."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-4",
+      "numero": "4",
+      "titulo": "A Segunda Profecia: O Governo Mundial do Anticristo",
+      "sec_eyebrow": "4o Ponto",
+      "referencias": "2 Tessalonicenses 2.9-10 · Apocalipse 13.7",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "A segunda profecia é o **governo mundial do anticristo**. Paulo o chama de *homem da iniquidade* e mostra de onde vem o seu poder:"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "2 Tessalonicenses 2.9-10",
+          "texto": "cuja vinda é segundo a eficácia de Satanás, com todo poder, e sinais, e prodígios da mentira, e com todos os meios de engano de injustiça aos que perecem, porque não acolheram o amor da verdade para serem salvos."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Não será um governo imposto à força e à custa de sangue. A leitura apresentada é que a população mundial vai **clamar por um líder** que resolva os problemas do mundo. Apocalipse 13 chama o anticristo de **besta** e diz que ele recebe autoridade sobre todas as tribos, povos, línguas e nações:"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Apocalipse 13.7",
+          "texto": "Foi-lhe também dado mover guerra contra os santos e vencê-los; e foi-lhe dada autoridade sobre toda tribo, povo, língua e nação."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Isso não acontece de repente: um governo mundial não vai estampar a manchete de amanhã. É um cenário construído **aos poucos**, para que as pessoas sejam convencidas e queiram participar dele. E essa preparação **já está acontecendo**."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "A rã na panela"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Uma ilustração conhecida: se você joga uma rã em água quente, ela pula na hora; se a coloca em água morna que esquenta devagar, ela não percebe e acaba cozida. Talvez não seja bem assim com a rã de verdade, mas a ilustração descreve o método: quando um tema se **repete à exaustão**, as pessoas deixam de estranhar e de se armar contra ele."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Basta lembrar que a palavra *desquite* já foi motivo de escândalo e hoje o divórcio é algo assimilado, assim como outras mudanças de costume que antes pareceriam absurdas. Uma mensagem repetida muitas vezes passa a ser aceita como verdade, e o mesmo pode acontecer quando o anticristo estabelecer o seu governo."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Como o cenário vai sendo montado"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A mensagem aponta vários sinais de preparação. Eles são leitura do noticiário feita pelo pastor, e não texto bíblico:"
+        },
+        {
+          "tipo": "lista",
+          "itens": [
+            "**Governança global.** Grandes impérios tentaram dominar o mundo e falharam, mas a estratégia mudou: a Liga das Nações depois da Primeira Guerra, a ONU depois da Segunda, conferências do clima com propostas de imposto mundial e uma ênfase crescente em leis mundiais. Palavras como *globalismo* e *globalização* mostram, nessa leitura, o diabo construindo o cenário.",
+            "**Controle pelo medo.** Hitler chegou ao poder de forma democrática e foi mudando as leis a seu favor. O anticristo também não fará uma revolução sangrenta: criará leis e regulamentos. A pandemia é vista como um ensaio, com pessoas abrindo mão de liberdades e de privacidade em nome da segurança, porque quem é tomado de medo é facilmente controlado.",
+            "**Dinheiro digital.** Sem cédulas, todo pagamento deixa rastro: seria possível saber como você consome, de onde vem e para onde vai o seu dinheiro, e identificar quem é contra o sistema, tudo em nome da transparência e do combate à corrupção.",
+            "**Cadastro mundial.** Há propostas de uma espécie de identidade internacional. Na China, a população já é monitorada por câmeras.",
+            "**Inteligência artificial.** Especialistas preveem, para os anos 2040, um chip ligado ao cérebro. Durante muito tempo, alguns estudiosos imaginaram que a besta seria um supercomputador.",
+            "**Ideologias e família.** Nessa leitura, o veganismo, o feminismo e a ideologia de gênero são ideologias que apagam diferenças: igualam vida humana e animal, ou ignoram a biologia. Homens e mulheres são **iguais em valor, com propósitos distintos**, e a família é a coluna da estrutura social. Um povo passivo, sem quem defenda a casa, é mais fácil de governar.",
+            "**Perseguição aos cristãos.** O pastor, que integra uma organização missionária internacional, cita cerca de 200 mil cristãos mortos por ano, sem que a imprensa noticie. Em países islâmicos e comunistas a perseguição vem com prisão, tortura e morte; no Ocidente, vem como um **cerco legislativo** que torna a prática religiosa cada vez mais difícil.",
+            "**Religião mundial.** Em breve deve surgir a união de todas as religiões, a última ação necessária antes do fim."
+          ]
+        },
+        {
+          "tipo": "callout",
+          "texto": "Há uma mente por trás desse sistema, e essa é a mente de Satanás."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O anticristo é a ponta final de um cenário preparado. Por que falar de tudo isso? Para que você saiba **discernir os sinais dos tempos** e para que saiba que, em Cristo, você é **mais do que vencedor**. A nossa bendita esperança é *Maranata*: ora, vem, Senhor Jesus."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-5",
+      "numero": "5",
+      "titulo": "Como Nos Dias de Noé",
+      "sec_eyebrow": "5o Ponto",
+      "referencias": "Mateus 24.37 · Lucas 17.20-27 · Gênesis 4.19,26 · Gênesis 5.24 · 1 Pedro 3.3-4 · João 14.6",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Para fechar, a mensagem volta ao que Jesus disse em Mateus 24 e em Lucas 17: a sua volta será **como nos dias de Noé**."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Mateus 24.37",
+          "texto": "Pois assim como foi nos dias de Noé, será a vinda do Filho do Homem."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Lucas 17.26-27",
+          "texto": "Como foi nos dias de Noé, assim será também nos dias do Filho do Homem. Comiam, bebiam, casavam-se e davam-se em casamento, até ao dia em que Noé entrou na arca, e veio o dilúvio e destruiu a todos."
+        },
+        {
+          "tipo": "callout",
+          "texto": "A volta de Jesus será semelhante ao que aconteceu nos dias de Noé."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Por isso precisamos conhecer **como vivia a geração de Noé** (Gênesis 4 e 5) e ver o que ela tem em comum com a nossa. A mensagem destaca estes sinais:"
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "duplice_grid",
+          "dados": {
+            "itens": [
+              {
+                "num": "1",
+                "nome": "Invocar o nome do Senhor",
+                "texto": "Um tempo em que se passa a invocar o Deus da **aliança** (Gênesis 4.26)."
+              },
+              {
+                "num": "2",
+                "nome": "Aparências",
+                "texto": "Uma geração presa à **futilidade da aparência** (Gênesis 4.19)."
+              },
+              {
+                "num": "3",
+                "nome": "Longevidade",
+                "texto": "Os homens viviam muito, como **Matusalém**."
+              },
+              {
+                "num": "4",
+                "nome": "Entretenimento",
+                "texto": "Uma geração que vive em função do **entretenimento**."
+              },
+              {
+                "num": "5",
+                "nome": "Família distorcida",
+                "texto": "O propósito de Deus para a família é **distorcido**, a começar por Lameque."
+              },
+              {
+                "num": "6",
+                "nome": "Super-homens",
+                "texto": "Crescimento da população e previsão de uma **singularidade** entre homem e máquina."
+              },
+              {
+                "num": "7",
+                "nome": "Arrebatamento",
+                "texto": "Houve um arrebatamento antes do dilúvio: **Enoque**."
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "1. Um tempo de invocar o nome do Senhor"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Gênesis 4.26",
+          "texto": "A Sete nasceu-lhe também um filho, a quem pôs o nome de Enos; daí se começou a invocar o nome do Senhor."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Isso importa porque, até então, invocavam o **Criador**, o Deus de Gênesis 1 (*Elohim*). Em Gênesis 2 aparece o *Senhor Deus*, que já envolve relacionamento. Em Gênesis 4.26 o que está escrito é *Yahweh*, o Deus da **aliança**, e o pastor entende que isso aponta para Cristo."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Hoje, o mundo não é propriamente **antideus**: no Brasil há pouquíssimos ateus, e para muitos Deus é um arquiteto, um criador ou uma energia, uma ideia inclusiva. O mundo é **anticristo**, contra tudo o que diz respeito a Cristo. O choque vem quando Jesus afirma que é o caminho, a verdade e a vida, e isso irrita a mentalidade deste mundo."
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "João 14.6",
+          "texto": "Disse-lhe Jesus: Eu sou o caminho, e a verdade, e a vida; ninguém vem ao Pai senão por mim."
+        },
+        {
+          "tipo": "callout",
+          "texto": "O mundo não é anti-Deus: ele é anticristo."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "2. Uma geração de aparências"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Gênesis 4.19 fala de **Lameque**, casado com duas mulheres. Pelos significados dos nomes, Ada é *ornamento*, Zilá é lida como *aparência*, e a filha, Naamá, significa *encanto*. Vivemos no auge da futilidade da aparência. A Bíblia aponta outro caminho:"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "1 Pedro 3.3-4",
+          "texto": "Seja o adorno de vós outros não o enfeite exterior, como frisados de cabelo, adereços de ouro, aparato de vestuário, mas o homem interior do coração, no incorruptível trajo de um espírito manso e tranquilo, que é de grande valor diante de Deus."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "O pastor brinca: antes de aplicar botox na testa, experimente se encher do Espírito Santo, porque o efeito pode ser bem melhor na alma. Ninguém está sendo proibido, e a mensagem não é contra a saúde nem contra o exercício físico. O alerta é contra a necessidade de **mostrar o corpo** e cultuar a vaidade. Estar na graça não é desculpa para viver sem pudor: use a liberdade perguntando ao Espírito Santo, e não faça nada só porque o mundo faz."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "3. Longevidade humana"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Antes do dilúvio os homens viveram mais do que em qualquer outra época, como **Matusalém**. Nós fazemos parte de uma geração que vive muito: a mulher mais velha do mundo morreu há pouco, aos 117 anos, e a projeção é de uma expectativa de vida de 120 anos para os nossos filhos e netos. Na década de 1950 o brasileiro vivia em torno de 45 a 50 anos; hoje a expectativa é de 76 anos para o homem e mais de 80 para a mulher. As pessoas se casam e têm filhos mais tarde porque morrem mais tarde."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "4. Entretenimento, família e super-homens"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A geração de Noé vivia em função do **entretenimento**, e a **família** teve o propósito de Deus distorcido: Lameque foi o primeiro a se casar com duas mulheres, e houve uniões que ultrapassaram os limites estabelecidos por Deus."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A mensagem cita ainda a previsão de especialistas em inteligência artificial de que, por volta de 2040, haverá a chamada **singularidade**: o cérebro conectado a um chip de IA e a capacidade humana multiplicada, com super-homens vivendo na terra. E o **crescimento da população mundial** é outro paralelo."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "5. Houve um arrebatamento"
+        },
+        {
+          "tipo": "versiculo",
+          "referencia": "Gênesis 5.24",
+          "texto": "Andou Enoque com Deus; e já não era, porque Deus o tomou para si."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Antes do dilúvio houve um arrebatamento: **Enoque** foi levado. Jesus diz que a sua volta será como nos dias de Noé. Se houve arrebatamento naquele tempo, haverá também agora."
+        }
+      ],
+      "anotacoes": []
+    },
+    {
+      "id": "bloco-6",
+      "numero": "6",
+      "titulo": "A Mensagem Escondida nos Nomes",
+      "sec_eyebrow": "6o Ponto",
+      "referencias": "Gênesis 5 · Apocalipse 22.17",
+      "corpo": [
+        {
+          "tipo": "paragrafo",
+          "texto": "Para encerrar, uma **curiosidade bíblica**. De Adão até Noé são **dez gerações** de homens, e cada nome tem um significado. Lidos em sequência, os nomes formam uma frase."
+        },
+        {
+          "tipo": "componente_tema",
+          "variante": "timeline",
+          "dados": {
+            "itens": [
+              {
+                "icon": "1",
+                "titulo": "Adão",
+                "desc": "**Homem**"
+              },
+              {
+                "icon": "2",
+                "titulo": "Sete",
+                "desc": "**Designado**"
+              },
+              {
+                "icon": "3",
+                "titulo": "Enos",
+                "desc": "**Mortal**"
+              },
+              {
+                "icon": "4",
+                "titulo": "Cainã",
+                "desc": "**Aflição**"
+              },
+              {
+                "icon": "5",
+                "titulo": "Malalel",
+                "desc": "**O Deus bendito**"
+              },
+              {
+                "icon": "6",
+                "titulo": "Jarede",
+                "desc": "**Descerá**"
+              },
+              {
+                "icon": "7",
+                "titulo": "Enoque",
+                "desc": "**Ensinando**"
+              },
+              {
+                "icon": "8",
+                "titulo": "Matusalém",
+                "desc": "**Quando ele morrer, virá**"
+              },
+              {
+                "icon": "9",
+                "titulo": "Lameque",
+                "desc": "**Desespero**"
+              },
+              {
+                "icon": "10",
+                "titulo": "Noé",
+                "desc": "**Descanso**"
+              }
+            ]
+          }
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A frase completa, como aparece no painel: *O homem (Adão) é designado (Sete) para a morte (Enos) e a aflição (Cainã). Mas o Deus bendito (Malalel) descerá (Jared), ensinando (Enoque) que, quando ele morrer (Metusalém), trará descanso (Noé) ao desesperado (Lameque).*"
+        },
+        {
+          "tipo": "callout",
+          "texto": "A palavra de Deus é extraordinária: toda uma mensagem do evangelho da redenção, apenas nos nomes."
+        },
+        {
+          "tipo": "subtitulo",
+          "texto": "Maranata"
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "A Palavra de Deus é extraordinária, e pregá-la é um privilégio. Mas o anseio maior é pela **volta de Jesus**. Que cresça em nós a viva esperança e o anseio de uma noiva apaixonada, de sermos tomados por ele por inteiro, vivermos com ele na glória e recebermos das suas mãos o galardão e a recompensa."
+        },
+        {
+          "tipo": "paragrafo",
+          "texto": "Ore pela pessoa ao seu lado: que essa esperança cresça dentro dela. E ore com toda a igreja: *Maranata. Ora, vem, Senhor Jesus.*"
+        }
+      ],
+      "anotacoes": []
+    }
+  ],
+  "resumo_final": [
+    {
+      "ponto": "A volta de Jesus segue uma linha do tempo, mas o essencial é crer que ele voltará e que a igreja será arrebatada.",
+      "versiculo_ancora": "Apocalipse 21.1-2"
+    },
+    {
+      "ponto": "Jesus cobra discernimento dos sinais dos tempos, e duas profecias são o relógio da última hora.",
+      "versiculo_ancora": "Mateus 16.1-3"
+    },
+    {
+      "ponto": "Israel é o relógio profético de Deus: quando a figueira brota, o verão está próximo.",
+      "versiculo_ancora": "Mateus 24.32-35"
+    },
+    {
+      "ponto": "O governo do anticristo vem sendo preparado aos poucos, e em Cristo somos mais do que vencedores.",
+      "versiculo_ancora": "2 Tessalonicenses 2.9-10"
+    },
+    {
+      "ponto": "A volta de Jesus será como nos dias de Noé, e houve arrebatamento naquele tempo também.",
+      "versiculo_ancora": "Lucas 17.26-27"
+    },
+    {
+      "ponto": "Os nomes de Adão a Noé contam o evangelho da redenção, e o nosso clamor é Maranata.",
+      "versiculo_ancora": "Apocalipse 22.17"
+    }
+  ],
+  "resumo_curto": {
+    "frase_tema": "Jesus cobrou que discernamos os sinais dos tempos: Israel, a preparação do governo do anticristo e os dias de Noé apontam que ele está às portas.",
+    "pontos": [
+      "A linha do tempo da volta de Jesus vai do arrebatamento à eternidade. O essencial é crer que ele voltará e que a igreja será arrebatada.",
+      "Os religiosos liam o céu, mas não os sinais dos tempos. Duas profecias são o relógio da última hora: Israel e o governo mundial do anticristo.",
+      "Israel é a figueira: renasceu em 1948, retomou Jerusalém em 1967 e espera a reconstrução do templo, gatilho da grande tribulação.",
+      "O governo do anticristo vem sendo preparado aos poucos, como a rã na água morna. Em Cristo, somos mais do que vencedores.",
+      "Como nos dias de Noé: invocar o Senhor, aparências, longevidade, entretenimento, família distorcida e um arrebatamento. Os nomes de Adão a Noé contam o evangelho, e o nosso clamor é Maranata."
+    ],
+    "versiculo_chave": {
+      "referencia": "Mateus 16.3",
+      "texto": "Sabeis discernir o aspecto do céu e não podeis discernir os sinais dos tempos?"
+    }
+  },
+  "nota_lacuna": [
+    {
+      "secao_id": "geral",
+      "texto": "Último capítulo da série Maranata, pregado na manhã de 13 de dezembro de 2026. O título 'Discernindo os Sinais do Tempo' vem de uma fala do pastor ('coloquei como tema dessa mensagem'); confirme com o telão. A transcrição tem muitos erros de reconhecimento de voz e vários trechos foram reconstruídos pelo contexto. A mensagem tem dois painéis visuais: (1) a linha do tempo dos eventos da volta de Jesus, no início do culto, que entrou na seção 1 como quatro componentes 'timeline'; (2) a arte com os nomes de Adão a Noé, na seção 6 (timeline de 10 itens). O painel 1 entrou na seção 1 como bloco 'diagrama' (SVG vertical redesenhado, inicia recolhido): exige o renderer do bloco 'diagrama' (ver spec-bloco-diagrama.md) antes de publicar, senão o validador rejeita o tipo. O painel 2 (nomes de Adão a Noé) segue como timeline na seção 6. A arte do SVG é uma releitura vetorial, não a ilustração original. A frase do rodapé do painel foi reconstruída: partes legíveis da foto ('...cumprimento das Escrituras, a igreja é chamada a permanecer vigilante, com os olhos na eternidade e o coração preparado para o encontro com o Rei que há de vir') mais a abertura, que combina com a oração final do pastor. A transcrição não lê o painel palavra por palavra, então confira a redação com o telão. Versículos completados em ARA a partir da referência. Referências inferidas pelo contexto: Apocalipse 22.17 e 21.1-2, João 14.6, 1 Pedro 3.3-4, Gênesis 5.24. Os comentários iniciais do pastor sobre o livro da série (em escrita, com lançamento previsto) foram omitidos."
+    },
+    {
+      "secao_id": "bloco-1",
+      "texto": "A afirmação de que o arrebatamento acontece antes da grande tribulação é a posição do pastor, que reconhece que há outras linhas. A frase sobre salvação e arrebatamento está truncada na transcrição ('o arrebatamento já não está incluído no pacote da salvação'): foi lida como 'para a salvação basta crer; o livramento da tribulação é promessa com condições'. A besta e o anticristo são tratados como o mesmo personagem, e o falso profeta como o segundo. 'Inferno' foi mantido como o pastor diz; em Apocalipse 19.20 aparece o lago de fogo. O exército de 200 milhões lembra Apocalipse 9.16; o pastor não cita a referência. A frase de que quem não é vencedor não terá posição de autoridade no milênio é ensino do pastor."
+    },
+    {
+      "secao_id": "bloco-2",
+      "texto": "A expressão 'relógio da última hora' é do pastor. O trecho 'não podemos estar em crise' foi lido como 'não podemos ser cegos', pelo contexto."
+    },
+    {
+      "secao_id": "bloco-3",
+      "texto": "Figueira = Israel é a leitura tradicional, mas não unânime; 'esta geração' (Mateus 24.34) também tem várias interpretações. O pastor cita Isaías 27.6 para 'o deserto floresceu': esse tema está em Isaías 35.1; 27.6 fala de Israel florescer e brotar. Na Guerra dos Seis Dias, Egito, Síria e Jordânia foram os três principais adversários, mas outras forças árabes também participaram. O percentual de deserto citado na transcrição ('40%') foi omitido. Que o templo será reconstruído e que a imagem do anticristo falará é leitura do pastor."
+    },
+    {
+      "secao_id": "bloco-4",
+      "texto": "Os sinais listados (governança global, pandemia, dinheiro digital, cadastro mundial, IA, ideologias, família) são leitura do pastor sobre o noticiário, e não texto bíblico; foram atribuídos a ele. A redação foi suavizada e condensada em alguns pontos; foi omitida uma história sobre uma influenciadora, com o nome dela. O número de 200 mil cristãos mortos por ano é do pastor, que o atribui a uma organização de que participa (o nome está truncado na transcrição). Levantamentos como o da Open Doors costumam apontar milhares por ano, e a diferença depende do critério usado: confira antes de repetir. A previsão do chip no cérebro (2040 a 2045) é atribuída a especialistas sem fonte. A ilustração da rã na panela é popular, e o próprio pastor admite que talvez não seja exata. A passagem sobre Hitler é simplificação histórica. Para o grupo, vale manter a conversa nos textos bíblicos (Mateus 16, Mateus 24, 2 Tessalonicenses 2, Apocalipse 13) e tratar os exemplos como leitura de contexto."
+    },
+    {
+      "secao_id": "bloco-5",
+      "texto": "Os significados dos nomes são lidos pelo pastor: Zilá costuma ser traduzido como 'sombra', e Ada como 'ornamento'. Que o 'Senhor' (Yahweh) de Gênesis 4.26 aponta para Cristo é leitura do pastor. Os dados de longevidade (mulher mais velha com 117 anos, projeção de 120 anos, expectativa de vida de 76 e 80 anos no Brasil) são citados sem fonte. A frase sobre uniões que 'ultrapassam os limites estabelecidos por Deus' está truncada e não aponta o texto (talvez Gênesis 6.1-4). A previsão de singularidade em 2040 é atribuída a especialistas. Lucas 17.20-24 foi lido pelo pastor, mas só 17.26-27 entrou. A brincadeira do botox foi mantida em tom leve."
+    },
+    {
+      "secao_id": "bloco-6",
+      "texto": "Os significados e a frase final seguem o painel do telão, conforme o texto confirmado por Carlos. O pastor lê os nomes de forma truncada na transcrição ('Maalaleel' saiu como 'Deus pentido'), então vale a grafia do painel (Malalel). O painel mostra Metusalém como 'Quando ele morrer, virá'; na frase final aparece 'trará descanso'. O significado de Lameque ('desespero') é uma das leituras possíveis, e outras fontes propõem 'poderoso' ou 'lamentador'. A frase que junta os nomes é uma leitura popular, não unânime."
+    }
+  ],
+  "resumo_lider": {
+    "frase_tema": "Discernir os sinais dos tempos é olhar para Israel, reconhecer a preparação do governo do anticristo e perceber que vivemos como nos dias de Noé: Jesus está às portas, e a nossa esperança é Maranata.",
+    "pontos": [
+      {
+        "numero": 1,
+        "titulo": "A Linha do Tempo da Volta de Jesus",
+        "resumo": "A mensagem apresenta a linha do tempo da volta de Jesus em quatro fases: antes da tribulação (arrebatamento e anticristo), os sete anos, a volta de Jesus e o reino com a eternidade. O essencial é crer que Jesus voltará e que a igreja será arrebatada.",
+        "frase_chave": "O essencial é crer que Jesus voltará e que a igreja será arrebatada."
+      },
+      {
+        "numero": 2,
+        "titulo": "Discernir os Sinais dos Tempos",
+        "resumo": "Jesus cobrou dos religiosos a capacidade de ler o céu e a incapacidade de ler os sinais dos tempos (Mateus 16.1-3). Duas profecias funcionam como o relógio da última hora: Israel e o governo mundial do anticristo.",
+        "frase_chave": "Não podemos ser cegos para as coisas espirituais: precisamos discernir os sinais dos tempos."
+      },
+      {
+        "numero": 3,
+        "titulo": "A Primeira Profecia: Israel, o Relógio de Deus",
+        "resumo": "A figueira é Israel: o renascimento da nação em 1948, a retomada de Jerusalém em 1967 e a expectativa de um templo reconstruído apontam que o verão, a volta de Jesus, está próximo (Mateus 24.32-35).",
+        "frase_chave": "Israel, para nós, é o relógio profético de Deus."
+      },
+      {
+        "numero": 4,
+        "titulo": "A Segunda Profecia: O Governo Mundial do Anticristo",
+        "resumo": "O governo do anticristo vem sendo preparado aos poucos e sem violência aparente, como na rã na panela. O pastor lê vários sinais do noticiário, mas o ponto central é discernir os tempos e saber que, em Cristo, somos mais do que vencedores (2 Tessalonicenses 2.9-10).",
+        "frase_chave": "Há uma mente por trás desse sistema, e essa é a mente de Satanás."
+      },
+      {
+        "numero": 5,
+        "titulo": "Como Nos Dias de Noé",
+        "resumo": "Jesus disse que a sua volta será como os dias de Noé: tempo de invocar o Senhor, aparências, longevidade, entretenimento, família distorcida, super-homens e um arrebatamento (Mateus 24.37; Lucas 17.26-27).",
+        "frase_chave": "A volta de Jesus será semelhante ao que aconteceu nos dias de Noé."
+      },
+      {
+        "numero": 6,
+        "titulo": "A Mensagem Escondida nos Nomes",
+        "resumo": "Os dez nomes de Adão a Noé formam uma frase: o homem é designado para a morte e a aflição, mas o Deus bendito descerá, ensinando que, quando ele morrer, trará descanso ao desesperado. A esperança da igreja é Maranata.",
+        "frase_chave": "A palavra de Deus é extraordinária: toda uma mensagem do evangelho da redenção, apenas nos nomes."
+      }
+    ],
+    "versiculo_chave": {
+      "referencia": "Mateus 16.3",
+      "texto": "Sabeis discernir o aspecto do céu e não podeis discernir os sinais dos tempos?"
+    }
+  }
+}
