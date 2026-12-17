@@ -1,0 +1,21 @@
+{
+  "nome": "Qual é o Meu Número?",
+  "tipo": "instrucional",
+  "conteudo": {
+    "icone": "users-round",
+    "jogadores": {
+      "min": 2
+    },
+    "idade_minima": 8,
+    "duracao_minutos": 10,
+    "regras": [
+      "Entreguem a cada participante um post-it ou um pedaço de folha de papel, e uma caneta.",
+      "Cada pessoa escreve um número em um papel — sem deixar ninguém ver — e cola na testa de outra pessoa (ou o grupo combina antes a faixa de números, ex: de 1 a 50). Ninguém pode olhar o próprio número.",
+      "Em duplas, ou em roda quando houver mais gente, cada um na sua vez faz uma pergunta para descobrir o próprio número.",
+      "Quem responde só pode dizer \"sim\" ou \"não\". Exemplos de perguntas: \"Meu número é maior que 20?\", \"Ele é par?\", \"É menor que 10?\".",
+      "Cada pergunta respondida passa a vez para o próximo. Quando achar que sabe, a pessoa arrisca o número na sua vez.",
+      "Acertou? Tira o papel da testa e ajuda a dar as respostas para os demais até todo mundo descobrir o seu."
+    ],
+    "dica": "Comece com perguntas que cortam a faixa de números pela metade (\"É maior que 25?\"). Em poucas perguntas dá para chegar no número exato."
+  }
+}
