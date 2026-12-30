@@ -246,7 +246,15 @@ Objetivo de Carlos: ver pregações, quebra-gelos e utilitários de forma rápid
 - [ ] Teste em aparelho físico e no WebView do Capacitor (Android) das novas aparências e do texto máximo.
 - [ ] Auditar nas novas aparências: painel editorial, jogos V2 (seguem escuros) e a imagem para stories.
 
-**Fase 4 — orçamento de desempenho (a fazer):** Lighthouse no CI com metas.
+**Fase 4 — desempenho (concluída)**
+- [x] Medição de base com Lighthouse (celular, rede lenta simulada): desempenho 79–90, LCP 3,5–5,1 s, SEO 82. Causa principal do LCP: a lista de pregações baixava ~210 KB comprimidos (o corpo de todas as 28 pregações) só para desenhar os cartões.
+- [x] Lista enxuta `GET /api/pregacoes?resumo=1` (corte no Postgres, 211 KB → 6 KB comprimidos); Biblioteca usa a enxuta, Leitura e offline usam a completa. Tipo `PregacaoResumo`. Validada no Neon (28 linhas, todas com metadados e frase-síntese).
+- [x] Resultado (mesma máquina, API simulada, mediana de 3): desempenho 90 → 96, LCP 3,5 s → 2,5 s, peso da abertura 466 → 282 KiB, SEO 82 → 100, acessibilidade 100, boas práticas 96.
+- [x] `robots.txt`, `meta description` e `preconnect` do Google Fonts.
+- [x] Orçamento de peso no CI (`orcamento.json`, `npm run orcamento`): JS inicial ≤ 125 KB gzip (hoje 106), CSS ≤ 14 KB (hoje 11), ≤ 8 arquivos JS, e nenhuma biblioteca pesada (PDF, jogos, editor, Clerk) no carregamento inicial. Determinista, com teste.
+- [x] Lighthouse CI (`lighthouse.yml`, `lighthouserc.json`): aviso, não barra o merge; mediana de 3 execuções; relatórios como artefato.
+- [ ] A validar em produção depois do deploy: a API nova só existe lá depois do merge (até lá, a Biblioteca recebe a lista completa e funciona igual, só sem o ganho). Conferir `curl -s https://projeto-celula.vercel.app/api/pregacoes?resumo=1 | wc -c` (esperado: cerca de 14 KB sem compressão).
+- [ ] Próximos passos possíveis, não feitos: pré-carregar a fonte do tema do primeiro cartão (cascata de Google Fonts ainda segura o LCP); medir em aparelho Android de entrada; reavaliar o chunk único de ~850 KB dos jogos V2 (carregado só sob demanda).
 
 ## Pendências futuras (sem data)
 

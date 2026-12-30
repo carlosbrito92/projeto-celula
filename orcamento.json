@@ -1,0 +1,8 @@
+{
+  "inicial": {
+    "jsGzipKB": 125,
+    "cssGzipKB": 14,
+    "arquivosJsMax": 8
+  },
+  "proibidosPorNome": ["jspdf", "html2canvas", "lobby", "qrcode", "editor", "painel", "playroom", "purify", "clerk"]
+}

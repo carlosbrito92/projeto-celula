@@ -333,6 +333,19 @@ export interface PregacaoRow {
   updated_at: string;
 }
 
+/**
+ * Linha da lista resumida (`GET /api/pregacoes?resumo=1`): só o que os cartões da
+ * Biblioteca e a página inicial usam. O `conteudo` completo (corpo, seções,
+ * resumos) pesa ~840 KB para 28 pregações; o resumo, ~27 KB. Uma `PregacaoRow`
+ * completa é aceita onde se pede um `PregacaoResumo`.
+ */
+export interface PregacaoResumo extends Omit<PregacaoRow, 'conteudo'> {
+  conteudo: {
+    metadados: Pick<Metadados, 'data' | 'tema_override'>;
+    banner_intro?: Pick<BannerIntro, 'frase_sintese'>;
+  };
+}
+
 // Tipos do schema de conteúdo de quebra-gelos/utilitários — espelha
 // docs/projeto-celula.md §5-§6 e docs/spec-privacidade-sorteio.md.
 

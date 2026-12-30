@@ -18,3 +18,5 @@ jobs:
       - run: npm run lint
       - run: npm run test
       - run: npm run build
+      # Peso do que o celular baixa para abrir o app (orcamento.json): sem rede, sem navegador.
+      - run: npm run orcamento

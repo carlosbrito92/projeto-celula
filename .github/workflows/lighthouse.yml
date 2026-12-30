@@ -1,0 +1,49 @@
+# Lighthouse (Fase 4): mede o app construído, em celular com rede lenta simulada
+# (nota de desempenho, LCP/FCP/TBT/CLS, acessibilidade, boas práticas, SEO).
+#
+# NÃO é check obrigatório do merge (ver CLAUDE.md, "Fluxo de trabalho"): desempenho
+# de laboratório oscila entre execuções, então este workflow avisa e mostra o
+# relatório, mas quem barra o merge é o orçamento de peso determinista
+# (`npm run orcamento`, no CI). Roda 3 vezes por página e usa a mediana.
+#
+# Limite conhecido: o app tem a URL da API da produção embutida
+# (src/lib/api.ts), então o Lighthouse mede o front-end do PR contra a API que
+# está no ar, não contra a API do PR.
+name: Lighthouse
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'index.html'
+      - 'public/**'
+      - 'vite.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'lighthouserc.json'
+      - '.github/workflows/lighthouse.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Lighthouse CI
+        run: npx -y @lhci/cli@0.14.0 autorun --config=lighthouserc.json
+      - name: Guardar os relatórios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-lighthouse
+          path: .lighthouseci
+          retention-days: 14

@@ -3,7 +3,7 @@ import { ThemeScope } from '../../themes/ThemeScope';
 import { resolveTema, temaParaAparencia } from '../../themes/registry';
 import { useAparencia } from '../../acessibilidade/usePreferencias';
 import { formatDataPtBr } from '../../content/parseData';
-import type { PregacaoRow } from '../../content/types';
+import type { PregacaoResumo } from '../../content/types';
 import styles from './SermonCard.module.css';
 
 export interface ProgressoCard {
@@ -14,7 +14,7 @@ export interface ProgressoCard {
 }
 
 interface SermonCardProps {
-  pregacao: PregacaoRow;
+  pregacao: PregacaoResumo;
   destaque?: boolean;
   /** Leitura em andamento desta mensagem: barra e "ponto N de M" dentro do card. */
   progresso?: ProgressoCard;

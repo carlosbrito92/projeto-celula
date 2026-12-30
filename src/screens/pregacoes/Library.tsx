@@ -14,7 +14,7 @@ import {
   type Serie,
 } from '../../content/inicio';
 import { lerUltimaLeitura, marcarRetomar, PROGRESSO_LIDO, type UltimaLeitura } from '../../content/ultimaLeitura';
-import type { PregacaoRow } from '../../content/types';
+import type { PregacaoResumo } from '../../content/types';
 import { SermonCard } from './SermonCard';
 import { Link } from '../../router/Router';
 import { Icon } from '../../icons/Icon';
@@ -30,7 +30,7 @@ import styles from './Library.module.css';
 
 const cor = (c: string) => ({ '--cor': c }) as CSSProperties;
 
-function meta(p: PregacaoRow): string {
+function meta(p: PregacaoResumo): string {
   return [pregadorCurto(p.pregador), dataCurta(p.data, p.conteudo?.metadados?.data)].filter(Boolean).join(' · ');
 }
 
@@ -38,7 +38,7 @@ function nomeSerie(serie: string): string {
   return serie === SERIE_AVULSA ? 'Avulsas' : serie;
 }
 
-function CardSerie({ p, corSerie, comSerie = false }: { p: PregacaoRow; corSerie: string; comSerie?: boolean }) {
+function CardSerie({ p, corSerie, comSerie = false }: { p: PregacaoResumo; corSerie: string; comSerie?: boolean }) {
   const serie = comSerie && p.serie && p.serie !== SERIE_AVULSA ? p.serie : null;
   const rotulo = [serie, capituloCurto(p)].filter(Boolean).join(' · ');
   return (
@@ -51,7 +51,7 @@ function CardSerie({ p, corSerie, comSerie = false }: { p: PregacaoRow; corSerie
   );
 }
 
-function Linha({ p, comSerie = true }: { p: PregacaoRow; comSerie?: boolean }) {
+function Linha({ p, comSerie = true }: { p: PregacaoResumo; comSerie?: boolean }) {
   const cap = capituloCurto(p);
   const serie = p.serie && p.serie !== SERIE_AVULSA ? p.serie : null;
   const rotulo = [comSerie ? serie : null, cap].filter(Boolean).join(' · ');
@@ -94,13 +94,13 @@ function FaixaSerie({ serie, verTodas }: { serie: Serie; verTodas: () => void })
 }
 
 /** A leitura em andamento neste aparelho, se ainda existe e não terminou. */
-function useLeituraEmAndamento(pregacoes: PregacaoRow[] | null): { ultima: UltimaLeitura; p: PregacaoRow } | null {
+function useLeituraEmAndamento(pregacoes: PregacaoResumo[] | null): { ultima: UltimaLeitura; p: PregacaoResumo } | null {
   const ultima = useMemo(() => lerUltimaLeitura(), []);
   const p = ultima && ultima.progresso < PROGRESSO_LIDO ? pregacoes?.find((x) => x.id === ultima.id) : undefined;
   return ultima && p ? { ultima, p } : null;
 }
 
-function ContinuarLendo({ p, ultima }: { p: PregacaoRow; ultima: UltimaLeitura }) {
+function ContinuarLendo({ p, ultima }: { p: PregacaoResumo; ultima: UltimaLeitura }) {
   const cap = capituloCurto(p);
   const serie = p.serie && p.serie !== SERIE_AVULSA ? p.serie : null;
   return (

@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
+    "orcamento": "tsx scripts/verificar-orcamento.ts",
     "db:schema": "node --env-file=.env.local scripts/db-schema.mjs",
     "db:seed": "tsx --env-file=.env.local scripts/db-seed.ts",
     "gerar-resumo-lider": "tsx --env-file=.env.local scripts/gerar-resumo-lider.ts"
