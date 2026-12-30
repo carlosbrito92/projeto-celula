@@ -36,7 +36,7 @@
 
 .texto {
   margin: 0;
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   line-height: 1.4;
 }
 
@@ -50,7 +50,7 @@
   background: var(--accent1, #e8720c);
   color: var(--bg, #0a0805);
   font: inherit;
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   font-weight: 700;
   cursor: pointer;
 }

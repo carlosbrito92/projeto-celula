@@ -38,6 +38,16 @@ describe('CSS acessível', () => {
     expect(falhas.map(([a, s]) => `${a} ${s}`)).toEqual([]);
   });
 
+  it('todo font-size em px multiplica por --escala-texto (ajuste de tamanho do texto do app inteiro)', () => {
+    const soltos: string[] = [];
+    for (const [arquivo, css] of Object.entries(arquivos)) {
+      for (const m of css.matchAll(/font-size:\s*([^;]+);/g)) {
+        if (/\d+(?:\.\d+)?px/.test(m[1]) && !m[1].includes('--escala-texto')) soltos.push(`${arquivo}: ${m[0]}`);
+      }
+    }
+    expect(soltos).toEqual([]);
+  });
+
   it('nenhum campo remove o contorno de foco sem substituto', () => {
     const sem = Object.entries(arquivos)
       .filter(([, css]) => /outline:\s*(none|0)\b/.test(css))

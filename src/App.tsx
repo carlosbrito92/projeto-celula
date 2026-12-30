@@ -1,7 +1,8 @@
 import { Suspense, lazy } from 'react';
 import { RouterProvider, matchPath, useRouter } from './router/Router';
 import { ThemeScope } from './themes/ThemeScope';
-import { PADRAO_MINC } from './themes/registry';
+import { PADRAO_MINC, temaParaAparencia } from './themes/registry';
+import { useAparencia } from './acessibilidade/usePreferencias';
 import { AppShell } from './screens/AppShell';
 import { Library } from './screens/pregacoes/Library';
 import { Reading } from './screens/pregacoes/Reading';
@@ -74,6 +75,7 @@ function Screens() {
 // entra no roteamento real do produto.
 function Root() {
   const { path } = useRouter();
+  const aparencia = useAparencia();
   if (path === '/v2/quem-sou-eu') {
     return (
       <Suspense fallback={<div style={{ padding: 24 }}>Carregando…</div>}>
@@ -97,7 +99,7 @@ function Root() {
   }
 
   return (
-    <ThemeScope tema={PADRAO_MINC}>
+    <ThemeScope tema={temaParaAparencia(PADRAO_MINC, aparencia)}>
       <AppShell>
         <Screens />
       </AppShell>

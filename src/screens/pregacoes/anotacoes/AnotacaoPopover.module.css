@@ -19,7 +19,7 @@
 }
 
 .trecho {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   font-style: italic;
   color: #d8dbe3;
   opacity: 0.85;
@@ -34,12 +34,12 @@
   border-radius: 6px;
   color: #f2f3f6;
   font-family: inherit;
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   padding: 8px;
 }
 
 .erro {
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: #f87171;
 }
 
@@ -55,7 +55,7 @@
   border: none;
   border-radius: 6px;
   padding: 6px 12px;
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   cursor: pointer;
 }
 

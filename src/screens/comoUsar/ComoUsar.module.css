@@ -28,7 +28,7 @@
   min-height: 44px;
   margin-left: -12px;
   color: var(--accent1, #e8720c);
-  font-size: 18px;
+  font-size: calc(18px * var(--escala-texto, 1));
   text-decoration: none;
 }
 
@@ -44,7 +44,7 @@
 .titulo {
   margin: 0;
   font-family: var(--font-display, system-ui, sans-serif);
-  font-size: 32px;
+  font-size: calc(32px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight, 700);
   text-transform: var(--font-display-transform, none);
   line-height: 1;
@@ -71,12 +71,12 @@
 .icone {
   display: inline-flex;
   color: var(--accent1, #e8720c);
-  font-size: 20px;
+  font-size: calc(20px * var(--escala-texto, 1));
 }
 
 .cardTitulo {
   margin: 0;
-  font-size: 17px;
+  font-size: calc(17px * var(--escala-texto, 1));
   font-weight: 700;
 }
 
@@ -86,7 +86,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   line-height: 1.45;
   color: var(--text, #e8e0d4);
 }
@@ -105,7 +105,7 @@
   background: none;
   color: var(--accent1, #e8720c);
   font: inherit;
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   text-decoration: underline;
   cursor: pointer;
 }
@@ -113,7 +113,7 @@
 .confirmacao {
   margin: 0;
   min-height: 1.4em;
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   color: var(--text, #e8e0d4);
 }
 
@@ -122,5 +122,5 @@
   align-items: center;
   min-height: 44px;
   color: var(--accent1, #e8720c);
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
 }

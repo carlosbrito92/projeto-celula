@@ -49,13 +49,13 @@
   margin-left: -4px;
   padding: 0 4px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   text-decoration: none;
 }
 
 .titulo {
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: calc(28px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight);
   text-transform: var(--font-display-transform, none);
   line-height: 1.1;
@@ -64,7 +64,7 @@
 
 .secaoTitulo {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -73,7 +73,7 @@
 
 .vazio {
   color: var(--muted);
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   padding: 48px 24px;
   text-align: center;
 }
@@ -90,7 +90,7 @@
   padding: 14px 16px;
   cursor: pointer;
   font-weight: 600;
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   overflow-wrap: anywhere;
 }
 
@@ -103,14 +103,14 @@
 
 .numero {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
 .contadorErros {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   border: 1px solid var(--accent1);
   padding: 2px 6px;
 }
@@ -123,7 +123,7 @@
 }
 
 .rotulo {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -139,7 +139,7 @@
   border: 1px solid var(--border);
   color: var(--text);
   font-family: var(--font-corpo);
-  font-size: 16px; /* >=16px evita zoom automático no iOS */
+  font-size: calc(16px * var(--escala-texto, 1)); /* >=16px evita zoom automático no iOS */
   padding: 10px 12px;
 }
 
@@ -171,12 +171,12 @@
 
 .dica {
   margin: 0;
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
 .erroCampo {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--text);
   border-left: 3px solid var(--accent1);
   padding-left: 8px;
@@ -206,7 +206,7 @@
 
 .blocoTipo {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -254,7 +254,7 @@
 }
 
 .lado legend {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
   padding: 0 4px;
 }
@@ -287,7 +287,7 @@
 .botaoSecundario,
 .botaoPerigo {
   font-family: var(--font-corpo);
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   min-height: 44px; /* alvo de toque */
   padding: 10px 14px;
   cursor: pointer;
@@ -318,7 +318,7 @@
   background: var(--surface);
   border-left: 3px solid var(--accent1);
   padding: 12px;
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
 }
 
 .avisoBox {
@@ -347,7 +347,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
 }
 
 .listaErros button {
@@ -408,7 +408,7 @@
 
 .estado,
 .pendencias {
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -442,7 +442,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -481,7 +481,7 @@
 }
 
 .indiceContagem {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -545,7 +545,7 @@
   align-items: center;
   min-height: 44px;
   border-bottom: 1px solid var(--border);
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
 }
 
 .indiceLista li:last-child .indiceItem {
@@ -563,7 +563,7 @@
 .indicePendente {
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -581,7 +581,7 @@
   all: unset;
   cursor: pointer;
   align-self: flex-start;
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--accent2);
   text-decoration: underline;
 }
@@ -592,7 +592,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
 }
 
 .exemploOnde {
@@ -609,7 +609,7 @@
 }
 
 .exemploFonte {
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
   font-style: italic;
 }
@@ -632,7 +632,7 @@
 }
 
 .previa {
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   padding: 8px 10px;
   border-left: 2px solid var(--border);
   overflow-wrap: anywhere;
@@ -642,7 +642,7 @@
   all: unset;
   cursor: pointer;
   align-self: center;
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
   padding: 4px 12px;
   border: 1px dashed var(--border);
@@ -670,7 +670,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
 }
 
 .planoB summary {
@@ -700,7 +700,7 @@
   padding: 10px 16px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
 }
 

@@ -1,6 +1,7 @@
 import { Link } from '../../router/Router';
 import { ThemeScope } from '../../themes/ThemeScope';
-import { resolveTema } from '../../themes/registry';
+import { resolveTema, temaParaAparencia } from '../../themes/registry';
+import { useAparencia } from '../../acessibilidade/usePreferencias';
 import { formatDataPtBr } from '../../content/parseData';
 import type { PregacaoRow } from '../../content/types';
 import styles from './SermonCard.module.css';
@@ -24,7 +25,8 @@ interface SermonCardProps {
 }
 
 export function SermonCard({ pregacao, destaque = false, progresso, aoAbrir, resumida = false }: SermonCardProps) {
-  const tema = resolveTema(pregacao.serie, pregacao.conteudo.metadados.tema_override);
+  const aparencia = useAparencia();
+  const tema = temaParaAparencia(resolveTema(pregacao.serie, pregacao.conteudo.metadados.tema_override), aparencia);
   const dataExibicao = formatDataPtBr(pregacao.data) ?? pregacao.conteudo.metadados.data;
   const fraseSintese = pregacao.conteudo.banner_intro?.frase_sintese;
 

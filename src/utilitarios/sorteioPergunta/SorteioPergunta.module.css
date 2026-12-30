@@ -26,13 +26,13 @@
   border-radius: 16px;
   font-family: var(--font-display);
   font-weight: var(--font-display-weight);
-  font-size: 24px;
+  font-size: calc(24px * var(--escala-texto, 1));
   line-height: 1.35;
   color: var(--text);
 }
 
 .contador {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -46,7 +46,7 @@
   flex: 1;
   background: var(--surface2);
   color: var(--muted);
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   font-weight: 600;
   padding: 20px 8px;
   border: none;
@@ -57,7 +57,7 @@
   flex: 2;
   background: var(--accent1);
   color: var(--bg);
-  font-size: 17px;
+  font-size: calc(17px * var(--escala-texto, 1));
   font-weight: 700;
   padding: 20px;
   border: none;

@@ -4,7 +4,10 @@ import {
   ESTILO_4_IGREJAR,
   ESTILO_5B_RELIGIAO_TOXICA,
   PADRAO_MINC,
+  PADRAO_MINC_CLARO,
+  PADRAO_MINC_CONTRASTE,
   resolveTema,
+  temaParaAparencia,
   THEMES,
 } from '../registry';
 
@@ -166,5 +169,45 @@ describe('contraste do texto secundário (--muted)', () => {
         `${tema.nome}: muted sobre ${fundo}`,
       ).toBeGreaterThanOrEqual(4.5);
     }
+  });
+});
+
+describe('aparências de acessibilidade (clara e alto contraste)', () => {
+  const FUNDOS = ['bg', 'surface', 'surface2'] as const;
+
+  it('alto contraste: texto, secundário e acentos passam 7:1 (AAA) em todos os fundos', () => {
+    for (const cor of ['text', 'muted', 'accent1', 'accent2', 'accent-alert'] as const) {
+      for (const f of FUNDOS) {
+        expect(contraste(PADRAO_MINC_CONTRASTE.cores[cor], PADRAO_MINC_CONTRASTE.cores[f]), `${cor} sobre ${f}`).toBeGreaterThanOrEqual(7);
+      }
+    }
+  });
+
+  it('claro: texto 7:1 e acentos/secundário 4,5:1 em todos os fundos', () => {
+    for (const f of FUNDOS) {
+      expect(contraste(PADRAO_MINC_CLARO.cores.text, PADRAO_MINC_CLARO.cores[f]), `text sobre ${f}`).toBeGreaterThanOrEqual(7);
+      for (const cor of ['muted', 'accent1', 'accent2', 'accent-alert'] as const) {
+        expect(contraste(PADRAO_MINC_CLARO.cores[cor], PADRAO_MINC_CLARO.cores[f]), `${cor} sobre ${f}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it('bordas visíveis (WCAG 1.4.11, 3:1) sobre bg e surface nas duas aparências', () => {
+    for (const t of [PADRAO_MINC_CLARO, PADRAO_MINC_CONTRASTE]) {
+      for (const f of ['bg', 'surface'] as const) {
+        expect(contraste(t.cores.border, t.cores[f]), `${t.nome}: borda sobre ${f}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it('não entram na resolução por série nem por tema_override', () => {
+    expect(resolveTema('Maranata').key).not.toMatch(/padrao-minc-(claro|contraste)/);
+    expect(resolveTema('Avulsa', 'Padrão MINC')).toBe(PADRAO_MINC);
+  });
+
+  it('temaParaAparencia: escura mantém o tema de origem; clara e contraste o substituem', () => {
+    expect(temaParaAparencia(ESTILO_3_CELULA, 'escura')).toBe(ESTILO_3_CELULA);
+    expect(temaParaAparencia(ESTILO_3_CELULA, 'clara')).toBe(PADRAO_MINC_CLARO);
+    expect(temaParaAparencia(ESTILO_3_CELULA, 'contraste')).toBe(PADRAO_MINC_CONTRASTE);
   });
 });

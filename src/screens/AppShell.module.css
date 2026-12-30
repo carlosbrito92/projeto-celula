@@ -31,7 +31,7 @@
   justify-content: center;
   gap: 3px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   text-decoration: none;
   /* Faixa no topo do item ativo: não depende só da cor para dizer onde estou. */
   border-top: 2px solid transparent;
@@ -45,7 +45,7 @@
 }
 
 .icon {
-  font-size: 22px;
+  font-size: calc(22px * var(--escala-texto, 1));
   line-height: 0;
 }
 
@@ -55,7 +55,7 @@
   background: var(--surface2, var(--surface));
   color: var(--text);
   border-bottom: 1px solid var(--border);
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   line-height: 1.4;
   text-align: center;
 }

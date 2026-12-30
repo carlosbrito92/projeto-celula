@@ -9,7 +9,7 @@
 
 .stageLabel {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--accent1);
@@ -17,7 +17,7 @@
 
 .stageFrase {
   font-family: var(--font-display);
-  font-size: calc(1.55rem * var(--leitura-escala, 1));
+  font-size: calc(1.55rem * var(--leitura-escala, 1) * var(--escala-texto, 1));
   font-weight: var(--font-display-weight);
   text-transform: var(--font-display-transform, none);
   color: var(--text);
@@ -25,7 +25,7 @@
 
 .stageSubtitulo {
   font-family: var(--font-corpo);
-  font-size: calc(14px * var(--leitura-escala, 1));
+  font-size: calc(14px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -68,7 +68,7 @@
 .diagnosticoItem {
   position: relative;
   padding-left: 20px;
-  font-size: calc(15px * var(--leitura-escala, 1));
+  font-size: calc(15px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   color: var(--text);
 }
 
@@ -80,7 +80,7 @@
 }
 
 .antidotoTexto {
-  font-size: calc(15px * var(--leitura-escala, 1));
+  font-size: calc(15px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   color: var(--text);
 }
 
@@ -105,7 +105,7 @@
 
 .versusLabel {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -113,7 +113,7 @@
 .versusCitacao {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: calc(16px * var(--leitura-escala, 1));
+  font-size: calc(16px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   color: var(--text);
 }
 
@@ -138,20 +138,20 @@
 
 .contrasteLabel {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .contrasteTitulo {
   font-family: var(--font-display);
-  font-size: calc(16px * var(--leitura-escala, 1));
+  font-size: calc(16px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   font-weight: 600;
   color: var(--text);
 }
 
 .contrasteTexto {
-  font-size: calc(14px * var(--leitura-escala, 1));
+  font-size: calc(14px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.5;
   color: var(--text);
 }
@@ -171,7 +171,7 @@
   gap: 6px;
   font-family: inherit;
   font-weight: 600;
-  font-size: calc(13px * var(--leitura-escala, 1));
+  font-size: calc(13px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   color: var(--accent2);
   background: none;
   border: none;
@@ -181,11 +181,11 @@
 }
 
 .analogiaCaret {
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
 }
 
 .analogiaCorpo {
-  font-size: calc(15px * var(--leitura-escala, 1));
+  font-size: calc(15px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.7;
   color: var(--text);
 }
@@ -212,13 +212,13 @@
 
 .banhoNumero {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--accent1);
   padding-top: 4px;
 }
 
 .banhoTexto {
-  font-size: calc(15px * var(--leitura-escala, 1));
+  font-size: calc(15px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.6;
   color: var(--text);
 }
@@ -229,7 +229,7 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  font-size: calc(14px * var(--leitura-escala, 1));
+  font-size: calc(14px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -250,19 +250,19 @@
 
 .duplaGridNum {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
 .duplaGridNome {
   font-family: var(--font-display);
-  font-size: calc(16px * var(--leitura-escala, 1));
+  font-size: calc(16px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   font-weight: 600;
   color: var(--text);
 }
 
 .duplaGridTexto {
-  font-size: calc(14px * var(--leitura-escala, 1));
+  font-size: calc(14px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.5;
   color: var(--text);
 }
@@ -288,7 +288,7 @@
   border: 1px solid var(--accent1);
   color: var(--accent1);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -303,13 +303,13 @@
 
 .timelineTitulo {
   font-family: var(--font-display);
-  font-size: calc(15px * var(--leitura-escala, 1));
+  font-size: calc(15px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   font-weight: 600;
   color: var(--text);
 }
 
 .timelineDesc {
-  font-size: calc(14px * var(--leitura-escala, 1));
+  font-size: calc(14px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.6;
   color: var(--text);
   opacity: 0.9;
@@ -327,7 +327,7 @@
 }
 
 .labelBoxTitulo {
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent1);
@@ -344,7 +344,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: calc(12px * var(--leitura-escala, 1));
+  font-size: calc(12px * var(--leitura-escala, 1) * var(--escala-texto, 1));
 }
 
 .labelBoxCampo {

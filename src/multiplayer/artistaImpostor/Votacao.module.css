@@ -11,12 +11,12 @@
 
 .titulo {
   font-family: var(--font-display, 'Cormorant Garamond', serif);
-  font-size: 28px;
+  font-size: calc(28px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight, 600);
 }
 
 .subtitulo {
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   color: var(--muted, #8f7f6b);
 }
 
@@ -33,7 +33,7 @@
   background: var(--surface2, #1a1610);
   color: var(--text, #e8e0d4);
   font-family: var(--font-corpo, system-ui, sans-serif);
-  font-size: 16px;
+  font-size: calc(16px * var(--escala-texto, 1));
   padding: 14px 16px;
   border: 2px solid transparent;
   border-radius: 10px;

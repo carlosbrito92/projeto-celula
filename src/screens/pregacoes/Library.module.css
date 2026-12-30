@@ -32,7 +32,7 @@
   min-width: 44px;
   min-height: 44px;
   color: var(--muted);
-  font-size: 22px;
+  font-size: calc(22px * var(--escala-texto, 1));
 }
 
 /* Discreto de propósito: só líderes usam (docs/painel-editorial.md §7.1). Alvo de toque de 44px como os demais. */
@@ -43,7 +43,7 @@
   min-width: 44px;
   min-height: 44px;
   color: var(--muted);
-  font-size: 18px;
+  font-size: calc(18px * var(--escala-texto, 1));
   opacity: 0.6;
   line-height: 0;
 }
@@ -60,7 +60,7 @@
 .titulo {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 38px;
+  font-size: calc(38px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight);
   text-transform: var(--font-display-transform, none);
   line-height: 1;
@@ -92,7 +92,7 @@
   border: none;
   background: none;
   color: var(--text);
-  font-size: 16px; /* >=16px evita zoom automático no iOS */
+  font-size: calc(16px * var(--escala-texto, 1)); /* >=16px evita zoom automático no iOS */
   font-family: var(--font-corpo);
 }
 
@@ -122,7 +122,7 @@
   border: 1px solid var(--border);
   color: var(--text);
   font-family: var(--font-corpo);
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   cursor: pointer;
 }
 
@@ -136,7 +136,7 @@
 .sobretitulo {
   margin: 0 0 10px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -157,7 +157,7 @@
   margin: 0 0 12px;
   font-family: var(--font-display);
   font-weight: var(--font-display-weight);
-  font-size: 22px;
+  font-size: calc(22px * var(--escala-texto, 1));
   line-height: 1.15;
   color: var(--text);
 }
@@ -185,7 +185,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--font-display-weight);
-  font-size: 24px;
+  font-size: calc(24px * var(--escala-texto, 1));
   line-height: 1.1;
 }
 
@@ -196,7 +196,7 @@
   padding: 12px 0;
   color: var(--accent2);
   font-family: var(--font-corpo);
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   cursor: pointer;
 }
 
@@ -242,7 +242,7 @@
 
 .rotulo {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--meta);
@@ -252,12 +252,12 @@
   flex: 1;
   font-family: var(--font-display);
   font-weight: var(--font-display-weight);
-  font-size: 20px;
+  font-size: calc(20px * var(--escala-texto, 1));
   line-height: 1.15;
 }
 
 .meta {
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--meta);
 }
 
@@ -293,7 +293,7 @@
 .linhaTitulo {
   font-family: var(--font-display);
   font-weight: var(--font-display-weight);
-  font-size: 20px;
+  font-size: calc(20px * var(--escala-texto, 1));
   line-height: 1.2;
 }
 
@@ -332,7 +332,7 @@
 
 .vazio {
   color: var(--muted);
-  font-size: 16px;
+  font-size: calc(16px * var(--escala-texto, 1));
   line-height: 1.5;
   padding: 24px 0;
   text-align: center;
@@ -342,7 +342,7 @@
 .salvoOffline {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   line-height: 1.5;
   text-align: center;
 }
@@ -354,7 +354,7 @@
   }
 
   .titulo {
-    font-size: 44px;
+    font-size: calc(44px * var(--escala-texto, 1));
   }
 
   .busca {
@@ -387,7 +387,7 @@
   }
 
   .secaoTitulo {
-    font-size: 28px;
+    font-size: calc(28px * var(--escala-texto, 1));
   }
 
   .lista {

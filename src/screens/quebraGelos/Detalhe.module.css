@@ -13,13 +13,13 @@
 
 .voltar {
   color: var(--accent1);
-  font-size: 16px;
+  font-size: calc(16px * var(--escala-texto, 1));
   text-decoration: none;
 }
 
 .tipoLabel {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
@@ -35,13 +35,13 @@
 }
 
 .heroIcone {
-  font-size: 52px;
+  font-size: calc(52px * var(--escala-texto, 1));
   line-height: 1;
 }
 
 .heroTitulo {
   font-family: var(--font-display);
-  font-size: 38px;
+  font-size: calc(38px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight);
   line-height: 1.05;
 }
@@ -57,7 +57,7 @@
   background: var(--tag-bg);
   color: var(--accent2);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   padding: 7px 11px;
 }
 
@@ -75,13 +75,13 @@
 
 .regraNumero {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--accent1);
   padding-top: 4px;
 }
 
 .regraTexto {
-  font-size: 17px;
+  font-size: calc(17px * var(--escala-texto, 1));
   line-height: 1.55;
   color: var(--text);
 }
@@ -97,7 +97,7 @@
 
 .dicaLabel {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent1);
@@ -105,14 +105,14 @@
 
 .dicaTexto {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: calc(18px * var(--escala-texto, 1));
   line-height: 1.5;
   color: var(--text);
 }
 
 .semRegras {
   color: var(--muted);
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   text-align: center;
   padding: 20px 0;
 }
@@ -138,7 +138,7 @@
 
 .ctaEyebrow {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.18em;
   text-transform: uppercase;
   opacity: 0.65;
@@ -146,13 +146,13 @@
 
 .ctaTitulo {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: calc(26px * var(--escala-texto, 1));
   line-height: 1;
   font-weight: var(--font-display-weight);
 }
 
 .ctaIcone {
-  font-size: 24px;
+  font-size: calc(24px * var(--escala-texto, 1));
 }
 
 .ctaSecundario {
@@ -170,14 +170,14 @@
 
 .ctaTituloSecundario {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: calc(22px * var(--escala-texto, 1));
   line-height: 1;
   font-weight: var(--font-display-weight);
   color: var(--text);
 }
 
 .depois {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
   text-align: center;
 }

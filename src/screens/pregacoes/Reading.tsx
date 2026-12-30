@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link } from '../../router/Router';
 import { ThemeScope } from '../../themes/ThemeScope';
-import { resolveTema } from '../../themes/registry';
+import { resolveTema, temaParaAparencia } from '../../themes/registry';
+import { useAparencia } from '../../acessibilidade/usePreferencias';
 import { usePregacao } from '../../content/usePregacoes';
 import { formatDataPtBr } from '../../content/parseData';
 import { consumirRetomar, lerUltimaLeitura, PROGRESSO_MINIMO, salvarUltimaLeitura } from '../../content/ultimaLeitura';
@@ -73,6 +74,7 @@ export function Reading({ id }: { id: string }) {
   // Dica de uso: uma por abertura, só com o conteúdo carregado. A escolha fica
   // aqui (o Reading não desmonta com o resumo aberto); a visibilidade vem do
   // storage (useDica), porque a árvore abaixo remonta.
+  const aparencia = useAparencia();
   const dicaDaAbertura = useDicaDaAbertura(id, !!pregacao);
   const dica = useDica(dicaDaAbertura);
 
@@ -106,7 +108,8 @@ export function Reading({ id }: { id: string }) {
     return <div className={styles.footer}>Pregação não encontrada.</div>;
   }
 
-  const tema = resolveTema(pregacao.serie, pregacao.conteudo.metadados.tema_override);
+  // Clara e alto contraste (Ajustes de exibição) trocam as cores da série por uma paleta neutra legível.
+  const tema = temaParaAparencia(resolveTema(pregacao.serie, pregacao.conteudo.metadados.tema_override), aparencia);
   const { conteudo } = pregacao;
   const dataExibicao = formatDataPtBr(pregacao.data) ?? conteudo.metadados.data;
 
