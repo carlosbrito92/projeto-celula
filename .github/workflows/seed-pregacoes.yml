@@ -14,6 +14,13 @@
 #   - Qualquer falha (validação ou banco) termina com exit != 0 → GitHub
 #     notifica o dono do repo.
 #
+# Quebra-gelos e utilitários (2026-12-30): segundo passo, mesmo gatilho e
+# mesmo Environment, para content/quebra-gelos/**.json e content/utilitarios/**.json.
+# Credencial própria, secret DATABASE_URL_SEED_QG (role quebra_gelos_seed,
+# migração 0005: só SELECT/INSERT/UPDATE em public.quebra_gelos). Cada passo
+# recebe só o secret do seu role, e db-seed.ts recusa diretório que não seja
+# o do role (ver escolherCredencial em scripts/seedGuardas.ts).
+#
 # Execução manual (workflow_dispatch, 2026-11-26): Actions → "Seed de
 # pregações" → Run workflow, na branch main. Sem input, refaz o upsert de TODAS
 # as pregações de content/pregacoes/ (nunca trunca: idempotente, só
@@ -27,10 +34,12 @@ on:
     branches: [main]
     paths:
       - 'content/pregacoes/**.json'
+      - 'content/quebra-gelos/**.json'
+      - 'content/utilitarios/**.json'
   workflow_dispatch:
     inputs:
       arquivo:
-        description: 'Um arquivo (ex: content/pregacoes/calibracao-maranata-cap3.json). Vazio = todas as pregações.'
+        description: 'Um arquivo (ex: content/pregacoes/calibracao-maranata-cap3.json ou content/quebra-gelos/papo-furado.json). Vazio = todas as pregações, quebra-gelos e utilitários.'
         required: false
         default: ''
 
@@ -74,7 +83,10 @@ jobs:
           fi
           arquivos=()
           if [ "${EVENTO}" = "workflow_dispatch" ]; then
-            if [ -n "${ARQUIVO_INPUT}" ]; then
+            if [ -n "${ARQUIVO_INPUT}" ] && [[ "${ARQUIVO_INPUT}" != content/pregacoes/* ]]; then
+              echo "Arquivo informado não é de content/pregacoes/ — fica para o passo de quebra-gelos."
+              exit 0
+            elif [ -n "${ARQUIVO_INPUT}" ]; then
               # Input vem por env (nunca interpolado no script) e é validado.
               if ! [[ "${ARQUIVO_INPUT}" =~ ^content/pregacoes/[A-Za-z0-9._-]+\.json$ ]] || [ ! -f "${ARQUIVO_INPUT}" ]; then
                 echo "::error::arquivo inválido ou inexistente: ${ARQUIVO_INPUT}"
@@ -98,6 +110,68 @@ jobs:
           if [ "${#arquivos[@]}" -eq 0 ]; then
             echo "Nenhum .json de content/pregacoes/ para processar."
             exit 0
+          fi
+
+          falhas=0
+          for arquivo in "${arquivos[@]}"; do
+            echo "::group::${arquivo}"
+            if npx tsx scripts/db-seed.ts "${arquivo}"; then
+              echo "OK: ${arquivo}"
+            else
+              echo "::error file=${arquivo}::seed falhou para ${arquivo}"
+              falhas=$((falhas + 1))
+            fi
+            echo "::endgroup::"
+          done
+
+          echo "${#arquivos[@]} arquivo(s) processado(s), ${falhas} falha(s)."
+          [ "${falhas}" -eq 0 ]
+
+      - name: Upsert de quebra-gelos e utilitários
+        # Roda mesmo se o passo de pregações falhou: um não bloqueia o outro.
+        if: ${{ !cancelled() }}
+        env:
+          DATABASE_URL_SEED_QG: ${{ secrets.DATABASE_URL_SEED_QG }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          EVENTO: ${{ github.event_name }}
+          ARQUIVO_INPUT: ${{ github.event.inputs.arquivo }}
+        run: |
+          set -uo pipefail
+          arquivos=()
+          if [ "${EVENTO}" = "workflow_dispatch" ]; then
+            if [ -n "${ARQUIVO_INPUT}" ] && [[ "${ARQUIVO_INPUT}" == content/pregacoes/* ]]; then
+              echo "Arquivo informado é de content/pregacoes/ — já tratado no passo de pregações."
+              exit 0
+            elif [ -n "${ARQUIVO_INPUT}" ]; then
+              # Input vem por env (nunca interpolado no script) e é validado.
+              if ! [[ "${ARQUIVO_INPUT}" =~ ^content/(quebra-gelos|utilitarios)/[A-Za-z0-9._-]+\.json$ ]] || [ ! -f "${ARQUIVO_INPUT}" ]; then
+                echo "::error::arquivo inválido ou inexistente: ${ARQUIVO_INPUT}"
+                exit 1
+              fi
+              arquivos=("${ARQUIVO_INPUT}")
+            else
+              mapfile -d '' arquivos < <(find content/quebra-gelos content/utilitarios -maxdepth 1 -name '*.json' -print0 | sort -z)
+            fi
+          else
+            if ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+              echo "::error::commit anterior do push (${BEFORE}) não encontrado — rode o seed seletivo manualmente."
+              exit 1
+            fi
+
+            # -z + --no-renames: nomes com espaço/acentos seguros; rename vira
+            # D+A (só o A entra, a linha antiga fica — igual remoção, manual).
+            mapfile -d '' arquivos < <(git -c core.quotepath=off diff -z --name-only --no-renames --diff-filter=AM "${BEFORE}" "${AFTER}" -- 'content/quebra-gelos/*.json' 'content/utilitarios/*.json')
+          fi
+
+          if [ "${#arquivos[@]}" -eq 0 ]; then
+            echo "Nenhum .json de content/quebra-gelos/ ou content/utilitarios/ para processar."
+            exit 0
+          fi
+
+          if [ -z "${DATABASE_URL_SEED_QG}" ]; then
+            echo "::error::secret DATABASE_URL_SEED_QG ausente no environment seed-producao"
+            exit 1
           fi
 
           falhas=0
