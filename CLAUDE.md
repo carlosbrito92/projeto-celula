@@ -28,6 +28,7 @@ Web app (React + Capacitor) para redes de célula: biblioteca de pregações, ca
 - `docs/spec-privacidade-sorteio.md` — fluxo de privacidade sequencial ("passar o celular") dos utilitários de sorteio (Fase 3)
 - `docs/progresso.md` — checklist de acompanhamento por fase
 - `docs/painel-editorial.md` — plano do Painel Editorial (publicação de pregações por líderes via PR)
+- `docs/roteiro-teste-manual.md` — roteiro de teste em aparelho real (offline, texto e cores, leitor de tela, WebView do Capacitor, rapidez): o que a automação e o Chromium emulado não cobrem
 - `db/migrations/` — migrações do banco (schema + RLS), aplicadas via `npm run db:schema` (antes `supabase/migrations/`, removido na migração para Neon)
 
 ---

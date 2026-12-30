@@ -242,7 +242,7 @@ Objetivo de Carlos: ver pregações, quebra-gelos e utilitários de forma rápid
 - [x] Layout sem rolagem lateral no texto máximo em 360px (grades `minmax(0, 1fr)`, cabeçalho que quebra, abas com teto de 1,25×, quebra de palavra).
 - [x] axe-core: `<main>` no AppShell, `h1` nos catálogos, `h2` nos pontos da Leitura; `acessibilidadeTelas.test.tsx` no CI (5 telas, jsdom, sem contraste) + viewport sem trava de zoom.
 - [x] Auditoria em Chromium de celular (axe-core + contraste real): 6 telas × (escura, clara, alto contraste) × (normal, máximo) sem violações. Achado e corrigido: opacidade no `.timelineDesc` derrubava o contraste do Maranata.
-- [ ] Passada manual com TalkBack e VoiceOver (precisa de aparelho).
+- [ ] Passada manual com TalkBack e VoiceOver (precisa de aparelho). **Roteiro pronto em `docs/roteiro-teste-manual.md`** (blocos A a F: offline, texto e cores, leitor de tela, APK, rapidez, conferência de versão); o que passar em aparelho deve ser marcado aqui como confirmado.
 - [ ] Teste em aparelho físico e no WebView do Capacitor (Android) das novas aparências e do texto máximo.
 - [ ] Auditar nas novas aparências: painel editorial, jogos V2 (seguem escuros) e a imagem para stories.
 
