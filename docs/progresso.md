@@ -216,15 +216,24 @@ Pedido de Carlos: o app continua sem login para quem lê; só quem edita conteú
 
 Objetivo de Carlos: ver pregações, quebra-gelos e utilitários de forma rápida e responsiva, com acessibilidade pensada para o usuário 50+ e acesso offline. Decisões e motivos em `CLAUDE.md`, "Decisões de arquitetura (Offline, velocidade e acessibilidade)".
 
-**Fase 1 — ganhos rápidos (concluída neste PR)**
+**Fase 1 — ganhos rápidos (concluída)**
 - [x] Zoom liberado: `maximum-scale=1.0, user-scalable=no` saiu do viewport. O duplo toque do Spicy segue funcionando com `touch-action: manipulation` (global e no `FlippableCard`).
 - [x] Cabeçalho de cache nas 4 rotas de leitura (`api/_lib/cache.ts`: `s-maxage=60, stale-while-revalidate=86400`); a CDN da Vercel responde sem ir ao banco.
 - [x] Offline do conteúdo já visto: `runtimeCaching` (StaleWhileRevalidate, cache `api-conteudo`) só para GET de `/api/pregacoes` e `/api/quebra-gelos`, nunca `/api/editorial` (`src/pwa/rotasCache.ts`, testado).
 - [x] Plano B por item: `apiGetItem` procura o item na lista guardada quando a rota do item falha. Sem isso, a Biblioteca abria offline mas uma pregação nunca aberta dava "não encontrada" (achado ao testar).
 - [x] Verificado em navegador real (Chromium + build de produção + modo offline): Biblioteca, quebra-gelos e uma pregação nunca aberta abrem sem rede.
-- [ ] Limite conhecido: só funciona depois de uma abertura online com o service worker ativo. Download proativo de todo o catálogo é a Fase 2.
+- [x] Limite da Fase 1 (só valia para o já aberto) resolvido na Fase 2.
 
-**Fase 2 — offline de verdade (a fazer):** camada de dados "local primeiro" (catálogo inteiro na primeira abertura, `navigator.storage.persist()`, indicador "disponível offline", aviso de sem rede). Risco conhecido: Safari pode apagar dados de site não instalado após cerca de 7 dias sem uso.
+**Fase 2 — offline de verdade (concluída, mesmo PR)**
+- [x] Download do catálogo na primeira abertura (`src/offline/sincronizacao.ts`): quando o service worker assume, busca as 3 listas (pregações, jogos, utilitários) e **confere no Cache API** que ficaram guardadas antes de registrar. Refaz a cada 6h, ao voltar ao app e quando a internet volta. Pede `navigator.storage.persist()`.
+- [x] Aviso "Sem internet. O que já foi baixado continua disponível." no alto de todas as telas quando o aparelho está offline.
+- [x] Biblioteca confirma no fim da lista: "Todas as mensagens estão salvas neste aparelho. Você pode ler sem internet." (só depois de conferido).
+- [x] Mensagens de erro claras quando não há internet nem conteúdo baixado (Biblioteca, quebra-gelos, utilitários, detalhe do quebra-gelo), com `role="alert"` e fonte de 16px.
+- [x] Card "Ler sem internet" na tela Como usar.
+- [x] URLs do catálogo numa fonte única (`src/lib/rotasApi.ts`), usada pelas telas, pelo plano B `apiGetItem` e pelo download.
+- [x] Verificado em navegador real (Chromium, build de produção): primeira visita sincroniza em ~12s; depois, sem rede, abrem a Biblioteca, uma pregação nunca aberta, o quebra-gelo novo e os utilitários. Sem rede e sem conteúdo baixado, aparece a mensagem de "conecte-se uma vez".
+- [ ] Não testado: aparelho físico, WebView do Capacitor (Android), iOS/Safari (a política de apagar dados após ~7 dias sem uso vale para site não instalado; PWA instalado não sofre).
+- [ ] Limite conhecido: o painel editorial (`/editorial`) não tem offline (precisa de login e rede, de propósito).
 **Fase 3 — acessibilidade 50+ (a fazer):** tamanho de texto global e persistente, base de fonte maior (rótulos de 11px para 12–13px), alvos de toque 44–48px, tema claro e alto contraste, axe no CI, revisão com TalkBack/VoiceOver.
 **Fase 4 — orçamento de desempenho (a fazer):** Lighthouse no CI com metas.
 

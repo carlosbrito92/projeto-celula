@@ -65,6 +65,17 @@ export const CARDS_COMO_USAR: readonly CardComoUsar[] = [
     ],
   },
   {
+    id: 'sem-internet',
+    icone: 'smartphone',
+    titulo: 'Ler sem internet',
+    passos: [
+      'Abra o app uma vez com internet. Ele baixa todas as mensagens, quebra-gelos e utilitários neste aparelho.',
+      'No fim da página inicial aparece "Todas as mensagens estão salvas neste aparelho". A partir daí dá para ler sem internet.',
+      'Quando faltar internet, um aviso no alto da tela avisa. O que já foi baixado continua funcionando.',
+      'O app se atualiza sozinho quando a internet volta.',
+    ],
+  },
+  {
     id: 'jogos-celular',
     icone: 'smartphone',
     titulo: 'Jogos pelo celular',

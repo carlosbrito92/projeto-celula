@@ -7,6 +7,7 @@ import { CatalogCard } from '../CatalogCard';
 import { filtrarPorTipo, sortearQuebraGelo, type FiltroTipo } from './catalogoFiltro';
 import { formatarDuracao, formatarIdade, formatarJogadores } from './metaFormat';
 import { EsqueletoCatalogo } from '../esqueleto/Esqueleto';
+import { mensagemFalha, useOnline } from '../../offline/useOffline';
 import styles from './Catalogo.module.css';
 
 const PILLS: { valor: FiltroTipo; rotulo: string }[] = [
@@ -26,6 +27,7 @@ function meta(conteudo: QuebraGeloJogoConteudo): string | undefined {
 
 export function Catalogo() {
   const { jogos, erro } = useQuebraGelosJogos();
+  const online = useOnline();
   const [filtro, setFiltro] = useState<FiltroTipo>('todos');
   const { navigate } = useRouter();
 
@@ -60,7 +62,7 @@ export function Catalogo() {
         </button>
       )}
 
-      {erro && <div className={styles.vazio}>Não foi possível carregar os quebra-gelos.</div>}
+      {erro && <div className={styles.vazio} role="alert">{mensagemFalha('os quebra-gelos', online)}</div>}
       {!erro && jogos === null && <EsqueletoCatalogo rotulo="Carregando quebra-gelos" />}
       {!erro && jogos !== null && jogos.length === 0 && (
         <div className={styles.vazio}>Nenhum quebra-gelo cadastrado ainda.</div>
