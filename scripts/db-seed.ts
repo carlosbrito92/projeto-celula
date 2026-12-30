@@ -12,12 +12,14 @@
 // sem truncate, via `on conflict (arquivo_origem)` (ver CLAUDE.md, migração
 // 0002_arquivo_origem.sql).
 //
-// Credencial: DATABASE_URL_SEED (role pregacoes_seed, migração 0003 — usado
-// pelo workflow seed-pregacoes.yml pós-merge) tem prioridade sobre
-// DATABASE_URL_ADMIN (owner, só .env.local). Com DATABASE_URL_SEED o script
-// recusa o modo completo e qualquer arquivo fora de content/pregacoes/ — o
-// role nem teria privilégio pra isso, mas a recusa explícita dá erro claro
-// em vez de "permission denied" no meio do caminho.
+// Credencial (`escolherCredencial`, em seedGuardas.ts): no CI, DATABASE_URL_SEED
+// (role pregacoes_seed, migração 0003) serve só para content/pregacoes/ e
+// DATABASE_URL_SEED_QG (role quebra_gelos_seed, migração 0005) só para
+// content/quebra-gelos/ e content/utilitarios/; o workflow seed-pregacoes.yml
+// dá a cada passo só o secret dele. Com qualquer das duas o script recusa o
+// modo completo e o diretório que não é do role — ele nem teria privilégio,
+// mas a recusa explícita dá erro claro em vez de "permission denied" no meio
+// do caminho. Sem elas, vale DATABASE_URL_ADMIN (owner, só .env.local).
 //
 // Toda pregação passa por validarPregacao antes de qualquer escrita; erro de
 // validação = exit 1, nada gravado (no modo completo, antes do truncate).
@@ -28,15 +30,7 @@ import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { parseDataPtBr } from '../src/content/parseData.ts';
 import { validarPregacao } from '../src/content/validarPregacao.ts';
-import { orfasNoBanco, problemaDeCopiaLocal } from './seedGuardas.ts';
-
-const DATABASE_URL_SEED = process.env.DATABASE_URL_SEED;
-const DATABASE_URL = DATABASE_URL_SEED ?? process.env.DATABASE_URL_ADMIN;
-const modoCi = DATABASE_URL_SEED !== undefined;
-if (!DATABASE_URL) {
-  console.error('Nem DATABASE_URL_SEED nem DATABASE_URL_ADMIN definida. Configure em .env.local e exporte antes de rodar.');
-  process.exit(1);
-}
+import { escolherCredencial, orfasNoBanco, problemaDeCopiaLocal } from './seedGuardas.ts';
 
 /** Aborta (exit 1) se a pregação não passar no validador — mesma regra do endpoint de publicação. */
 function exigirPregacaoValida(arquivo: string, dado: unknown) {
@@ -130,10 +124,14 @@ const DIRS_QUEBRA_GELO = ['quebra-gelos', 'utilitarios'];
 const args = process.argv.slice(2);
 const forcar = args.includes('--forcar');
 const argArquivo = args.find((a) => !a.startsWith('--'));
-if (modoCi && !argArquivo) {
-  console.error('Com DATABASE_URL_SEED só o modo seletivo é permitido (nunca truncate). Passe o path de um .json de content/pregacoes/.');
+
+// Credencial escolhida pelo diretório do arquivo (ou modo completo = null).
+const escolha = escolherCredencial(argArquivo ? path.basename(path.dirname(path.resolve(argArquivo))) : null, process.env);
+if ('erro' in escolha) {
+  console.error(escolha.erro);
   process.exit(1);
 }
+const DATABASE_URL = escolha.url;
 
 /** Modo completo: a pasta local precisa ser uma main em dia, senão o truncate apaga o que a main já tem. */
 function exigirCopiaLocalEmDia() {
@@ -165,11 +163,6 @@ try {
     const dirPai = path.basename(path.dirname(caminhoAbsoluto));
     const arquivo = path.basename(caminhoAbsoluto);
     const dado = JSON.parse(await readFile(caminhoAbsoluto, 'utf-8'));
-
-    if (modoCi && dirPai !== 'pregacoes') {
-      console.error(`Com DATABASE_URL_SEED só arquivos de content/pregacoes/ são aceitos (recebido: ${dirPai}/${arquivo}).`);
-      process.exit(1);
-    }
 
     if (dirPai === 'pregacoes') {
       exigirPregacaoValida(arquivo, dado);
