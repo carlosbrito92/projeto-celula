@@ -65,6 +65,17 @@ export const CARDS_COMO_USAR: readonly CardComoUsar[] = [
     ],
   },
   {
+    id: 'ajustes',
+    icone: 'a-large-small',
+    titulo: 'Letra maior e outras cores',
+    passos: [
+      'Na página inicial, toque no ícone "Aa" no alto da tela ("Ajustes de exibição").',
+      'Em "Tamanho do texto", escolha Normal, Grande, Maior ou Máximo. O app inteiro muda na hora.',
+      'Em "Cores", escolha Escura, Clara, Alto contraste ou Seguir o aparelho.',
+      'Dá para ampliar a tela com os dois dedos em qualquer momento.',
+    ],
+  },
+  {
     id: 'sem-internet',
     icone: 'smartphone',
     titulo: 'Ler sem internet',

@@ -6,6 +6,9 @@
 }
 
 .titulo {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--font-display);
   font-size: calc(38px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight);
@@ -38,7 +41,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 14px;
 }
 

@@ -19,12 +19,15 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className={`${styles.shell} ${emEdicao ? styles.semAbas : ''}`}>
-      {!online && (
-        <div className={styles.semInternet} role="status">
-          {TEXTO_SEM_INTERNET}
-        </div>
-      )}
-      {children}
+      {/* Região principal: leitor de tela pula direto para o conteúdo (axe: landmark-one-main/region). */}
+      <main className={styles.principal}>
+        {!online && (
+          <div className={styles.semInternet} role="status">
+            {TEXTO_SEM_INTERNET}
+          </div>
+        )}
+        {children}
+      </main>
       {!emEdicao && (
         <nav className={styles.tabBar} aria-label="Seções do app">
           {TABS.map((tab) => {

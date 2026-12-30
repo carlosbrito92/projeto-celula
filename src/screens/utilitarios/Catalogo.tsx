@@ -11,7 +11,7 @@ export function Catalogo() {
 
   return (
     <div className={styles.wrapper}>
-      <div className={styles.titulo}>Utilitários</div>
+      <h1 className={styles.titulo}>Utilitários</h1>
 
       {erro && <div className={styles.vazio} role="alert">{mensagemFalha('os utilitários', online)}</div>}
       {!erro && utilitarios === null && <EsqueletoCatalogo rotulo="Carregando utilitários" />}

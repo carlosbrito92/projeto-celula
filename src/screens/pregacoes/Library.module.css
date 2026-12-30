@@ -11,11 +11,18 @@
   width: 100%;
 }
 
+:global([data-aparencia='clara']) .wrapper,
+:global([data-aparencia='contraste']) .wrapper {
+  /* O cinza-claro fixo só serve no fundo escuro: nas outras aparências vale o --muted verificado do tema. */
+  --meta: var(--muted);
+}
+
 .cabecalho {
   display: flex;
+  flex-wrap: wrap; /* texto no tamanho máximo: as ações descem em vez de sair da tela */
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 4px 12px;
 }
 
 .cabecalhoAcoes {
@@ -59,6 +66,8 @@
 
 .titulo {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--font-display);
   font-size: calc(38px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight);
@@ -88,6 +97,7 @@
 
 .buscaInput {
   flex: 1;
+  min-width: 0;
   min-height: 46px;
   border: none;
   background: none;

@@ -95,7 +95,7 @@
 
 .orfaAviso {
   font-size: calc(12px * var(--escala-texto, 1));
-  color: #f87171;
+  color: var(--accent-alert, #f87171);
 }
 
 .orfaNota {
@@ -107,7 +107,7 @@
   align-self: flex-start;
   background: transparent;
   border: none;
-  color: #f87171;
+  color: var(--accent-alert, #f87171);
   font-size: calc(12px * var(--escala-texto, 1));
   cursor: pointer;
   padding: 0;

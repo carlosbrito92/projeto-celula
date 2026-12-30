@@ -221,6 +221,12 @@ export function Library() {
       <div className={styles.cabecalho}>
         <h1 className={styles.titulo}>Pregações</h1>
         <div className={styles.cabecalhoAcoes}>
+          <Link to="/ajustes" className={styles.comoUsar}>
+            <span aria-hidden="true">
+              <Icon name="a-large-small" />
+            </span>
+            <span className={styles.srOnly}>Ajustes de exibição</span>
+          </Link>
           <Link to="/como-usar" className={styles.comoUsar}>
             <span aria-hidden="true">
               <Icon name="circle-question-mark" />

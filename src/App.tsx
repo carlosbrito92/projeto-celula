@@ -11,6 +11,7 @@ import { UtilitarioScreen } from './screens/utilitarios/UtilitarioScreen';
 import { Catalogo as QuebraGeloCatalogo } from './screens/quebraGelos/Catalogo';
 import { Detalhe as QuebraGeloDetalhe } from './screens/quebraGelos/Detalhe';
 import { ComoUsar } from './screens/comoUsar/ComoUsar';
+import { Ajustes } from './screens/ajustes/Ajustes';
 import { Privacidade } from './screens/privacidade/Privacidade';
 
 // Lazy: playroomkit sozinho adiciona ~800kB ao bundle — ninguém que usa a V1
@@ -45,6 +46,7 @@ function Screens() {
   if (path === '/utilitarios') return <UtilitarioCatalogo />;
 
   if (path === '/como-usar') return <ComoUsar />;
+  if (path === '/ajustes') return <Ajustes />;
   if (path === '/privacidade') return <Privacidade />;
 
   const editorialParams = matchPath('/editorial/:id', path);

@@ -305,7 +305,7 @@
 
 .indiceGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -389,6 +389,7 @@
 }
 
 .secaoTitulo {
+  margin: 0;
   font-family: var(--font-display);
   font-size: calc(26px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.1;
