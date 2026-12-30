@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { apiGet } from '../lib/api';
+import { apiGet, apiGetItem } from '../lib/api';
+import { ROTA_PREGACOES } from '../lib/rotasApi';
 import type { PregacaoRow } from './types';
 
 /** data (ISO) desc, nulls por último; depois created_at desc — nunca quebra por falta de data. */
@@ -18,7 +19,7 @@ export function usePregacoes() {
 
   useEffect(() => {
     let cancelado = false;
-    apiGet<PregacaoRow[]>('/pregacoes')
+    apiGet<PregacaoRow[]>(ROTA_PREGACOES)
       .then((data) => {
         if (cancelado) return;
         setPregacoes(ordenarPregacoes(data));
@@ -42,7 +43,7 @@ export function usePregacao(id: string) {
   useEffect(() => {
     let cancelado = false;
     setCarregando(true);
-    apiGet<PregacaoRow>(`/pregacoes/${id}`)
+    apiGetItem<PregacaoRow>(`${ROTA_PREGACOES}/${id}`, ROTA_PREGACOES, id)
       .then((data) => {
         if (cancelado) return;
         setPregacao(data);

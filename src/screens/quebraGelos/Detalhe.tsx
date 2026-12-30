@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from '../../router/Router';
 import { useQuebraGeloJogo } from '../../content/useQuebraGelos';
+import { mensagemFalha, useOnline } from '../../offline/useOffline';
 import { Icon } from '../../icons/Icon';
 import type { QuebraGeloJogoConteudo, UtilitarioInlineRef } from '../../content/types';
 import { SorteioAtribuicao } from '../../utilitarios/sorteioAtribuicao/SorteioAtribuicao';
@@ -35,8 +36,9 @@ function renderUtilitario(ref: UtilitarioInlineRef, chave: string, aoFechar: () 
 export function Detalhe({ id }: { id: string }) {
   const { jogo, erro, carregando } = useQuebraGeloJogo(id);
   const [utilitarioAberto, setUtilitarioAberto] = useState<UtilitarioInlineRef | null>(null);
+  const online = useOnline();
 
-  if (erro) return <div className={styles.semRegras}>Não foi possível carregar este quebra-gelo.</div>;
+  if (erro) return <div className={styles.semRegras}>{mensagemFalha('este quebra-gelo', online)}</div>;
   if (carregando || !jogo) return <div className={styles.semRegras}>Carregando…</div>;
 
   if (utilitarioAberto) {

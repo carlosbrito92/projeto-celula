@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, useRouter } from '../router/Router';
 import { Icon } from '../icons/Icon';
+import { TEXTO_SEM_INTERNET, useOnline } from '../offline/useOffline';
 import styles from './AppShell.module.css';
 
 const TABS = [
@@ -11,12 +12,18 @@ const TABS = [
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { path } = useRouter();
+  const online = useOnline();
   // Editar uma pregação é uma tarefa de foco: sem a barra de abas (56px a menos
   // no celular e nada brigando com a barra de ações do editor).
   const emEdicao = /^\/editorial\/[^/]+/.test(path);
 
   return (
     <div className={`${styles.shell} ${emEdicao ? styles.semAbas : ''}`}>
+      {!online && (
+        <div className={styles.semInternet} role="status">
+          {TEXTO_SEM_INTERNET}
+        </div>
+      )}
       {children}
       {!emEdicao && (
         <nav className={styles.tabBar} aria-label="Seções do app">

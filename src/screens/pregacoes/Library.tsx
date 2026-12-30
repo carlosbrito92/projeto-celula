@@ -19,6 +19,7 @@ import { SermonCard } from './SermonCard';
 import { Link } from '../../router/Router';
 import { Icon } from '../../icons/Icon';
 import { EsqueletoBiblioteca } from '../esqueleto/Esqueleto';
+import { mensagemFalha, useOnline, useSalvoOffline } from '../../offline/useOffline';
 import styles from './Library.module.css';
 
 // Página inicial (rework 2026-11-12, mock aprovado por Carlos; destaque por dia
@@ -133,6 +134,8 @@ function ContinuarLendo({ p, ultima }: { p: PregacaoRow; ultima: UltimaLeitura }
 
 export function Library() {
   const { pregacoes, erro } = usePregacoes();
+  const online = useOnline();
+  const salvoOffline = useSalvoOffline();
   const [termo, setTermo] = useState('');
   const [serie, setSerie] = useState<string | null>(null);
 
@@ -262,10 +265,13 @@ export function Library() {
         </nav>
       )}
 
-      {erro && <div className={styles.vazio}>Não foi possível carregar as pregações.</div>}
+      {erro && <div className={styles.vazio} role="alert">{mensagemFalha('as pregações', online)}</div>}
       {!erro && pregacoes === null && <EsqueletoBiblioteca rotulo="Carregando pregações" />}
       {!erro && pregacoes !== null && pregacoes.length === 0 && <div className={styles.vazio}>Nenhuma pregação cadastrada ainda.</div>}
       {corpo}
+      {!erro && pregacoes !== null && pregacoes.length > 0 && salvoOffline && (
+        <p className={styles.salvoOffline}>Todas as mensagens estão salvas neste aparelho. Você pode ler sem internet.</p>
+      )}
     </div>
   );
 }

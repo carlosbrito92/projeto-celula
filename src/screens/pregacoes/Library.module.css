@@ -329,8 +329,18 @@
 
 .vazio {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 1.5;
   padding: 24px 0;
+  text-align: center;
+}
+
+/* Confirma, no fim da lista, que o catálogo já está guardado para uso sem internet. */
+.salvoOffline {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
   text-align: center;
 }
 

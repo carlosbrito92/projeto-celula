@@ -35,6 +35,7 @@ describe('Como usar', () => {
       'anotacoes',
       'quebra-gelos',
       'utilitarios',
+      'sem-internet',
       'jogos-celular',
       'privacidade',
     ]);

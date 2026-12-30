@@ -83,6 +83,7 @@ const pregacaoRow: PregacaoRow = {
 
 vi.mock('../../../lib/api', () => ({
   apiGet: vi.fn(() => Promise.resolve(pregacaoRow)),
+  apiGetItem: vi.fn(() => Promise.resolve(pregacaoRow)),
 }));
 
 const exportarPdfMock = vi.fn((_el: HTMLElement, _titulo: string, _ocultar: HTMLElement[]) => Promise.resolve());
@@ -370,9 +371,9 @@ describe('Reading', () => {
   });
 
   it('sem resumo_curto: nenhum botão de versão resumida aparece', async () => {
-    const { apiGet } = await import('../../../lib/api');
+    const { apiGetItem } = await import('../../../lib/api');
     const semResumo = { ...conteudo, resumo_curto: undefined, resumo_lider: undefined };
-    vi.mocked(apiGet).mockResolvedValueOnce({ ...pregacaoRow, conteudo: semResumo });
+    vi.mocked(apiGetItem).mockResolvedValueOnce({ ...pregacaoRow, conteudo: semResumo } as never);
 
     render(<Reading id="sermon-1" />);
     await screen.findByText('A Graça Não É o Que Você Pensa');

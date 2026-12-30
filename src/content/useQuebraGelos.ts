@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { apiGet } from '../lib/api';
+import { apiGet, apiGetItem } from '../lib/api';
+import { ROTA_JOGOS, ROTA_UTILITARIOS } from '../lib/rotasApi';
 import type { QuebraGeloRow } from './types';
 
 export function useUtilitariosCatalogo() {
@@ -8,7 +9,7 @@ export function useUtilitariosCatalogo() {
 
   useEffect(() => {
     let cancelado = false;
-    apiGet<QuebraGeloRow[]>('/quebra-gelos?tipo=utilitario')
+    apiGet<QuebraGeloRow[]>(ROTA_UTILITARIOS)
       .then((data) => {
         if (!cancelado) setUtilitarios(data);
       })
@@ -31,7 +32,7 @@ export function useUtilitarioCatalogo(id: string) {
   useEffect(() => {
     let cancelado = false;
     setCarregando(true);
-    apiGet<QuebraGeloRow>(`/quebra-gelos/${id}`)
+    apiGetItem<QuebraGeloRow>(`/quebra-gelos/${id}`, ROTA_UTILITARIOS, id)
       .then((data) => {
         if (!cancelado) setUtilitario(data);
       })
@@ -55,7 +56,7 @@ export function useQuebraGelosJogos() {
 
   useEffect(() => {
     let cancelado = false;
-    apiGet<QuebraGeloRow[]>('/quebra-gelos?tipo=instrucional,instrucional_utilitario')
+    apiGet<QuebraGeloRow[]>(ROTA_JOGOS)
       .then((data) => {
         if (!cancelado) setJogos(data);
       })
@@ -78,7 +79,7 @@ export function useQuebraGeloJogo(id: string) {
   useEffect(() => {
     let cancelado = false;
     setCarregando(true);
-    apiGet<QuebraGeloRow>(`/quebra-gelos/${id}`)
+    apiGetItem<QuebraGeloRow>(`/quebra-gelos/${id}`, ROTA_JOGOS, id)
       .then((data) => {
         if (!cancelado) setJogo(data);
       })
