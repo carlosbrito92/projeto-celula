@@ -22,7 +22,7 @@ Tempo estimado: ~40 min para o bloco A (celular Android), +15 min por bloco extr
 ```
 curl -s "https://projeto-celula.vercel.app/api/pregacoes?resumo=1" | wc -c
 ```
-Esperado: cerca de **14 000** (sem compressão). Se vier perto de 750 000, a Fase 4 ainda não está em produção e o item F abaixo não vale.
+Esperado: cerca de **25 000** (as colunas da linha mais ~14 KB de conteúdo; sem compressão). Se vier perto de 750 000, a Fase 4 ainda não está em produção e o item E abaixo não vale. (Conferido em produção em 2026-12-30: 24 941.)
 
 ---
 
@@ -93,9 +93,33 @@ Esta é a parte que nenhum teste automático cobre. Ative: Android → Configura
 
 ## F. Conferência de versão (rápido, no computador)
 
-- [ ] **F1.** `curl -s "https://projeto-celula.vercel.app/api/pregacoes?resumo=1" | wc -c` → cerca de 14 000.
-- [ ] **F2.** `curl -sI "https://projeto-celula.vercel.app/api/pregacoes" | grep -i cache-control` → contém `s-maxage=60`.
-- [ ] **F3.** Abra `https://projeto-celula.vercel.app/robots.txt` no navegador: mostra `User-agent: *`.
+- [x] **F1.** `curl -s "https://projeto-celula.vercel.app/api/pregacoes?resumo=1" | wc -c` → cerca de 25 000 (conferido: 24 941).
+- [x] **F2.** Duas vezes seguidas: `curl -s -D - -o /dev/null "https://projeto-celula.vercel.app/api/pregacoes?resumo=1" | grep -iE "x-vercel-cache|^age"` → `x-vercel-cache: HIT` e `age` crescendo (conferido). Não procure `s-maxage` no cabeçalho: a Vercel o consome e entrega ao navegador só `max-age=0`.
+- [x] **F3.** `https://projeto-celula.vercel.app/robots.txt` mostra `User-agent: *` (conferido).
+
+---
+
+## G. Jogos pelo celular: Spicy e Artista Impostor
+
+Precisa de **2 ou 3 aparelhos** (um organizador, os demais entram pelo QR). Faça uma vez com o texto **Normal** e outra com **Grande/Máximo** (Ajustes de exibição), porque a escala de texto agora vale também nas telas dos jogos e nunca foi auditada ali.
+
+**Spicy** (`/v2/spicy`, ou pelo quebra-gelo "Spicy"):
+- [ ] **G1. Entrar e começar.** Organizador cria a sala; os outros escaneiam o QR e entram com nome. A lista de participantes aparece sem "fantasma", e "Iniciar" funciona.
+- [ ] **G2. Duplo toque na carta.** Dê **dois toques rápidos** numa carta da sua mão: ela deve ser jogada/declarada. **A página não pode dar zoom.** Se der zoom ou não reagir, é o item mais importante desta lista (era o motivo do zoom travado antes).
+- [ ] **G3. Um toque só.** Um toque seleciona a carta (ela sobe); não joga sozinha.
+- [ ] **G4. Pinça.** Fora da mão de cartas, o gesto de pinça amplia a tela (agora é permitido).
+- [ ] **G5. Desafiar e copiar.** Desafie uma jogada; teste "Copy Cat" se a variante estiver ligada. Sem crash nem tela branca.
+- [ ] **G6. Texto Máximo.** A mão de cartas, o placar e os botões cabem na tela? Nada cortado, nada fora da tela, sem rolagem lateral?
+- [ ] **G7. Reconexão.** Feche e reabra o app de um jogador no meio da partida: volta para o jogo.
+
+**Artista Impostor** (`/v2/artista-impostor`):
+- [ ] **G8. Revelar o papel.** Cada jogador vê o seu papel (impostor ou palavra) e confirma "Vamos desenhar".
+- [ ] **G9. Desenhar com o dedo.** O traço aparece nos outros aparelhos. **Enquanto desenha, a página não pode rolar nem dar zoom.**
+- [ ] **G10. Votar e resultado.** Votação digital, contagem "X de Y votaram", resultado sem expor o voto individual, "Jogar outra rodada".
+- [ ] **G11. Texto Máximo.** A tela de votação e a de resultado cabem sem estourar? Nomes compridos quebram linha em vez de empurrar a tela?
+- [ ] **G12. Nome comprido.** Entre com um nome de uns 25 caracteres: aparece inteiro, sem quebrar o layout.
+
+Nos dois jogos, anote o que sentir de estranho no toque (atraso, zoom indesejado, carta que não responde).
 
 ---
 

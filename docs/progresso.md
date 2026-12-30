@@ -242,8 +242,10 @@ Objetivo de Carlos: ver pregações, quebra-gelos e utilitários de forma rápid
 - [x] Layout sem rolagem lateral no texto máximo em 360px (grades `minmax(0, 1fr)`, cabeçalho que quebra, abas com teto de 1,25×, quebra de palavra).
 - [x] axe-core: `<main>` no AppShell, `h1` nos catálogos, `h2` nos pontos da Leitura; `acessibilidadeTelas.test.tsx` no CI (5 telas, jsdom, sem contraste) + viewport sem trava de zoom.
 - [x] Auditoria em Chromium de celular (axe-core + contraste real): 6 telas × (escura, clara, alto contraste) × (normal, máximo) sem violações. Achado e corrigido: opacidade no `.timelineDesc` derrubava o contraste do Maranata.
-- [ ] Passada manual com TalkBack e VoiceOver (precisa de aparelho). **Roteiro pronto em `docs/roteiro-teste-manual.md`** (blocos A a F: offline, texto e cores, leitor de tela, APK, rapidez, conferência de versão); o que passar em aparelho deve ser marcado aqui como confirmado.
-- [ ] Teste em aparelho físico e no WebView do Capacitor (Android) das novas aparências e do texto máximo.
+- [x] Modo avião (confirmado por Carlos em aparelho, 2026-12-30): as pregações salvas aparecem sem internet (itens A2 e A3 do roteiro). Falta registrar se foi no site ou no APK.
+- [ ] Passada manual com TalkBack e VoiceOver (precisa de aparelho). **Roteiro pronto em `docs/roteiro-teste-manual.md`** (blocos A a G: offline, texto e cores, leitor de tela, APK, rapidez, conferência de versão, jogos); o que passar em aparelho deve ser marcado aqui como confirmado.
+- [ ] Teste em aparelho físico e no WebView do Capacitor (Android) das novas aparências e do texto máximo (bloco D do roteiro: APK, voltar, QR, PDF, stories, login do painel).
+- [ ] **Spicy e Artista Impostor com 2 ou 3 aparelhos** (bloco G do roteiro): só foram testados de leve depois da Fase 3. Risco: a escala de texto e o piso de 12px agora valem nas telas dos jogos (mão de cartas, placar, botões), e o duplo toque do Spicy passou a depender de `touch-action: manipulation` (antes dependia do zoom travado).
 - [ ] Auditar nas novas aparências: painel editorial, jogos V2 (seguem escuros) e a imagem para stories.
 
 **Fase 4 — desempenho (concluída)**
@@ -253,7 +255,7 @@ Objetivo de Carlos: ver pregações, quebra-gelos e utilitários de forma rápid
 - [x] `robots.txt`, `meta description` e `preconnect` do Google Fonts.
 - [x] Orçamento de peso no CI (`orcamento.json`, `npm run orcamento`): JS inicial ≤ 125 KB gzip (hoje 106), CSS ≤ 14 KB (hoje 11), ≤ 8 arquivos JS, e nenhuma biblioteca pesada (PDF, jogos, editor, Clerk) no carregamento inicial. Determinista, com teste.
 - [x] Lighthouse CI (`lighthouse.yml`, `lighthouserc.json`): aviso, não barra o merge; mediana de 3 execuções; relatórios como artefato.
-- [ ] A validar em produção depois do deploy: a API nova só existe lá depois do merge (até lá, a Biblioteca recebe a lista completa e funciona igual, só sem o ganho). Conferir `curl -s https://projeto-celula.vercel.app/api/pregacoes?resumo=1 | wc -c` (esperado: cerca de 14 KB sem compressão).
+- [x] Validado em produção (2026-12-30, após o merge do #123): `GET /api/pregacoes?resumo=1` devolve ~25 KB sem compressão (as colunas da linha + ~14 KB de `conteudo`; a completa passa de 750 KB); `?resumo=x` devolve 400; a CDN da Vercel serve do cache (`x-vercel-cache: HIT`, `age` crescendo); `robots.txt` no ar. Nota: a Vercel esconde `s-maxage` do cabeçalho que chega ao navegador (`cache-control: public, max-age=0`); quem prova o cache da CDN é o `x-vercel-cache`.
 - [ ] Próximos passos possíveis, não feitos: pré-carregar a fonte do tema do primeiro cartão (cascata de Google Fonts ainda segura o LCP); medir em aparelho Android de entrada; reavaliar o chunk único de ~850 KB dos jogos V2 (carregado só sob demanda).
 
 ## Pendências futuras (sem data)
