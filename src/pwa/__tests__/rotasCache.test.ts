@@ -11,6 +11,8 @@ describe('ehRotaDeConteudo', () => {
     expect(ehRotaDeConteudo(req('https://projeto-celula.vercel.app/api/quebra-gelos?tipo=utilitario'))).toBe(true);
     expect(ehRotaDeConteudo(req(`https://projeto-celula.vercel.app/api/quebra-gelos/${ID}`))).toBe(true);
     expect(ehRotaDeConteudo(req('https://localhost/api/pregacoes'))).toBe(true);
+    // lista enxuta da Biblioteca: a query não muda o caminho, então entra (chave do cache própria)
+    expect(ehRotaDeConteudo(req('https://projeto-celula.vercel.app/api/pregacoes?resumo=1'))).toBe(true);
   });
   it('nunca guarda a área editorial (rascunhos, publicação, tokens)', () => {
     expect(ehRotaDeConteudo(req('https://projeto-celula.vercel.app/api/editorial/rascunhos'))).toBe(false);

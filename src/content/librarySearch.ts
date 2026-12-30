@@ -1,4 +1,4 @@
-import type { PregacaoRow } from './types';
+import type { PregacaoResumo } from './types';
 
 // Faixa Unicode das marcas de acentuação combinantes (U+0300–U+036F), geradas
 // por code point em vez de literal na fonte — evita caracteres combinantes
@@ -13,7 +13,7 @@ export function normalize(str: string): string {
   return str.normalize('NFD').replace(COMBINING_MARKS_REGEX, '').toLowerCase();
 }
 
-export function filterPregacoes(pregacoes: PregacaoRow[], termo: string): PregacaoRow[] {
+export function filterPregacoes<T extends Pick<PregacaoResumo, 'tema' | 'serie' | 'pregador'>>(pregacoes: T[], termo: string): T[] {
   const alvo = normalize(termo.trim());
   if (!alvo) return pregacoes;
 

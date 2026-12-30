@@ -10,7 +10,7 @@ import {
   sincronizar,
   type Sincronizacao,
 } from '../sincronizacao';
-import { ROTA_JOGOS, ROTA_PREGACOES, ROTA_UTILITARIOS } from '../../lib/rotasApi';
+import { ROTA_JOGOS, ROTA_PREGACOES, ROTA_PREGACOES_RESUMO, ROTA_UTILITARIOS } from '../../lib/rotasApi';
 
 function storageMemoria(): Storage {
   const d = new Map<string, string>();
@@ -54,15 +54,16 @@ describe('armazenamento do registro', () => {
 });
 
 describe('baixarCatalogo', () => {
-  it('busca as 3 rotas do catálogo e conta o que veio', async () => {
+  it('busca as 4 rotas do catálogo (inclui a lista enxuta) e conta o que veio', async () => {
     const buscar = vi.fn(async (rota: string) => {
+      if (rota === ROTA_PREGACOES_RESUMO) return [{}, {}, {}];
       if (rota === ROTA_PREGACOES) return [{}, {}, {}];
       if (rota === ROTA_UTILITARIOS) return [{}];
       if (rota === ROTA_JOGOS) return [{}, {}];
       throw new Error('rota inesperada ' + rota);
     });
     expect(await baixarCatalogo(buscar as never)).toEqual({ pregacoes: 3, quebraGelos: 3 });
-    expect(buscar).toHaveBeenCalledTimes(3);
+    expect(buscar).toHaveBeenCalledTimes(4);
   });
   it('se uma rota falha, o download inteiro falha (não registra meia sincronização)', async () => {
     const buscar = vi.fn(async (rota: string) => {
@@ -77,9 +78,9 @@ describe('confirmarSalvo', () => {
   const cacheCom = (urls: string[]) =>
     ({ open: async () => ({ match: async (u: string) => (urls.includes(u) ? ({} as Response) : undefined) }) }) as unknown as CacheStorage;
   const base = 'https://x.test/api';
-  const todas = [ROTA_PREGACOES, ROTA_UTILITARIOS, ROTA_JOGOS].map((r) => base + r);
+  const todas = [ROTA_PREGACOES_RESUMO, ROTA_PREGACOES, ROTA_UTILITARIOS, ROTA_JOGOS].map((r) => base + r);
 
-  it('true quando as 3 rotas estão no cache', async () => {
+  it('true quando as 4 rotas estão no cache', async () => {
     expect(await confirmarSalvo(cacheCom(todas), base, 1, 0)).toBe(true);
   });
   it('false se falta uma', async () => {
@@ -142,9 +143,9 @@ describe('sincronizar', () => {
   });
   it('baixou, confirmou: registra e pede armazenamento persistente', async () => {
     const st = storageMemoria();
-    const urls = [ROTA_PREGACOES, ROTA_UTILITARIOS, ROTA_JOGOS].map((r) => 'https://x.test/api' + r);
+    const urls = [ROTA_PREGACOES_RESUMO, ROTA_PREGACOES, ROTA_UTILITARIOS, ROTA_JOGOS].map((r) => 'https://x.test/api' + r);
     const cacheStorage = { open: async () => ({ match: async (u: string) => (urls.includes(u) ? ({} as Response) : undefined) }) } as unknown as CacheStorage;
-    const buscar = vi.fn(async (rota: string) => (rota === ROTA_PREGACOES ? [{}, {}] : [{}]));
+    const buscar = vi.fn(async (rota: string) => (rota === ROTA_PREGACOES || rota === ROTA_PREGACOES_RESUMO ? [{}, {}] : [{}]));
     const persistir = vi.fn();
     const r = await sincronizar({ buscar: buscar as never, cacheStorage, apiBase: 'https://x.test/api', controla: async () => true, storage: st, agora: () => 99, persistir, tentativas: 1, espera: 0 });
     expect(r).toEqual({ em: 99, pregacoes: 2, quebraGelos: 2 });

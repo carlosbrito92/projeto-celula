@@ -1,5 +1,5 @@
 import { resolveTema } from '../themes/registry';
-import type { PregacaoRow } from './types';
+import type { PregacaoResumo } from './types';
 
 // Organização da página inicial (Biblioteca): destaque, séries agrupadas com os
 // capítulos em ordem, e o resto ("Outras mensagens"). Funções puras; a lista
@@ -12,14 +12,14 @@ export interface Serie {
   /** Cor de acento do tema da série: só faixa e selo, nunca a tipografia. */
   cor: string;
   /** Capítulos em ordem de leitura (data asc; sem data por último). */
-  itens: PregacaoRow[];
+  itens: PregacaoResumo[];
   /** Faixa das mensagens soltas (avulsas e séries de uma mensagem só), da mais nova para a mais antiga. */
   avulsas?: true;
 }
 
 export interface Inicio {
   /** Mensagens do dia mais recente (até 3). Com uma só, é o "mais recente" de sempre. */
-  destaques: PregacaoRow[];
+  destaques: PregacaoResumo[];
   /** "YYYY-MM-DD" do dia dos destaques; null quando a mais recente não tem data. */
   dia: string | null;
   /** Faixas abaixo do destaque, na ordem da mensagem mais nova de cada uma. */
@@ -35,11 +35,11 @@ function diaDe(iso: string | null | undefined): string | null {
   return m ? m[1] : null;
 }
 
-export function corDaPregacao(p: PregacaoRow): string {
+export function corDaPregacao(p: PregacaoResumo): string {
   return resolveTema(p.serie, p.conteudo?.metadados?.tema_override).cores.accent1;
 }
 
-function emOrdemDeLeitura(itens: PregacaoRow[]): PregacaoRow[] {
+function emOrdemDeLeitura(itens: PregacaoResumo[]): PregacaoResumo[] {
   return [...itens].sort((a, b) => {
     if (a.data && b.data) return a.data.localeCompare(b.data);
     if (a.data) return -1;
@@ -49,8 +49,8 @@ function emOrdemDeLeitura(itens: PregacaoRow[]): PregacaoRow[] {
 }
 
 /** Séries na ordem da mensagem mais recente de cada uma; "Avulsa" e sem série ficam de fora. */
-export function agruparPorSerie(pregacoes: PregacaoRow[]): Serie[] {
-  const grupos = new Map<string, PregacaoRow[]>();
+export function agruparPorSerie(pregacoes: PregacaoResumo[]): Serie[] {
+  const grupos = new Map<string, PregacaoResumo[]>();
   for (const p of pregacoes) {
     if (!p.serie || p.serie === SERIE_AVULSA) continue;
     grupos.set(p.serie, [...(grupos.get(p.serie) ?? []), p]);
@@ -63,7 +63,7 @@ export function agruparPorSerie(pregacoes: PregacaoRow[]): Serie[] {
  * não disputam o lugar). Abaixo: uma faixa por série com 2+ mensagens e uma de
  * mensagens avulsas, ordenadas pela mensagem mais nova de cada uma.
  */
-export function montarInicio(pregacoes: PregacaoRow[]): Inicio {
+export function montarInicio(pregacoes: PregacaoResumo[]): Inicio {
   const dia = diaDe(pregacoes[0]?.data);
   const destaques = dia
     ? pregacoes.filter((p) => diaDe(p.data) === dia).slice(0, MAX_DESTAQUES)
@@ -74,7 +74,7 @@ export function montarInicio(pregacoes: PregacaoRow[]): Inicio {
   const idsEmSerie = new Set(series.flatMap((s) => s.itens.map((p) => p.id)));
   const soltas = pregacoes.filter((p) => !idsDestaque.has(p.id) && !idsEmSerie.has(p.id));
 
-  const posicao = (p: PregacaoRow) => pregacoes.indexOf(p);
+  const posicao = (p: PregacaoResumo) => pregacoes.indexOf(p);
   const faixas = [
     ...series.map((s) => ({ faixa: s, pos: Math.min(...s.itens.map(posicao)) })),
     ...(soltas.length > 0
@@ -99,13 +99,13 @@ export function tituloDoDia(dia: string, hoje: Date = new Date()): string {
 }
 
 /** Nomes para os chips de filtro: séries por recência, "Avulsa" por último se existir. */
-export function seriesDoFiltro(pregacoes: PregacaoRow[]): string[] {
+export function seriesDoFiltro(pregacoes: PregacaoResumo[]): string[] {
   const nomes = agruparPorSerie(pregacoes).map((s) => s.nome);
   return pregacoes.some((p) => !p.serie || p.serie === SERIE_AVULSA) ? [...nomes, SERIE_AVULSA] : nomes;
 }
 
 /** Mensagens de uma série em ordem de leitura ("Avulsa" inclui as sem série). */
-export function daSerie(pregacoes: PregacaoRow[], serie: string): PregacaoRow[] {
+export function daSerie(pregacoes: PregacaoResumo[], serie: string): PregacaoResumo[] {
   if (serie === SERIE_AVULSA) return pregacoes.filter((p) => !p.serie || p.serie === SERIE_AVULSA);
   return emOrdemDeLeitura(pregacoes.filter((p) => p.serie === serie));
 }
@@ -126,7 +126,7 @@ export function pregadorCurto(nome: string | null | undefined): string | null {
 }
 
 /** "Capítulo 5 — Encerramento" -> "Cap. 5 · Encerramento". Igual ao tema (dado repetido) ou vazio: null. */
-export function capituloCurto(p: Pick<PregacaoRow, 'capitulo' | 'tema'>): string | null {
+export function capituloCurto(p: Pick<PregacaoResumo, 'capitulo' | 'tema'>): string | null {
   const c = p.capitulo?.trim();
   if (!c || c === p.tema) return null;
   return c.replace(/^Capítulo\s+/i, 'Cap. ').replace(/\s+[—–-]\s+/g, ' · ');

@@ -15,7 +15,7 @@
 // Registro (`celula:offline-sincronizado`): só quando e quantos itens. Sem PII,
 // mesmo princípio de nomesStorage/dicasStorage.
 import { API_BASE_URL, apiGet } from '../lib/api';
-import { ROTAS_CATALOGO, ROTA_JOGOS, ROTA_PREGACOES, ROTA_UTILITARIOS } from '../lib/rotasApi';
+import { ROTAS_CATALOGO, ROTA_JOGOS, ROTA_PREGACOES, ROTA_PREGACOES_RESUMO, ROTA_UTILITARIOS } from '../lib/rotasApi';
 
 export const CHAVE = 'celula:offline-sincronizado';
 export const EVENTO = 'celula:offline-atualizado';
@@ -63,9 +63,14 @@ export function precisaSincronizar(ultima: Sincronizacao | null, agora: number):
 
 type Buscar = <T>(rota: string) => Promise<T>;
 
-/** Busca as 3 listas do catálogo. Falha inteira se qualquer uma falhar: não existe "meio salvo". */
+/**
+ * Busca as listas do catálogo: a enxuta (primeiro desenho da Biblioteca), a completa
+ * (leitura offline de qualquer pregação) e as duas de quebra-gelos/utilitários.
+ * Falha inteira se qualquer uma falhar: não existe "meio salvo".
+ */
 export async function baixarCatalogo(buscar: Buscar = apiGet): Promise<{ pregacoes: number; quebraGelos: number }> {
-  const [pregacoes, utilitarios, jogos] = await Promise.all([
+  const [, pregacoes, utilitarios, jogos] = await Promise.all([
+    buscar<unknown[]>(ROTA_PREGACOES_RESUMO),
     buscar<unknown[]>(ROTA_PREGACOES),
     buscar<unknown[]>(ROTA_UTILITARIOS),
     buscar<unknown[]>(ROTA_JOGOS),
