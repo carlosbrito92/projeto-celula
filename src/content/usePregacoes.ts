@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { apiGet } from '../lib/api';
+import { apiGet, apiGetItem } from '../lib/api';
 import type { PregacaoRow } from './types';
 
 /** data (ISO) desc, nulls por último; depois created_at desc — nunca quebra por falta de data. */
@@ -42,7 +42,7 @@ export function usePregacao(id: string) {
   useEffect(() => {
     let cancelado = false;
     setCarregando(true);
-    apiGet<PregacaoRow>(`/pregacoes/${id}`)
+    apiGetItem<PregacaoRow>(`/pregacoes/${id}`, '/pregacoes', id)
       .then((data) => {
         if (cancelado) return;
         setPregacao(data);

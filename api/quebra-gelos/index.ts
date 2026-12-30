@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { sql } from '../_lib/db.js';
 import { setCors } from '../_lib/cors.js';
+import { setCacheConteudo } from '../_lib/cache.js';
 
 // Espelha o CHECK constraint de quebra_gelos.tipo (db/migrations).
 const TIPOS_VALIDOS = new Set(['instrucional', 'utilitario', 'instrucional_utilitario']);
@@ -23,6 +24,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const rows = tipos
       ? await sql`select * from quebra_gelos where tipo = any(${tipos}) order by nome`
       : await sql`select * from quebra_gelos order by nome`;
+    setCacheConteudo(res);
     res.status(200).json(rows);
   } catch (e) {
     console.error(e);

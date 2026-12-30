@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { apiGet } from '../lib/api';
+import { apiGet, apiGetItem } from '../lib/api';
 import type { QuebraGeloRow } from './types';
 
 export function useUtilitariosCatalogo() {
@@ -31,7 +31,7 @@ export function useUtilitarioCatalogo(id: string) {
   useEffect(() => {
     let cancelado = false;
     setCarregando(true);
-    apiGet<QuebraGeloRow>(`/quebra-gelos/${id}`)
+    apiGetItem<QuebraGeloRow>(`/quebra-gelos/${id}`, '/quebra-gelos?tipo=utilitario', id)
       .then((data) => {
         if (!cancelado) setUtilitario(data);
       })
@@ -78,7 +78,7 @@ export function useQuebraGeloJogo(id: string) {
   useEffect(() => {
     let cancelado = false;
     setCarregando(true);
-    apiGet<QuebraGeloRow>(`/quebra-gelos/${id}`)
+    apiGetItem<QuebraGeloRow>(`/quebra-gelos/${id}`, '/quebra-gelos?tipo=instrucional,instrucional_utilitario', id)
       .then((data) => {
         if (!cancelado) setJogo(data);
       })

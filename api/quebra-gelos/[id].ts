@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { sql, UUID_REGEX } from '../_lib/db.js';
 import { setCors } from '../_lib/cors.js';
+import { setCacheConteudo } from '../_lib/cache.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   setCors(res);
@@ -15,6 +16,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     const rows = await sql`select * from quebra_gelos where id = ${id}`;
     if (rows.length === 0) return res.status(404).json({ erro: 'Quebra-gelo não encontrado' });
+    setCacheConteudo(res);
     res.status(200).json(rows[0]);
   } catch (e) {
     console.error(e);

@@ -11,3 +11,25 @@ export async function apiGet<T>(path: string): Promise<T> {
   }
   return res.json() as Promise<T>;
 }
+
+/**
+ * Item por id com plano B para o modo offline: se a rota do item falhar (sem
+ * rede, erro do servidor) ou o item não estiver guardado, procura o mesmo id na
+ * lista, que o service worker já guarda quando a pessoa abre a Biblioteca ou o
+ * catálogo. Sem isso, a lista abria offline mas cada item nunca aberto dava
+ * "não encontrado". Se também não estiver na lista, mantém o erro original.
+ */
+export async function apiGetItem<T extends { id: string }>(pathItem: string, pathLista: string, id: string): Promise<T> {
+  try {
+    return await apiGet<T>(pathItem);
+  } catch (erroOriginal) {
+    try {
+      const lista = await apiGet<T[]>(pathLista);
+      const achado = lista.find((x) => x.id === id);
+      if (achado) return achado;
+    } catch {
+      // lista indisponível: vale o erro do item
+    }
+    throw erroOriginal;
+  }
+}

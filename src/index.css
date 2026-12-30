@@ -11,6 +11,8 @@ body,
 
 body {
   color-scheme: dark;
+  /* Sem zoom de duplo toque (atrasa o clique e atrapalha jogos), mas o pinch-zoom continua liberado: não travar o zoom no viewport (acessibilidade 50+, WCAG 1.4.4). */
+  touch-action: manipulation;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

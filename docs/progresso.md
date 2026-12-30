@@ -212,6 +212,22 @@ Pedido de Carlos: o app continua sem login para quem lê; só quem edita conteú
 
 ---
 
+## Plataforma rápida, acessível (50+) e offline (2026-12-30)
+
+Objetivo de Carlos: ver pregações, quebra-gelos e utilitários de forma rápida e responsiva, com acessibilidade pensada para o usuário 50+ e acesso offline. Decisões e motivos em `CLAUDE.md`, "Decisões de arquitetura (Offline, velocidade e acessibilidade)".
+
+**Fase 1 — ganhos rápidos (concluída neste PR)**
+- [x] Zoom liberado: `maximum-scale=1.0, user-scalable=no` saiu do viewport. O duplo toque do Spicy segue funcionando com `touch-action: manipulation` (global e no `FlippableCard`).
+- [x] Cabeçalho de cache nas 4 rotas de leitura (`api/_lib/cache.ts`: `s-maxage=60, stale-while-revalidate=86400`); a CDN da Vercel responde sem ir ao banco.
+- [x] Offline do conteúdo já visto: `runtimeCaching` (StaleWhileRevalidate, cache `api-conteudo`) só para GET de `/api/pregacoes` e `/api/quebra-gelos`, nunca `/api/editorial` (`src/pwa/rotasCache.ts`, testado).
+- [x] Plano B por item: `apiGetItem` procura o item na lista guardada quando a rota do item falha. Sem isso, a Biblioteca abria offline mas uma pregação nunca aberta dava "não encontrada" (achado ao testar).
+- [x] Verificado em navegador real (Chromium + build de produção + modo offline): Biblioteca, quebra-gelos e uma pregação nunca aberta abrem sem rede.
+- [ ] Limite conhecido: só funciona depois de uma abertura online com o service worker ativo. Download proativo de todo o catálogo é a Fase 2.
+
+**Fase 2 — offline de verdade (a fazer):** camada de dados "local primeiro" (catálogo inteiro na primeira abertura, `navigator.storage.persist()`, indicador "disponível offline", aviso de sem rede). Risco conhecido: Safari pode apagar dados de site não instalado após cerca de 7 dias sem uso.
+**Fase 3 — acessibilidade 50+ (a fazer):** tamanho de texto global e persistente, base de fonte maior (rótulos de 11px para 12–13px), alvos de toque 44–48px, tema claro e alto contraste, axe no CI, revisão com TalkBack/VoiceOver.
+**Fase 4 — orçamento de desempenho (a fazer):** Lighthouse no CI com metas.
+
 ## Pendências futuras (sem data)
 
 - [ ] **Modal de apoio ao projeto (voluntários e fundos), a cada 15 dias.** Pedido de Carlos em 2026-11-26. **Bloqueado**: só depois da reunião com a liderança da igreja sobre o app e da oficialização do domínio e do nome (o texto e os links dependem disso). Desenho já conversado:

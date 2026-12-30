@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { ehRotaDeConteudo } from './src/pwa/rotasCache.ts'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -40,6 +41,23 @@ export default defineConfig({
         // dependências, procurar chunk novo só alcançável a partir de
         // Lobby.js e adicionar aqui.
         globIgnores: ['**/Lobby-*', '**/output-*.js'],
+        // Offline do conteúdo (2026-12-30, Fase 1): pregações e quebra-gelos já
+        // abertos continuam disponíveis sem internet. Stale-while-revalidate:
+        // responde na hora com a cópia guardada e atualiza em segundo plano, então
+        // o app abre rápido e a versão nova aparece na abertura seguinte. Só GET
+        // de leitura (ver src/pwa/rotasCache.ts). Offline de TODO o catálogo desde
+        // a primeira abertura é a Fase 2.
+        runtimeCaching: [
+          {
+            urlPattern: ehRotaDeConteudo,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'api-conteudo',
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 60 },
+            },
+          },
+        ],
       },
       manifest: {
         name: 'Projeto Célula',

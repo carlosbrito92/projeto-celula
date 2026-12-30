@@ -50,7 +50,8 @@ export function FlippableCard({
       onKeyDown={onClick ? (e) => (e.key === 'Enter' || e.key === ' ') && onClick() : undefined}
       data-testid={onClick ? `carta-${carta.id}` : undefined}
       className={className}
-      style={{ cursor: onClick ? 'pointer' : undefined, perspective: 800, zIndex }}
+      // manipulation: o duplo toque vira clique (sem zoom de duplo toque), mas o pinch-zoom do usuário continua livre.
+      style={{ cursor: onClick ? 'pointer' : undefined, perspective: 800, zIndex, touchAction: 'manipulation' }}
       animate={{
         scale: selecionada ? 1.08 : 1,
         rotate: selecionada ? rotacaoDeg * 0.3 : rotacaoDeg,
