@@ -31,7 +31,7 @@
   justify-content: center;
   gap: 3px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   text-decoration: none;
   /* Faixa no topo do item ativo: não depende só da cor para dizer onde estou. */
   border-top: 2px solid transparent;

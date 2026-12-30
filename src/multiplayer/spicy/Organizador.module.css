@@ -62,7 +62,7 @@
 
 .campoLabel {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #8c8479;
@@ -152,7 +152,7 @@
 
 .contagemLabel {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   color: #8c8479;
 }

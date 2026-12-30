@@ -9,7 +9,7 @@
 
 .stageLabel {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--accent1);
@@ -105,7 +105,7 @@
 
 .versusLabel {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -138,7 +138,7 @@
 
 .contrasteLabel {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -181,7 +181,7 @@
 }
 
 .analogiaCaret {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .analogiaCorpo {
@@ -250,7 +250,7 @@
 
 .duplaGridNum {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -327,7 +327,7 @@
 }
 
 .labelBoxTitulo {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent1);

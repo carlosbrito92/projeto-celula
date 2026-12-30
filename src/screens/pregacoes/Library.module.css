@@ -35,12 +35,15 @@
   font-size: 22px;
 }
 
-/* Discreto de propósito: só líderes usam (docs/painel-editorial.md §7.1). */
+/* Discreto de propósito: só líderes usam (docs/painel-editorial.md §7.1). Alvo de toque de 44px como os demais. */
 .editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   color: var(--muted);
   font-size: 18px;
-  padding: 8px;
-  margin: -8px;
   opacity: 0.6;
   line-height: 0;
 }
@@ -113,7 +116,7 @@
 
 .chip {
   flex: 0 0 auto;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -133,7 +136,7 @@
 .sobretitulo {
   margin: 0 0 10px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -239,7 +242,7 @@
 
 .rotulo {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--meta);

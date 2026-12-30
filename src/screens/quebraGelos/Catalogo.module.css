@@ -22,7 +22,8 @@
   color: var(--muted);
   font-size: 13px;
   font-weight: 500;
-  padding: 10px 16px;
+  padding: 0 16px;
+  min-height: 44px;
   border-radius: 999px;
   border: none;
   font-family: var(--font-corpo);

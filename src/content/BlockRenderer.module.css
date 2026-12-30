@@ -29,7 +29,7 @@
 .versiculoReferencia {
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent1);
 }
 
@@ -121,7 +121,7 @@
 .citacaoAutor {
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent2);
 }
 
@@ -166,7 +166,7 @@
 .glossarioUsoIndevidoLabel {
   display: block;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-alert);
