@@ -33,7 +33,7 @@ export function Catalogo() {
 
   return (
     <div className={styles.wrapper}>
-      <div className={styles.titulo}>Quebra-gelos</div>
+      <h1 className={styles.titulo}>Quebra-gelos</h1>
 
       <div className={styles.pills}>
         {PILLS.map((p) => (

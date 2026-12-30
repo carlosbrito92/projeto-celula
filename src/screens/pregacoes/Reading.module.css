@@ -13,7 +13,7 @@
 .hintAnotacao {
   background: var(--accent1);
   color: var(--surface);
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   font-weight: 600;
   text-align: center;
   padding: 10px 16px;
@@ -63,7 +63,7 @@
   border: 1px solid var(--border);
   color: var(--text);
   font-family: var(--font-corpo);
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -93,7 +93,7 @@
   align-items: center;
   justify-content: center;
   color: var(--accent1);
-  font-size: 18px;
+  font-size: calc(18px * var(--escala-texto, 1));
   text-decoration: none;
 }
 
@@ -101,7 +101,7 @@
   flex: 1;
   min-width: 0;
   font-family: var(--font-h1);
-  font-size: 16px;
+  font-size: calc(16px * var(--escala-texto, 1));
   font-weight: var(--font-h1-weight);
   text-transform: var(--font-display-transform, none);
   white-space: nowrap;
@@ -124,14 +124,14 @@
 .headerTitulo {
   margin: 0;
   font-family: var(--font-h1);
-  font-size: calc(26px * var(--leitura-escala, 1));
+  font-size: calc(26px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.15;
   font-weight: var(--font-h1-weight);
   text-transform: var(--font-display-transform, none);
 }
 
 .headerMeta {
-  font-size: calc(12px * var(--leitura-escala, 1));
+  font-size: calc(12px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   color: var(--muted);
   display: flex;
   gap: 6px;
@@ -143,7 +143,7 @@
   background: var(--tag-bg);
   color: var(--accent2);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 3px 7px;
@@ -153,7 +153,7 @@
 /* Estilo #6: +2px e cor sóbria — --seal-soft como cor de fonte tinha baixo
    contraste sobre o kraft do tema (docs/estilos-pregacao.md). */
 [data-tema="estilo-6-uma-vez-salvo"] .badge {
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -162,12 +162,12 @@
   border: 1px solid color-mix(in srgb, var(--accent1) 45%, var(--border));
   padding: 20px;
   font-family: var(--font-display);
-  font-size: calc(19px * var(--leitura-escala, 1));
+  font-size: calc(19px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.5;
 }
 
 .bannerContextualizacao {
-  font-size: calc(14px * var(--leitura-escala, 1));
+  font-size: calc(14px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.6;
   color: var(--muted);
 }
@@ -183,7 +183,7 @@
 
 .versiculoAncoraTexto {
   font-family: var(--font-corpo);
-  font-size: calc(17px * var(--leitura-escala, 1));
+  font-size: calc(17px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   font-weight: 400;
   line-height: 1.6;
   font-style: italic;
@@ -194,14 +194,14 @@
 .versiculoAncoraReferencia {
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--accent1);
 }
 
 /* Estilo #6: +2px e cor sóbria — --seal saturado sobre fundo escuro em
    texto pequeno, achado de acessibilidade (docs/estilos-pregacao.md). */
 [data-tema="estilo-6-uma-vez-salvo"] .versiculoAncoraReferencia {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -211,7 +211,7 @@
   padding: 16px 18px;
   display: flex;
   gap: 10px;
-  font-size: calc(14px * var(--leitura-escala, 1));
+  font-size: calc(14px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.6;
   color: var(--text);
 }
@@ -245,7 +245,7 @@
   border-radius: 50%;
   background: var(--accent1);
   color: var(--surface);
-  font-size: 20px;
+  font-size: calc(20px * var(--escala-texto, 1));
 }
 
 .resumoCurtoCtaTextos {
@@ -257,13 +257,13 @@
 }
 
 .resumoCurtoCtaEyebrow {
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
 .resumoCurtoCtaTitulo {
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: calc(17px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight);
   text-transform: var(--font-display-transform, none);
   color: var(--accent1);
@@ -272,7 +272,7 @@
 .resumoCurtoCtaTempo {
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   padding: 4px 8px;
   border: 1px solid var(--accent1);
   color: var(--text);
@@ -296,7 +296,7 @@
 
 .indiceLabel {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
@@ -305,7 +305,7 @@
 
 .indiceGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -331,13 +331,13 @@
 
 .indiceNumero {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--accent1);
 }
 
 .indiceTitulo {
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: calc(17px * var(--escala-texto, 1));
   line-height: 1.2;
   font-weight: var(--font-display-weight);
   text-transform: var(--font-display-transform, none);
@@ -370,7 +370,7 @@
 
 .secaoNumero {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--accent1);
 }
 
@@ -382,15 +382,16 @@
 
 .secaoEyebrow {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .secaoTitulo {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: calc(26px * var(--leitura-escala, 1));
+  font-size: calc(26px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.1;
   font-weight: var(--secao-titulo-weight, var(--font-display-weight));
   text-transform: var(--secao-titulo-transform, var(--font-display-transform, none));
@@ -398,7 +399,7 @@
 }
 
 .secaoReferencias {
-  font-size: calc(12px * var(--leitura-escala, 1));
+  font-size: calc(12px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -434,12 +435,12 @@
   padding: 14px 16px;
   background: var(--surface);
   border: 1px solid var(--border);
-  font-size: calc(14px * var(--leitura-escala, 1));
+  font-size: calc(14px * var(--leitura-escala, 1) * var(--escala-texto, 1));
 }
 
 .resumoAncora {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--accent1);
   margin-top: 6px;
 }
@@ -447,7 +448,7 @@
 .footer {
   padding-top: 20px;
   border-top: 1px solid var(--border);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
   text-align: center;
 }
@@ -469,15 +470,15 @@
 
 .navBotao {
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--surface2);
   color: var(--accent1);
   border: 1px solid var(--border);
-  font-size: 18px;
+  font-size: calc(18px * var(--escala-texto, 1));
   cursor: pointer;
 }
 
@@ -497,7 +498,7 @@
 
 .navLabel {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -505,7 +506,7 @@
 
 .navTitulo {
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;

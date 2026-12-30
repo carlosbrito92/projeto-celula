@@ -7,13 +7,13 @@
 
 .voltar {
   color: var(--muted);
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   text-decoration: none;
 }
 
 .titulo {
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: calc(32px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight);
   text-transform: var(--font-display-transform, none);
   line-height: 1;
@@ -21,7 +21,7 @@
 
 .subtitulo {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -35,7 +35,7 @@
 }
 
 .rotulo {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -44,7 +44,7 @@
   border: 1px solid var(--border);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 16px; /* >=16px evita zoom automático no iOS */
+  font-size: calc(16px * var(--escala-texto, 1)); /* >=16px evita zoom automático no iOS */
   padding: 14px 15px;
 }
 
@@ -59,7 +59,7 @@
 
 .ajuda {
   margin: 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -67,7 +67,7 @@
   border-left: 3px solid var(--accent1);
   background: var(--surface);
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   color: var(--text);
 }
 
@@ -106,18 +106,18 @@
 .tema {
   font-family: var(--font-display);
   font-weight: var(--font-display-weight);
-  font-size: 18px;
+  font-size: calc(18px * var(--escala-texto, 1));
   color: var(--text);
 }
 
 .data {
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
 .status {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 4px 8px;
@@ -148,7 +148,7 @@
   text-decoration: none;
   display: inline-block;
   font-family: var(--font-corpo);
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   padding: 10px 14px;
   cursor: pointer;
   border: 1px solid var(--border);
@@ -174,7 +174,7 @@
 
 .vazio {
   color: var(--muted);
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   padding: 24px 0;
   text-align: center;
 }
@@ -187,7 +187,7 @@
 .iaTitulo {
   cursor: pointer;
   padding: 14px 16px;
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   color: var(--text);
 }
 
@@ -205,7 +205,7 @@
 }
 
 .passoTitulo {
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   color: var(--text);
 }
 
@@ -214,7 +214,7 @@
   padding: 10px 12px;
   border: 1px dashed var(--border);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -227,12 +227,12 @@
   border: 1px solid var(--border);
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: calc(16px * var(--escala-texto, 1));
   padding: 10px 12px;
 }
 
 .arquivo {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
   max-width: 100%;
 }
@@ -240,7 +240,7 @@
 .aviso {
   border-left: 3px solid var(--accent2);
   padding: 8px 12px;
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--text);
 }
 
@@ -267,7 +267,7 @@
 }
 
 .publicada .tema {
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
 }
 
 .publicada .botaoSecundario {

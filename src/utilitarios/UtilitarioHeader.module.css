@@ -7,14 +7,14 @@
 
 .rotulo {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .fechar {
-  font-size: 20px;
+  font-size: calc(20px * var(--escala-texto, 1));
   color: var(--muted);
   background: none;
   border: none;

@@ -1,6 +1,6 @@
 .paragrafo {
   max-width: 65ch;
-  font-size: calc(15px * var(--leitura-escala, 1));
+  font-size: calc(15px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.6;
   color: var(--text);
   opacity: 0.9;
@@ -18,7 +18,7 @@
 
 .versiculoTexto {
   font-family: var(--font-corpo);
-  font-size: calc(17px * var(--leitura-escala, 1));
+  font-size: calc(17px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   font-weight: 400;
   line-height: 1.6;
   font-style: italic;
@@ -29,13 +29,13 @@
 .versiculoReferencia {
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--accent1);
 }
 
 /* Estilo #6: +2px e cor sóbria — mesmo achado de contraste do tema (docs/estilos-pregacao.md). */
 [data-tema="estilo-6-uma-vez-salvo"] .versiculoReferencia {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -45,7 +45,7 @@
   border: 1px solid color-mix(in srgb, var(--accent1) 45%, var(--border));
   padding: 16px 18px;
   font-family: var(--font-display);
-  font-size: calc(18px * var(--leitura-escala, 1));
+  font-size: calc(18px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.5;
   color: var(--text);
 }
@@ -54,7 +54,7 @@
   max-width: 65ch;
   text-align: center;
   font-family: var(--font-display);
-  font-size: calc(22px * var(--leitura-escala, 1));
+  font-size: calc(22px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.4;
   color: var(--accent2);
   padding: 12px 24px;
@@ -73,7 +73,7 @@
 .listaItem {
   position: relative;
   padding-left: 18px;
-  font-size: calc(15px * var(--leitura-escala, 1));
+  font-size: calc(15px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.6;
   color: var(--text);
 }
@@ -92,7 +92,7 @@
 
 .subtitulo {
   font-family: var(--font-display);
-  font-size: calc(17px * var(--leitura-escala, 1));
+  font-size: calc(17px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   font-weight: 600;
   color: var(--accent1);
   margin: 4px 0 0;
@@ -111,7 +111,7 @@
 
 .citacaoTexto {
   font-family: var(--font-corpo);
-  font-size: calc(15px * var(--leitura-escala, 1));
+  font-size: calc(15px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   font-style: italic;
   line-height: 1.6;
   color: var(--text);
@@ -121,7 +121,7 @@
 .citacaoAutor {
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--accent2);
 }
 
@@ -137,20 +137,20 @@
 
 .glossarioTermo {
   font-family: var(--font-display);
-  font-size: calc(16px * var(--leitura-escala, 1));
+  font-size: calc(16px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   font-weight: 600;
   color: var(--accent1);
 }
 
 .glossarioEtimologia {
-  font-size: calc(13px * var(--leitura-escala, 1));
+  font-size: calc(13px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   font-style: italic;
   line-height: 1.5;
   color: var(--muted);
 }
 
 .glossarioSignificado {
-  font-size: calc(15px * var(--leitura-escala, 1));
+  font-size: calc(15px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.6;
   color: var(--text);
 }
@@ -158,7 +158,7 @@
 .glossarioUsoIndevido {
   border-top: 1px solid var(--border);
   padding-top: 8px;
-  font-size: calc(13px * var(--leitura-escala, 1));
+  font-size: calc(13px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.6;
   color: var(--muted);
 }
@@ -166,7 +166,7 @@
 .glossarioUsoIndevidoLabel {
   display: block;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-alert);
@@ -176,7 +176,7 @@
 .pergunta {
   max-width: 65ch;
   font-family: var(--font-display);
-  font-size: calc(16px * var(--leitura-escala, 1));
+  font-size: calc(16px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   font-weight: 600;
   line-height: 1.5;
   color: var(--text);
@@ -184,7 +184,7 @@
 
 .resposta {
   max-width: 65ch;
-  font-size: calc(15px * var(--leitura-escala, 1));
+  font-size: calc(15px * var(--leitura-escala, 1) * var(--escala-texto, 1));
   line-height: 1.6;
   color: var(--text);
   opacity: 0.9;
@@ -211,7 +211,7 @@
   background: transparent;
   color: var(--muted, #8a7f70);
   font-family: var(--font-corpo, system-ui, sans-serif);
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   font-weight: 600;
   cursor: pointer;
 }
@@ -255,12 +255,12 @@
 
 .diagramaTitulo {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   line-height: 1.3;
 }
 
 .diagramaDica {
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted, #56646a);
 }
 

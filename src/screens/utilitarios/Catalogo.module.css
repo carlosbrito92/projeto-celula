@@ -6,21 +6,24 @@
 }
 
 .titulo {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--font-display);
-  font-size: 38px;
+  font-size: calc(38px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight);
   line-height: 1;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 14px;
 }
 
 .vazio {
   color: var(--muted);
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   padding: 24px 0;
   text-align: center;
 }

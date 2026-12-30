@@ -22,19 +22,19 @@
 
 .voltar {
   color: #c7a15a;
-  font-size: 16px;
+  font-size: calc(16px * var(--escala-texto, 1));
   text-decoration: none;
 }
 
 .titulo {
-  font-size: 30px;
+  font-size: calc(30px * var(--escala-texto, 1));
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #f4f1eb;
 }
 
 .subtitulo {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   line-height: 1.5;
   color: #8c8479;
 }
@@ -47,7 +47,7 @@
   border: 1px solid #2a2621;
   color: #f4f1eb;
   font-family: inherit;
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
 }
 
 .input::placeholder {
@@ -62,7 +62,7 @@
 
 .campoLabel {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #8c8479;
@@ -76,7 +76,7 @@
   border: 1px solid #2a2621;
   color: #f4f1eb;
   font-family: inherit;
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
 }
 
 .checkboxCampo {
@@ -87,7 +87,7 @@
   border-radius: 10px;
   background: #1b1915;
   border: 1px solid #2a2621;
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   line-height: 1.5;
   color: #cfc9bf;
 }
@@ -113,7 +113,7 @@
   border-radius: 10px;
   border: none;
   background: #0e8a4f;
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   font-weight: 700;
   color: #ffffff;
   cursor: pointer;
@@ -127,7 +127,7 @@
 
 .ajuda {
   text-align: center;
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: #6f6862;
 }
 
@@ -145,14 +145,14 @@
 .codigo {
   text-align: center;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 22px;
+  font-size: calc(22px * var(--escala-texto, 1));
   letter-spacing: 0.28em;
   color: #c7a15a;
 }
 
 .contagemLabel {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.14em;
   color: #8c8479;
 }
@@ -168,7 +168,7 @@
   border-radius: 9px;
   background: #1b1915;
   border: 1px solid #2a2621;
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: #f4f1eb;
 }
 
@@ -184,7 +184,7 @@
 .vazio {
   padding: 10px 0;
   text-align: center;
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: #6f6862;
 }
 
@@ -198,7 +198,7 @@
 }
 
 .embaralhandoTitulo {
-  font-size: 22px;
+  font-size: calc(22px * var(--escala-texto, 1));
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #f4f1eb;
@@ -206,6 +206,6 @@
 
 .embaralhandoSubtitulo {
   margin-top: -20px;
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: #8c8479;
 }

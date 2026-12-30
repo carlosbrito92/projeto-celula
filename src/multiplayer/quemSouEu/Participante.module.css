@@ -12,18 +12,18 @@
 }
 
 .titulo {
-  font-size: 24px;
+  font-size: calc(24px * var(--escala-texto, 1));
   font-weight: 700;
   margin: 0;
 }
 
 .texto {
-  font-size: 16px;
+  font-size: calc(16px * var(--escala-texto, 1));
   color: var(--muted, #8f7f6b);
 }
 
 .input {
-  font-size: 16px;
+  font-size: calc(16px * var(--escala-texto, 1));
   padding: 14px 16px;
   border-radius: 10px;
   border: 1px solid var(--border, #2a2318);
@@ -34,7 +34,7 @@
 .cta {
   background: var(--accent1, #e8720c);
   color: var(--bg, #0a0805);
-  font-size: 18px;
+  font-size: calc(18px * var(--escala-texto, 1));
   font-weight: 700;
   padding: 16px 20px;
   border: none;
@@ -43,7 +43,7 @@
 }
 
 .contagemNumero {
-  font-size: 64px;
+  font-size: calc(64px * var(--escala-texto, 1));
   font-weight: 700;
   color: var(--accent1, #e8720c);
 }
@@ -58,7 +58,7 @@
 }
 
 .valorRevelado {
-  font-size: 50px;
+  font-size: calc(50px * var(--escala-texto, 1));
   font-weight: 700;
   text-transform: uppercase;
   text-align: center;
@@ -76,7 +76,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: calc(22px * var(--escala-texto, 1));
   color: var(--muted, #8f7f6b);
   background: var(--surface, #111009);
   border: 1px solid var(--border, #2a2318);

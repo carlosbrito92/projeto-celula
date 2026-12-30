@@ -13,7 +13,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   padding: 12px 16px;
   font-family: var(--font-corpo);
   width: 100%;
@@ -33,7 +33,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
   font-family: var(--font-corpo);
 }
@@ -61,18 +61,18 @@
 }
 
 .botaoIcone {
-  font-size: 28px;
+  font-size: calc(28px * var(--escala-texto, 1));
 }
 
 .botaoLabel {
   font-family: var(--font-display);
-  font-size: 38px;
+  font-size: calc(38px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight);
   line-height: 1;
 }
 
 .legenda {
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   color: var(--muted);
   max-width: 230px;
   line-height: 1.6;

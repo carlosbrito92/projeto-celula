@@ -108,7 +108,7 @@ export function ConteudoLeitura({
                 <span className={styles.secaoNumero}>{secao.numero}</span>
                 <span className={styles.secaoBarra} />
               </div>
-              <div className={styles.secaoTitulo}>{secao.titulo}</div>
+              <h2 className={styles.secaoTitulo}>{secao.titulo}</h2>
               {secao.referencias && <div className={styles.secaoReferencias}>{secao.referencias}</div>}
             </div>
             <div className={styles.secaoCorpo}>

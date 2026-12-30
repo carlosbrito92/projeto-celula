@@ -17,20 +17,20 @@
 
 .prompt {
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: calc(28px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight);
 }
 
 .valorSecreto {
   font-family: var(--font-display);
-  font-size: 34px;
+  font-size: calc(34px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight);
   color: var(--accent2);
 }
 
 .aviso {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -40,7 +40,7 @@
   width: 100%;
   background: var(--accent1);
   color: var(--bg);
-  font-size: 17px;
+  font-size: calc(17px * var(--escala-texto, 1));
   font-weight: 700;
   padding: 22px;
   text-align: center;
@@ -56,7 +56,7 @@
 }
 
 .pergunta {
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   color: var(--muted);
 }
 
@@ -69,7 +69,7 @@
   flex: 1;
   background: var(--surface2);
   color: var(--muted);
-  font-size: 16px;
+  font-size: calc(16px * var(--escala-texto, 1));
   font-weight: 600;
   padding: 20px;
   text-align: center;
@@ -81,7 +81,7 @@
   flex: 2;
   background: var(--accent1);
   color: var(--bg);
-  font-size: 17px;
+  font-size: calc(17px * var(--escala-texto, 1));
   font-weight: 700;
   padding: 20px;
   text-align: center;
@@ -105,7 +105,7 @@
   background: var(--surface2);
   border: 1px solid var(--border);
   padding: 16px 18px;
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   color: var(--text);
   cursor: pointer;
 }
@@ -116,7 +116,7 @@
 }
 
 .gestaoLegenda {
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--muted);
   text-align: center;
   padding: 20px 24px;

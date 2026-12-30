@@ -1,7 +1,8 @@
 import { Suspense, lazy } from 'react';
 import { RouterProvider, matchPath, useRouter } from './router/Router';
 import { ThemeScope } from './themes/ThemeScope';
-import { PADRAO_MINC } from './themes/registry';
+import { PADRAO_MINC, temaParaAparencia } from './themes/registry';
+import { useAparencia } from './acessibilidade/usePreferencias';
 import { AppShell } from './screens/AppShell';
 import { Library } from './screens/pregacoes/Library';
 import { Reading } from './screens/pregacoes/Reading';
@@ -10,6 +11,7 @@ import { UtilitarioScreen } from './screens/utilitarios/UtilitarioScreen';
 import { Catalogo as QuebraGeloCatalogo } from './screens/quebraGelos/Catalogo';
 import { Detalhe as QuebraGeloDetalhe } from './screens/quebraGelos/Detalhe';
 import { ComoUsar } from './screens/comoUsar/ComoUsar';
+import { Ajustes } from './screens/ajustes/Ajustes';
 import { Privacidade } from './screens/privacidade/Privacidade';
 
 // Lazy: playroomkit sozinho adiciona ~800kB ao bundle — ninguém que usa a V1
@@ -44,6 +46,7 @@ function Screens() {
   if (path === '/utilitarios') return <UtilitarioCatalogo />;
 
   if (path === '/como-usar') return <ComoUsar />;
+  if (path === '/ajustes') return <Ajustes />;
   if (path === '/privacidade') return <Privacidade />;
 
   const editorialParams = matchPath('/editorial/:id', path);
@@ -74,6 +77,7 @@ function Screens() {
 // entra no roteamento real do produto.
 function Root() {
   const { path } = useRouter();
+  const aparencia = useAparencia();
   if (path === '/v2/quem-sou-eu') {
     return (
       <Suspense fallback={<div style={{ padding: 24 }}>Carregando…</div>}>
@@ -97,7 +101,7 @@ function Root() {
   }
 
   return (
-    <ThemeScope tema={PADRAO_MINC}>
+    <ThemeScope tema={temaParaAparencia(PADRAO_MINC, aparencia)}>
       <AppShell>
         <Screens />
       </AppShell>

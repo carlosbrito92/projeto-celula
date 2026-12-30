@@ -43,6 +43,7 @@
     "@types/react-dom": "^19.2.3",
     "@vercel/node": "^5.9.3",
     "@vitejs/plugin-react": "^6.0.4",
+    "axe-core": "^4.14.1",
     "jsdom": "^30.0.1",
     "oxlint": "^1.71.0",
     "pg": "^8.22.0",

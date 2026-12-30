@@ -12,18 +12,18 @@
 
 .titulo {
   font-family: var(--font-display, 'Cormorant Garamond', serif);
-  font-size: 26px;
+  font-size: calc(26px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight, 600);
 }
 
 .revelacao {
-  font-size: 18px;
+  font-size: calc(18px * var(--escala-texto, 1));
   font-weight: 600;
 }
 
 .palavra {
   color: var(--muted, #8f7f6b);
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
 }
 
 .contagem {
@@ -36,7 +36,7 @@
 .contagemItem {
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
   padding: 8px 12px;
   background: var(--surface2, #1a1610);
   border-radius: 8px;
@@ -51,7 +51,7 @@
   background: var(--accent1, #e8720c);
   color: var(--bg, #0a0805);
   font-family: var(--font-display, 'Cormorant Garamond', serif);
-  font-size: 18px;
+  font-size: calc(18px * var(--escala-texto, 1));
   font-weight: var(--font-display-weight, 600);
   padding: 16px 20px;
   border: none;

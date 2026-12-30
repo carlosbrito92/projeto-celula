@@ -30,6 +30,56 @@ export const PADRAO_MINC: Theme = {
   pesoDisplay: 600, // Cormorant Garamond carrega 500/600/700
 };
 
+// Aparências para acessibilidade (Fase 3, público 50+): o usuário escolhe em
+// Ajustes de exibição. Não são "estilos de série": não entram em
+// SERIE_PARA_TEMA nem em tema_override, e substituem o tema da série na Leitura
+// e nos cartões quando escolhidas (temaParaAparencia). Mesmas fontes do Padrão
+// MINC. Contrastes verificados em registry.test.ts: texto e acentos 7:1 no
+// alto contraste, 4,5:1 (texto 7:1) no claro, bordas 3:1.
+export const PADRAO_MINC_CLARO: Theme = {
+  key: 'padrao-minc-claro',
+  nome: 'Padrão MINC — claro',
+  cores: {
+    bg: '#faf7f2',
+    surface: '#ffffff',
+    surface2: '#f1ebe1',
+    border: '#8a7f6d',
+    text: '#1c1812',
+    muted: '#5a5040',
+    accent1: '#a8400a',
+    accent2: '#7a4a00',
+    'accent-alert': '#b3261e',
+    'accent-dim': '#fbe3cf',
+    'tag-bg': '#f6dfcb',
+  },
+  fonteDisplay: PADRAO_MINC.fonteDisplay,
+  fonteCorpo: PADRAO_MINC.fonteCorpo,
+  fonteMono: PADRAO_MINC.fonteMono,
+  pesoDisplay: PADRAO_MINC.pesoDisplay,
+};
+
+export const PADRAO_MINC_CONTRASTE: Theme = {
+  key: 'padrao-minc-contraste',
+  nome: 'Padrão MINC — alto contraste',
+  cores: {
+    bg: '#000000',
+    surface: '#0d0d0d',
+    surface2: '#1a1a1a',
+    border: '#9a9a9a',
+    text: '#ffffff',
+    muted: '#d4d4d4',
+    accent1: '#ffd60a',
+    accent2: '#7ee1ff',
+    'accent-alert': '#ff9a90',
+    'accent-dim': '#3a3000',
+    'tag-bg': '#2a2400',
+  },
+  fonteDisplay: PADRAO_MINC.fonteDisplay,
+  fonteCorpo: PADRAO_MINC.fonteCorpo,
+  fonteMono: PADRAO_MINC.fonteMono,
+  pesoDisplay: PADRAO_MINC.pesoDisplay,
+};
+
 export const ESTILO_1_MAIO_SALVACAO: Theme = {
   key: 'estilo-1-maio-salvacao',
   nome: 'Estilo #1 — Maio de Salvação',
@@ -280,6 +330,8 @@ export const THEMES: Record<string, Theme> = {
   [ESTILO_7_MARANATA.key]: ESTILO_7_MARANATA,
   [ESTILO_8_VENCA_ANSIEDADE.key]: ESTILO_8_VENCA_ANSIEDADE,
   [ESTILO_9_CIRCUNSTANCIAS.key]: ESTILO_9_CIRCUNSTANCIAS,
+  [PADRAO_MINC_CLARO.key]: PADRAO_MINC_CLARO,
+  [PADRAO_MINC_CONTRASTE.key]: PADRAO_MINC_CONTRASTE,
 };
 
 // Mapeamento Série -> tema (docs/estilos-pregacao.md). Séries sem entrada
@@ -329,4 +381,16 @@ export function resolveTema(
   if (!serie) return PADRAO_MINC;
   const key = SERIE_PARA_TEMA[serie];
   return (key && THEMES[key]) || PADRAO_MINC;
+}
+
+/**
+ * Tema a exibir dado o tema "de origem" (casca do app = Padrão MINC; Leitura e
+ * cartões = tema da série) e a aparência escolhida. Escura mantém o de origem; clara e alto
+ * contraste o substituem por uma paleta neutra verificada por contraste — as cores
+ * das séries foram desenhadas para fundo escuro e algumas não passam 4,5:1 no claro.
+ */
+export function temaParaAparencia(origem: Theme, aparencia: 'escura' | 'clara' | 'contraste'): Theme {
+  if (aparencia === 'clara') return PADRAO_MINC_CLARO;
+  if (aparencia === 'contraste') return PADRAO_MINC_CONTRASTE;
+  return origem;
 }

@@ -1,0 +1,167 @@
+/* Tela fora do ThemeScope das pregações: toda var tem fallback (mesma regra do
+   Como usar). Fallbacks = Padrão MINC. Alvos de toque de 56px: público 50+. */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 16px 40px;
+  max-width: 720px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--text, #e8e0d4);
+  font-family: var(--font-corpo, system-ui, sans-serif);
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: -12px;
+  color: var(--accent1, #e8720c);
+  font-size: calc(18px * var(--escala-texto, 1));
+  text-decoration: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: calc(30px * var(--escala-texto, 1));
+  font-weight: var(--font-display-weight, 700);
+  text-transform: var(--font-display-transform, none);
+  line-height: 1.1;
+}
+
+.amostra,
+.nota {
+  margin: 0;
+  font-size: calc(16px * var(--escala-texto, 1));
+  line-height: 1.5;
+  color: var(--muted, #8f7f6b);
+}
+
+.grupo {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.legenda {
+  padding: 0;
+  margin-bottom: 10px;
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: calc(22px * var(--escala-texto, 1));
+  font-weight: var(--font-display-weight, 700);
+}
+
+.opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opcao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 12px 16px;
+  background: var(--surface, #111009);
+  border: 2px solid var(--border, #2a2318);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* O input nativo fica no lugar (leitor de tela e teclado), só invisível. */
+.radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.marca {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--muted, #8f7f6b);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.radio:checked ~ .marca {
+  border-color: var(--accent1, #e8720c);
+  background: radial-gradient(circle, var(--accent1, #e8720c) 0 45%, transparent 50%);
+}
+
+.opcao:has(.radio:checked) {
+  border-color: var(--accent1, #e8720c);
+  background: var(--surface2, #1a1610);
+}
+
+.opcao:has(.radio:focus-visible) {
+  outline: 2px solid var(--accent1, #e8720c);
+  outline-offset: 2px;
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rotulo {
+  font-size: calc(18px * var(--escala-texto, 1));
+  font-weight: 600;
+}
+
+.dica {
+  font-size: calc(15px * var(--escala-texto, 1));
+  line-height: 1.4;
+  color: var(--muted, #8f7f6b);
+}
+
+.restaurar {
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0 20px;
+  background: transparent;
+  color: var(--text, #e8e0d4);
+  border: 2px solid var(--border, #2a2318);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: calc(16px * var(--escala-texto, 1));
+  cursor: pointer;
+}
+
+.restaurar:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.restaurar:focus-visible {
+  outline: 2px solid var(--accent1, #e8720c);
+  outline-offset: 2px;
+}

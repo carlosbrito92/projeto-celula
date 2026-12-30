@@ -234,7 +234,18 @@ Objetivo de Carlos: ver pregações, quebra-gelos e utilitários de forma rápid
 - [x] Verificado em navegador real (Chromium, build de produção): primeira visita sincroniza em ~12s; depois, sem rede, abrem a Biblioteca, uma pregação nunca aberta, o quebra-gelo novo e os utilitários. Sem rede e sem conteúdo baixado, aparece a mensagem de "conecte-se uma vez".
 - [ ] Não testado: aparelho físico, WebView do Capacitor (Android), iOS/Safari (a política de apagar dados após ~7 dias sem uso vale para site não instalado; PWA instalado não sofre).
 - [ ] Limite conhecido: o painel editorial (`/editorial`) não tem offline (precisa de login e rede, de propósito).
-**Fase 3 — acessibilidade 50+ (a fazer):** tamanho de texto global e persistente, base de fonte maior (rótulos de 11px para 12–13px), alvos de toque 44–48px, tema claro e alto contraste, axe no CI, revisão com TalkBack/VoiceOver.
+**Fase 3 — acessibilidade para o público 50+ (concluída, exceto o que está marcado)**
+- [x] Ajustes de exibição (`/ajustes`, ícone "Aa" no cabeçalho da Biblioteca): tamanho do texto (Normal, Grande, Maior, Máximo = 1 a 1,5×) e cores (Escura, Clara, Alto contraste, Seguir o aparelho). Vale para o app todo, persiste, "Voltar ao padrão". Card "Letra maior e outras cores" em Como usar.
+- [x] Escala global do texto: `--escala-texto` multiplica todo `font-size` (358 declarações); teste impede px solto. O "Aa" da Leitura continua, por cima.
+- [x] Temas Padrão MINC claro e alto contraste, com contraste verificado em teste (alto contraste 7:1). Leitura e cartões trocam as cores da série pela paleta neutra quando a aparência não é escura.
+- [x] Alvos de toque de 44px (chips, pílulas, link do painel, setas da Leitura) e piso de fonte de 12px (era 11px), com teste.
+- [x] Layout sem rolagem lateral no texto máximo em 360px (grades `minmax(0, 1fr)`, cabeçalho que quebra, abas com teto de 1,25×, quebra de palavra).
+- [x] axe-core: `<main>` no AppShell, `h1` nos catálogos, `h2` nos pontos da Leitura; `acessibilidadeTelas.test.tsx` no CI (5 telas, jsdom, sem contraste) + viewport sem trava de zoom.
+- [x] Auditoria em Chromium de celular (axe-core + contraste real): 6 telas × (escura, clara, alto contraste) × (normal, máximo) sem violações. Achado e corrigido: opacidade no `.timelineDesc` derrubava o contraste do Maranata.
+- [ ] Passada manual com TalkBack e VoiceOver (precisa de aparelho).
+- [ ] Teste em aparelho físico e no WebView do Capacitor (Android) das novas aparências e do texto máximo.
+- [ ] Auditar nas novas aparências: painel editorial, jogos V2 (seguem escuros) e a imagem para stories.
+
 **Fase 4 — orçamento de desempenho (a fazer):** Lighthouse no CI com metas.
 
 ## Pendências futuras (sem data)

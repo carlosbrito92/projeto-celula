@@ -20,14 +20,14 @@
 .posicao {
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--accent1);
 }
 
 .titulo {
   flex: 1;
   min-width: 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--escala-texto, 1));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -36,7 +36,7 @@
 .seta {
   flex-shrink: 0;
   color: var(--muted);
-  font-size: 16px;
+  font-size: calc(16px * var(--escala-texto, 1));
 }
 
 .fundo {
@@ -88,7 +88,7 @@
 
 .folhaTitulo {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(12px * var(--escala-texto, 1));
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -103,7 +103,7 @@
   background: transparent;
   border: none;
   color: var(--text);
-  font-size: 20px;
+  font-size: calc(20px * var(--escala-texto, 1));
   cursor: pointer;
 }
 
@@ -146,13 +146,13 @@
   min-width: 20px;
   padding-top: 2px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--escala-texto, 1));
   color: var(--accent1);
 }
 
 .itemTitulo {
   flex: 1;
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   line-height: 1.35;
 }
 

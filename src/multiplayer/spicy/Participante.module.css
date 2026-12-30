@@ -26,7 +26,7 @@
 }
 
 .entrandoTitulo {
-  font-size: 16px;
+  font-size: calc(16px * var(--escala-texto, 1));
   font-weight: 600;
   color: #f4f1eb;
 }
@@ -67,7 +67,7 @@
 
 .titulo {
   margin: 0;
-  font-size: 22px;
+  font-size: calc(22px * var(--escala-texto, 1));
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #f4f1eb;
@@ -81,7 +81,7 @@
   border: 1px solid #2a2621;
   color: #f4f1eb;
   font-family: inherit;
-  font-size: 14px;
+  font-size: calc(14px * var(--escala-texto, 1));
 }
 
 .input::placeholder {
@@ -96,7 +96,7 @@
   border-radius: 9px;
   border: none;
   background: #0e8a4f;
-  font-size: 15px;
+  font-size: calc(15px * var(--escala-texto, 1));
   font-weight: 700;
   color: #ffffff;
   cursor: pointer;
