@@ -258,6 +258,13 @@ Objetivo de Carlos: ver pregações, quebra-gelos e utilitários de forma rápid
 - [x] Validado em produção (2026-12-30, após o merge do #123): `GET /api/pregacoes?resumo=1` devolve ~25 KB sem compressão (as colunas da linha + ~14 KB de `conteudo`; a completa passa de 750 KB); `?resumo=x` devolve 400; a CDN da Vercel serve do cache (`x-vercel-cache: HIT`, `age` crescendo); `robots.txt` no ar. Nota: a Vercel esconde `s-maxage` do cabeçalho que chega ao navegador (`cache-control: public, max-age=0`); quem prova o cache da CDN é o `x-vercel-cache`.
 - [ ] Próximos passos possíveis, não feitos: pré-carregar a fonte do tema do primeiro cartão (cascata de Google Fonts ainda segura o LCP); medir em aparelho Android de entrada; reavaliar o chunk único de ~850 KB dos jogos V2 (carregado só sob demanda).
 
+## Ícone do app (2026-12-31)
+- [x] Três caminhos estudados a partir do ícone oficial e do site (`docs/icone-app/prancha.png`); Carlos escolheu o **C · Colchetes**.
+- [x] Aplicado: favicon, PWA 192/512, ícone do Android (legado, redondo e adaptável, com fundo `#050505` e marca dentro da zona segura). Ver `CLAUDE.md`, "Ícone do app".
+- [ ] Trocar o redesenho pelo vetor oficial da igreja, se houver, e confirmar o uso da marca.
+- [ ] Refazer as telas de abertura (`splash.png`, ainda as do Capacitor) na mesma linguagem.
+- [ ] Ver o ícone no aparelho (lançador, gaveta de apps e aba do navegador).
+
 ## Pendências futuras (sem data)
 
 - [ ] **Modal de apoio ao projeto (voluntários e fundos), a cada 15 dias.** Pedido de Carlos em 2026-11-26. **Bloqueado**: só depois da reunião com a liderança da igreja sobre o app e da oficialização do domínio e do nome (o texto e os links dependem disso). Desenho já conversado:
